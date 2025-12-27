@@ -33,8 +33,6 @@ Le tapis est marqué d'une ligne de casse parallèle à la bande inférieure, si
 Le billard anglais international se joue avec une bille blanche et quinze billes objets : sept rouges, sept jaunes et une noire (la 8).
 Un joueur doit empocher toutes les billes d'un groupe, tandis que l'autre joueur doit empocher les billes de la couleur opposée. Le joueur qui empoche tout son groupe et ENSUITE empoche légalement la bille noire gagne la partie. La noire doit être empochée lors d'un coup distinct.
 
-
-
 ## 4. LA CASSE
 
 Pour commencer le tirage, l'arbitre effectuera un décompte de 3 à 1 (si un arbitre est présent).
@@ -89,10 +87,10 @@ Est empochée ("In-off"), il y a perte de tour et le joueur entrant bénéficie 
 
 Quitte la surface de jeu, une faute standard sera appelée contre le casseur, le joueur entrant recevant une visite, jouée de n'importe où sur la surface de jeu (Voir Règle 6l (1)).
 
-5. LE TRIANGLE (RACK)
+1. LE TRIANGLE (RACK)
 Disposez comme indiqué avec la noire sur le point de la noire. La bille de tête sur le marqueur de tête de la ligne de rack. (Voir le diagramme à droite pour une illustration de l'emplacement des billes par rapport à la ligne de rack).
 
-6. DANS LE JEU
+2. DANS LE JEU
 6a Choix des groupes
 Les groupes sont décidés sur la première bille légalement empochée. L'arbitre annoncera le premier groupe en jeu.
 
@@ -302,7 +300,7 @@ DÉFINITION - Pour jouer un "coup légal", le joueur doit faire en sorte que le 
 6q Contact simultané
 Le contact simultané est autorisé tant que l'une des billes contactées est "on".
 
-7. FIN D'UNE MANCHE
+1. FIN D'UNE MANCHE
 Une manche est terminée quand la noire est empochée sur un coup légal et que toutes les billes sont arrêtées, ou dans une situation de "perte de manche".
 
 Règles Internationales approuvées par © Lee Kendall

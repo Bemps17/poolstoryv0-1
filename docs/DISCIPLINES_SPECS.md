@@ -24,6 +24,7 @@ ultimatePool: {
 ```
 
 **Caractéristiques :**
+
 - Billes rouges et jaunes (pas de numéros)
 - Bille blanche Pro-Cup plus petite (47.6mm) pour faciliter la séparation
 - Poches très serrées (85mm corner) - style anglais
@@ -51,6 +52,7 @@ pool: {
 ```
 
 **Caractéristiques :**
+
 - Ordre standard Aramith Tournament (TV set incluant le Rose pour la 4 et Marron pour la 7)
 - Billes numérotées 1-15 + blanche
 - Poches "Pro Cut" (114mm corner)
@@ -79,6 +81,7 @@ snooker: {
 ```
 
 **Caractéristiques :**
+
 - 15 billes rouges + 6 couleurs + blanche
 - Grande table 12ft (3569 x 1778mm)
 - Poches courbes serrées (89mm corner)
@@ -106,6 +109,7 @@ carom: {
 ```
 
 **Caractéristiques :**
+
 - 3 billes seulement (blanche, jaune, rouge)
 - Pas de poches - jeu de carambolage
 - Grandes billes (61.5mm)
@@ -168,16 +172,19 @@ BALL_COLORS = {
 ### Pool US
 
 #### 8-Ball
+
 - Triangle standard
 - 8 noire au centre (rang 3)
 - Coins alternés pleines/rayées
 
 #### 9-Ball
+
 - Configuration en Losange (Diamond Rack)
 - 1 en tête, 9 au centre
 - Ordre 1-9 obligatoire
 
 #### English Pool (Blackball)
+
 - Rouges vs Jaunes
 - Noire au centre (rang 3)
 - Pas de numéros sur les billes
@@ -185,17 +192,20 @@ BALL_COLORS = {
 ### Snooker
 
 #### Standard
+
 - 15 rouges en triangle
 - 6 couleurs sur leurs spots
 - Yellow (D-left), Green (D-right), Brown (D-center), Blue (center), Pink (pink spot), Black (black spot)
 
 #### 6-Red
+
 - 6 rouges seulement
 - 6 couleurs sur spots identiques
 
 ### Carambole
 
 #### Standard / 3 Bandes
+
 - 3 billes : blanche (joueur), jaune (adversaire), rouge (objet)
 - Positions sur spots définis
 

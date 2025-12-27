@@ -1,4 +1,5 @@
 INTERNATIONAL EIGHTBALL POOL RULES
+
 1. SPIRIT OF THE GAME
 The game shall be known as ‘International eightball pool’ with rules that must be played in a sporting manner at all times.
 
@@ -25,11 +26,11 @@ The surface must be marked with a ‘rack line’. The rack line must be a 280mm
 
 The cloth is marked with a break line parallel to the bottom cushion 1/5th of the length of the table away from the baulk cushion.
 
-3. THE OBJECT OF THE GAME
+1. THE OBJECT OF THE GAME
 International eight-ball pool is played with a cue ball and fifteen object balls, seven red, seven yellow and an eight-ball.
 One player must pocket all balls of one group, while the other player must pocket the alternate coloured balls. The player who pockets their entire group and THEN legally pockets the eight-ball wins the game. The eight-ball must be potted in a separate shot.
 
-4. THE BREAK
+2. THE BREAK
 4a - A “Lag for Break” shall determine who breaks first with an alternating break format taking place thereafter. The winner of the lag is the player whose ball is closest to the baulk cushion. The winner of the lag is given the choice to break or not.
 
 4b - Lagging Procedure: (guidance, what should happen)
@@ -88,10 +89,10 @@ Goes “in-off”, a loss of turn occurs and the incoming player is awarded one 
 
 Leaves the playing surface, a standard foul will be called against the breaker, with the incoming player receiving one visit, played from anywhere on the playing surface. (See Rule 6l (1))
 
-5. THE RACK
+1. THE RACK
 Arrange as shown with the eight-ball on the eight-ball spot. Top apex ball on the head marker of the rack line. (See the diagram to the right for an illustration of where the balls are racked in relation to the rack line).
 
-6. IN PLAY
+2. IN PLAY
 6a Deciding groups
 Groups are decided on the first ball legally potted. The referee will call the first group in play.
 
@@ -321,7 +322,7 @@ The ‘cushion’ is defined as the six rails and the six pockets of a pool tabl
 6q Simultaneous contact
 Simultaneous contact of object balls is allowed as long as one of the contacted object balls is ‘on’.
 
-7. COMPLETION OF A FRAME
+1. COMPLETION OF A FRAME
 A frame is over when the eight-ball is potted on a legal shot and all the balls have come to rest or in a ‘loss of frame’ situation.
 
 International Eightball Rules are endorsed by © Lee Kendall
