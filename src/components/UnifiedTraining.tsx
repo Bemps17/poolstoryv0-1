@@ -8,6 +8,8 @@ import { ADVANCED_TRAINING_CONFIGS, WEEKLY_PROGRAM } from '../data/advancedTrain
 import { motion, AnimatePresence } from 'framer-motion';
 import { AccordionItem } from './Accordion';
 
+import type { Ball } from '../types';
+
 interface UnifiedConfig {
   id: string;
   name: string;
@@ -15,7 +17,7 @@ interface UnifiedConfig {
   type: 'basic' | 'advanced';
   level?: 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro';
   category?: string;
-  balls: any[];
+  balls: Ball[];
   difficulty?: number;
   instructions?: {
     objective: string;
@@ -210,7 +212,7 @@ export function UnifiedTraining() {
           ].map((type) => (
             <button
               key={type.id}
-              onClick={() => setSelectedType(type.id as any)}
+              onClick={() => setSelectedType(type.id as 'all' | 'basic' | 'advanced')}
               className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 rounded-lg text-xs font-medium transition-colors ${
                 selectedType === type.id
                   ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
