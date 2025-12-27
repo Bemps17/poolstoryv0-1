@@ -64,16 +64,48 @@ export function drawTable(
 
   ctx.clearRect(0, 0, w, h);
 
+  // Outer frame (dark border around entire table)
+  const frameWidth = rail * 0.3;
+  ctx.fillStyle = '#2a2a2a';
+  ctx.beginPath();
+  ctx.roundRect(
+    fieldX - rail - frameWidth,
+    fieldY - rail - frameWidth,
+    fieldW + (rail + frameWidth) * 2,
+    fieldH + (rail + frameWidth) * 2,
+    8
+  );
+  ctx.fill();
+
+  // Rails with metal gradient (Rasson Apollo style)
+  const railGradient = ctx.createLinearGradient(0, fieldY - rail, 0, fieldY);
+  railGradient.addColorStop(0, '#e8e8e8');
+  railGradient.addColorStop(0.3, '#d0d0d0');
+  railGradient.addColorStop(0.7, '#a8a8a8');
+  railGradient.addColorStop(1, '#909090');
+
+  // Draw rails as filled rectangles (top, bottom, left, right)
+  ctx.fillStyle = railGradient;
+  
+  // Top rail
+  ctx.fillRect(fieldX - rail, fieldY - rail, fieldW + rail * 2, rail);
+  // Bottom rail
+  ctx.fillRect(fieldX - rail, fieldY + fieldH, fieldW + rail * 2, rail);
+  // Left rail
+  ctx.fillRect(fieldX - rail, fieldY, rail, fieldH);
+  // Right rail
+  ctx.fillRect(fieldX + fieldW, fieldY, rail, fieldH);
+
+  // Inner cushion edge (dark line between rail and cloth)
+  ctx.strokeStyle = '#4a4a4a';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(fieldX, fieldY, fieldW, fieldH);
+
   // Cloth
   ctx.fillStyle = themeConfig.cloth;
   ctx.beginPath();
-  ctx.roundRect(fieldX, fieldY, fieldW, fieldH, 10);
+  ctx.roundRect(fieldX + 2, fieldY + 2, fieldW - 4, fieldH - 4, 6);
   ctx.fill();
-
-  // Rails
-  ctx.strokeStyle = themeConfig.rail;
-  ctx.lineWidth = rail;
-  ctx.strokeRect(fieldX - rail / 2, fieldY - rail / 2, fieldW + rail, fieldH + rail);
 
   // Determine orientation
   const isPortrait = h > w;
