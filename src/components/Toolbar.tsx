@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Undo2, Redo2, Target } from 'lucide-react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -24,8 +24,8 @@ const BALL_GRADIENTS: Record<string, string> = {
 };
 
 export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
-  const { discipline, hapticEnabled } = useSettingsStore();
-  const { addBall, clearBalls } = useBallsStore();
+  const { discipline, hapticEnabled, showGuides, toggleGuides } = useSettingsStore();
+  const { addBall, clearBalls, undo, redo, canUndo, canRedo } = useBallsStore();
 
   const colors = DISCIPLINES[discipline].colors;
 
@@ -40,24 +40,54 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
     clearBalls();
   };
 
+  const handleUndo = () => {
+    if (hapticEnabled) vibrate(3);
+    undo();
+  };
+
+  const handleRedo = () => {
+    if (hapticEnabled) vibrate(3);
+    redo();
+  };
+
+  const handleToggleGuides = () => {
+    if (hapticEnabled) vibrate(3);
+    toggleGuides();
+  };
+
   return (
     <footer className="bg-slate-900/95 backdrop-blur-md border-t border-slate-700 w-full z-30 safe-area-bottom">
-      <div className="max-w-3xl mx-auto flex items-center justify-between p-2 sm:p-4 gap-2">
+      <div className="max-w-4xl mx-auto flex items-center justify-between p-2 sm:p-3 gap-1 sm:gap-2">
         {/* Menu Button */}
         <button
           onClick={onMenuOpen}
-          className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
+          aria-label="Menu"
         >
-          <Menu size={20} className="sm:w-6 sm:h-6" />
+          <Menu size={18} className="sm:w-5 sm:h-5" />
+        </button>
+
+        {/* Undo Button */}
+        <button
+          onClick={handleUndo}
+          disabled={!canUndo()}
+          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+            canUndo()
+              ? 'bg-slate-800 border-slate-700 text-slate-200'
+              : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
+          }`}
+          aria-label="Annuler"
+        >
+          <Undo2 size={18} className="sm:w-5 sm:h-5" />
         </button>
 
         {/* Ball Selector */}
-        <div className="flex flex-1 justify-center items-center gap-1.5 sm:gap-3 bg-slate-800/40 p-1.5 rounded-2xl border border-slate-700/50 overflow-x-auto no-scrollbar">
+        <div className="flex flex-1 justify-center items-center gap-1 sm:gap-2 bg-slate-800/40 p-1 sm:p-1.5 rounded-2xl border border-slate-700/50 overflow-x-auto no-scrollbar">
           {colors.map((color) => (
             <button
               key={color}
               onClick={() => handleAddBall(color)}
-              className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-lg ring-1 ring-white/10 active:scale-90 transition-transform ${
+              className={`flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg ring-1 ring-white/10 active:scale-90 transition-transform ${
                 BALL_GRADIENTS[color] || 'bg-slate-400'
               }`}
               aria-label={`Ajouter bille ${color}`}
@@ -65,12 +95,40 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
           ))}
         </div>
 
+        {/* Redo Button */}
+        <button
+          onClick={handleRedo}
+          disabled={!canRedo()}
+          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+            canRedo()
+              ? 'bg-slate-800 border-slate-700 text-slate-200'
+              : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
+          }`}
+          aria-label="Refaire"
+        >
+          <Redo2 size={18} className="sm:w-5 sm:h-5" />
+        </button>
+
+        {/* Guides Toggle */}
+        <button
+          onClick={handleToggleGuides}
+          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+            showGuides
+              ? 'bg-[#00a2ff]/20 border-[#00a2ff]/50 text-[#00a2ff]'
+              : 'bg-slate-800 border-slate-700 text-slate-400'
+          }`}
+          aria-label="Afficher guides"
+        >
+          <Target size={18} className="sm:w-5 sm:h-5" />
+        </button>
+
         {/* Clear Button */}
         <button
           onClick={handleClear}
-          className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
+          aria-label="Vider la table"
         >
-          <X size={20} className="sm:w-6 sm:h-6" />
+          <X size={18} className="sm:w-5 sm:h-5" />
         </button>
       </div>
     </footer>

@@ -279,6 +279,29 @@ export function drawBall(
   ctx.beginPath();
   ctx.arc(x - radius * 0.4, y - radius * 0.4, radius * 0.7, 0, Math.PI * 2);
   ctx.fill();
+
+  // Draw ball number (pastille) for numbered balls
+  if (ball.number !== undefined && ball.number > 0 && isEnglishPool) {
+    const pastilleRadius = radius * 0.35;
+    
+    // Pastille background (white circle)
+    ctx.fillStyle = '#F2F2F2';
+    ctx.beginPath();
+    ctx.arc(x, y, pastilleRadius, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pastille border
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    // Number text
+    ctx.fillStyle = '#000000';
+    ctx.font = `bold ${Math.round(pastilleRadius * 1.2)}px Arial`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(ball.number.toString(), x, y + 1);
+  }
 }
 
 export function drawAllBalls(

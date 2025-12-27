@@ -15,6 +15,8 @@ interface BallsState {
   clearBalls: () => void;
   undo: () => void;
   redo: () => void;
+  canUndo: () => boolean;
+  canRedo: () => boolean;
   saveToHistory: () => void;
 }
 
@@ -90,6 +92,10 @@ export const useBallsStore = create<BallsState>()(
           return state;
         });
       },
+
+      canUndo: () => get().historyIndex > 0,
+      
+      canRedo: () => get().historyIndex < get().history.length - 1,
     }),
     {
       name: 'poolstory-balls',
