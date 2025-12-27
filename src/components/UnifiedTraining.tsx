@@ -149,21 +149,28 @@ export function UnifiedTraining() {
 
   return (
     <div className="space-y-4">
-      {/* En-tête */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest flex items-center gap-2">
-          <Dumbbell size={14} />
-          Entraînement
-        </h3>
-        <button
-          onClick={() => setShowWeeklyProgram(!showWeeklyProgram)}
-          className={`p-2 rounded-lg transition-colors ${
-            showWeeklyProgram ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-slate-400'
-          }`}
-          title="Programme hebdomadaire"
-        >
-          <Calendar size={16} />
-        </button>
+      {/* En-tête explicatif */}
+      <div className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/50">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+            <Dumbbell size={16} />
+            Exercices d'entraînement
+          </h3>
+          <button
+            onClick={() => setShowWeeklyProgram(!showWeeklyProgram)}
+            className={`p-2 rounded-lg transition-colors min-h-[36px] min-w-[36px] ${
+              showWeeklyProgram ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-slate-400'
+            }`}
+            title="Programme hebdomadaire"
+          >
+            <Calendar size={16} />
+          </button>
+        </div>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          🎯 Choisissez des exercices adaptés à votre niveau et améliorez votre technique.
+          <br />
+          💡 Utilisez les filtres ci-dessous pour trouver les exercices parfaits pour vous.
+        </p>
       </div>
 
       {/* Programme hebdomadaire */}
@@ -204,68 +211,83 @@ export function UnifiedTraining() {
       {/* Filtres */}
       <div className="space-y-3">
         {/* Type d'entraînement */}
-        <div className="flex gap-2">
-          {[
-            { id: 'all', label: 'Tous', icon: <Target size={12} /> },
-            { id: 'basic', label: 'Base', icon: <Dumbbell size={12} /> },
-            { id: 'advanced', label: 'Avancé', icon: <Trophy size={12} /> }
-          ].map((type) => (
-            <button
-              key={type.id}
-              onClick={() => setSelectedType(type.id as 'all' | 'basic' | 'advanced')}
-              className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 rounded-lg text-xs font-medium transition-colors ${
-                selectedType === type.id
-                  ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
-                  : 'bg-slate-800/50 text-slate-400 border border-slate-700/50 hover:bg-slate-800'
-              }`}
-            >
-              {type.icon}
-              <span className="hidden xs:inline">{type.label}</span>
-            </button>
-          ))}
+        <div>
+          <h4 className="text-xs font-semibold text-slate-400 mb-2">Type d'exercices</h4>
+          <div className="flex gap-2">
+            {[
+              { id: 'all', label: 'Tous les exercices', icon: <Target size={12} />, desc: 'Voir tout' },
+              { id: 'basic', label: 'Exercices de base', icon: <Dumbbell size={12} />, desc: 'Fundamentaux' },
+              { id: 'advanced', label: 'Exercices avancés', icon: <Trophy size={12} />, desc: 'Expert' }
+            ].map((type) => (
+              <button
+                key={type.id}
+                onClick={() => setSelectedType(type.id as 'all' | 'basic' | 'advanced')}
+                title={type.desc}
+                className={`flex-1 flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg text-xs font-medium transition-colors min-h-[48px] ${
+                  selectedType === type.id
+                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
+                    : 'bg-slate-800/50 text-slate-400 border border-slate-700/50 hover:bg-slate-800'
+                }`}
+              >
+                {type.icon}
+                <span className="hidden xs:inline">{type.label.split(' ')[0]}</span>
+                <span className="xs:hidden text-[10px]">{type.label.split(' ')[0]}</span>
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-slate-500 mt-2">
+            {selectedType === 'all' && '📚 Affiche tous les exercices disponibles'}
+            {selectedType === 'basic' && '🎯 Exercices pour maîtriser les bases du billard'}
+            {selectedType === 'advanced' && '🏆 Exercices techniques pour joueurs expérimentés'}
+          </p>
         </div>
 
-        {/* Catégorie et niveau */}
-        <div className="flex gap-2">
-          {/* Catégorie */}
-          <div className="flex-1 relative">
-            <button
-              onClick={() => setSelectedCategory(selectedCategory === 'all' ? 'positioning' : 'all')}
-              className="w-full flex items-center justify-between p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors text-xs"
-            >
-              <div className="flex items-center gap-1">
-                <CategoryIcon size={14} className="text-slate-400" />
-                <span className="truncate">
-                  {selectedCategory === 'all' ? 'Toutes' : 
-                   selectedCategory === 'positioning' ? 'Position' :
-                   selectedCategory === 'technique' ? 'Technique' :
-                   selectedCategory === 'game' ? 'Jeu' :
-                   selectedCategory === 'drill' ? 'Exercices' :
-                   selectedCategory === 'control' ? 'Contrôle' :
-                   selectedCategory === 'bande' ? 'Bandes' :
-                   selectedCategory === 'strategy' ? 'Stratégie' :
-                   selectedCategory === 'mental' ? 'Mental' : 'Match'}
-                </span>
-              </div>
-              <ChevronDown size={12} className="text-slate-500" />
-            </button>
-          </div>
+        {/* Filtres supplémentaires */}
+        <div>
+          <h4 className="text-xs font-semibold text-slate-400 mb-2">Filtrer par catégorie et niveau</h4>
+          <div className="flex gap-2">
+            {/* Catégorie */}
+            <div className="flex-1 relative">
+              <button
+                onClick={() => setSelectedCategory(selectedCategory === 'all' ? 'positioning' : 'all')}
+                className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors text-xs min-h-[44px]"
+                title="Filtrer par catégorie d'exercice"
+              >
+                <div className="flex items-center gap-2">
+                  <CategoryIcon size={14} className="text-slate-400" />
+                  <span className="truncate font-medium">
+                    {selectedCategory === 'all' ? 'Toutes catégories' : 
+                     selectedCategory === 'positioning' ? 'Position' :
+                     selectedCategory === 'technique' ? 'Technique' :
+                     selectedCategory === 'game' ? 'Jeu' :
+                     selectedCategory === 'drill' ? 'Exercices' :
+                     selectedCategory === 'control' ? 'Contrôle' :
+                     selectedCategory === 'bande' ? 'Bandes' :
+                     selectedCategory === 'strategy' ? 'Stratégie' :
+                     selectedCategory === 'mental' ? 'Mental' : 'Match'}
+                  </span>
+                </div>
+                <ChevronDown size={12} className="text-slate-500" />
+              </button>
+            </div>
 
-          {/* Niveau */}
-          <div className="relative">
-            <select
-              value={selectedLevel}
-              onChange={(e) => setSelectedLevel(e.target.value as FilterLevel)}
-              className="appearance-none bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-2 text-xs text-slate-300 cursor-pointer pr-8"
-            >
-              <option value="all">Tous niveaux</option>
-              <option value="beginner">Débutant</option>
-              <option value="intermediate">Intermédiaire</option>
-              <option value="advanced">Avancé</option>
-              <option value="expert">Expert</option>
-              <option value="pro">Pro</option>
-            </select>
-            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            {/* Niveau */}
+            <div className="relative">
+              <select
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value as FilterLevel)}
+                className="appearance-none bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-3 text-xs text-slate-300 cursor-pointer pr-8 min-h-[44px] font-medium"
+                title="Filtrer par niveau de difficulté"
+              >
+                <option value="all">Tous niveaux</option>
+                <option value="beginner">🟢 Débutant</option>
+                <option value="intermediate">🟡 Intermédiaire</option>
+                <option value="advanced">🟠 Avancé</option>
+                <option value="expert">🔴 Expert</option>
+                <option value="pro">🏆 Pro</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>
