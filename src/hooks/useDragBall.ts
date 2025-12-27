@@ -143,7 +143,7 @@ export function useDragBall(
         }, LONG_PRESS_DURATION);
       }
     },
-    [balls, getCanvasCoords, getScreenCoords, metricsRef, hapticEnabled, contextMenu, clearLongPressTimer]
+    [balls, getCanvasCoords, getScreenCoords, metricsRef, hapticEnabled, contextMenu, clearLongPressTimer, canvasToFieldCoords, fieldToCanvasCoords]
   );
 
   const handlePointerMove = useCallback(
