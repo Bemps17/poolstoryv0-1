@@ -40,7 +40,7 @@ export function Home({ onStart }: HomeProps) {
     }));
   }, []);
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-4 relative overflow-hidden">
       {/* Particules de fond */}
       {particles.map((particle) => (
         <motion.div
@@ -68,7 +68,7 @@ export function Home({ onStart }: HomeProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-center max-w-md mx-auto relative z-10"
+        className="text-center max-w-lg w-full relative z-10 mx-auto"
       >
         {/* Logo avec effet de flottement */}
         <motion.div
@@ -124,27 +124,6 @@ export function Home({ onStart }: HomeProps) {
         >
           COMMENCER
         </motion.button>
-        
-        {/* Points indicateurs */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex justify-center gap-2 mt-8"
-        >
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: i * 0.2
-              }}
-              className="w-2 h-2 rounded-full bg-blue-400/50"
-            />
-          ))}
-        </motion.div>
       </motion.div>
     </div>
   );
