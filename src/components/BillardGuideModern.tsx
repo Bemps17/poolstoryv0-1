@@ -1,4 +1,4 @@
-import { Target, Circle } from 'lucide-react';
+import { Target, Circle, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { AccordionItem } from './Accordion';
 
@@ -98,6 +98,38 @@ const sections: GuideSection[] = [
           title: 'Respiration',
           description: 'Inspirez avant la frappe, expirez pendant',
           tip: 'Ne retenez pas votre souffle'
+        }
+      ]
+    },
+    {
+      id: 'rules',
+      title: '📖 Règles du jeu',
+      icon: <BookOpen size={18} />,
+      content: [
+        {
+          title: 'Objectif du jeu',
+          description: 'Empocher toutes les billes de votre groupe (rouges ou jaunes), puis la bille noire pour gagner.',
+          tip: 'La bille noire doit être empochée dans un coup séparé'
+        },
+        {
+          title: 'La casse',
+          description: 'Placez la blanche n\'importe où dans la zone de départ (baulk). Une casse est légale si 3 billes franchissent la ligne médiane ou sont empochées.',
+          tip: 'Si la noire est empochée à la casse, elle est replacée'
+        },
+        {
+          title: 'Choix des groupes',
+          description: 'Le groupe (rouge ou jaune) est déterminé par la première bille empochée légalement après la casse.',
+          tip: 'La table est "ouverte" jusqu\'au premier empochage valide'
+        },
+        {
+          title: 'Fautes principales',
+          description: 'Empocher la blanche, toucher une autre bille en premier, ne pas avoir un pied au sol, ou jouer hors de son tour.',
+          tip: 'Après une faute, l\'adversaire a "balle en main"'
+        },
+        {
+          title: 'Fin de partie',
+          description: 'Le joueur qui empoché toutes ses billes puis la noire légalement gagne. Empocher la noire trop tôt fait perdre.',
+          tip: 'La noire doit être annoncée si elle n\'est pas dans sa poche de destination'
         }
       ]
     }
