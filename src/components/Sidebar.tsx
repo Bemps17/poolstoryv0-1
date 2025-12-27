@@ -82,7 +82,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
           <div className="space-y-6">
             <motion.section variants={itemVariants} custom={2}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
-                Discipline
+                Jeu
               </h3>
               <div className="space-y-2">
                 <motion.button
@@ -188,7 +188,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
             </motion.section>
 
             <motion.section variants={itemVariants} custom={10}>
-              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Options de jeu</h3>
               
               {/* Presets for all disciplines */}
               <PresetSelector onSelect={onClose} />
