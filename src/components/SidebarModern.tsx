@@ -1,4 +1,4 @@
-import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -34,7 +34,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
     toggleHaptic
   } = useSettingsStore();
   const { balls, clearBalls } = useBallsStore();
-  const [activeSection, setActiveSection] = useState<'training' | 'settings' | 'discipline'>('training');
+  const [activeSection, setActiveSection] = useState<'training' | 'settings' | 'discipline'>('settings');
 
   // Swipe gesture to close sidebar
   useSwipeGesture({
@@ -61,6 +61,30 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
   const handleDisciplineChange = (newDiscipline: DisciplineKey) => {
     setDiscipline(newDiscipline);
     if (hapticEnabled) vibrate(5);
+  };
+
+  const handleInstallPWA = () => {
+    if (hapticEnabled) vibrate(5);
+    
+    // Vérifier si le prompt d'installation PWA est disponible
+    const deferredPrompt = (window as any).deferredPrompt;
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult: any) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('PWA installée');
+        }
+        (window as any).deferredPrompt = null;
+      });
+    } else {
+      // Fallback : guider l'utilisateur manuellement
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS) {
+        alert('Pour installer : 1. Appuyez sur Partager 2. "Sur l\'écran d\'accueil"');
+      } else {
+        alert('Pour installer : 1. Appuyez sur ⋮ 2. "Installer l\'application" ou "Ajouter à l\'écran d\'accueil"');
+      }
+    }
   };
 
   return (
@@ -264,8 +288,29 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
               transition={{ duration: 0.2 }}
               className="p-4 space-y-4"
             >
+              {/* Actions rapides */}
+              <div className="mb-4">
+                <h3 className="text-base font-bold text-slate-200 mb-3">⚡ Actions rapides</h3>
+                <div className="space-y-2">
+                  <button
+                    onClick={handleClear}
+                    className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 transition-all border border-red-500/50 text-red-400 font-medium"
+                  >
+                    <Trash2 size={18} />
+                    <span>Vider la table</span>
+                  </button>
+                  <button
+                    onClick={() => handleScreenshot(true)}
+                    className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 transition-all border border-blue-500/50 text-blue-400 font-medium"
+                  >
+                    <Share2 size={18} />
+                    <span>Partager</span>
+                  </button>
+                </div>
+              </div>
+
               <Accordion>
-                <AccordionItem title="🎨 Affichage" defaultOpen={true}>
+                <AccordionItem title="🎨 Affichage" defaultOpen={false}>
                   <div className="space-y-4">
                     <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-slate-800/50 transition-colors">
                       <div className="flex items-center gap-3">
@@ -381,6 +426,35 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                         </kbd>
                       </div>
                     ))}
+                  </div>
+                </AccordionItem>
+
+                <AccordionItem title="📱 Application" defaultOpen={true}>
+                  <div className="space-y-4">
+                    <div className="p-3 rounded-lg bg-slate-800/30">
+                      <h4 className="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-2">
+                        <Smartphone size={16} />
+                        Installer PoolStory
+                      </h4>
+                      <p className="text-xs text-slate-400 mb-3">
+                        Installez l'application pour un accès rapide et hors ligne
+                      </p>
+                      <button
+                        onClick={handleInstallPWA}
+                        className="w-full flex items-center justify-center gap-2 p-3 rounded-lg bg-green-500/20 hover:bg-green-500/30 transition-all border border-green-500/50 text-green-400 font-medium"
+                      >
+                        <Download size={18} />
+                        <span>Télécharger l'app</span>
+                      </button>
+                    </div>
+                    
+                    <div className="p-3 rounded-lg bg-slate-800/30">
+                      <h4 className="text-sm font-semibold text-slate-200 mb-2">Version</h4>
+                      <p className="text-xs text-slate-400">
+                        Version 1.0.0<br />
+                        PWA - Progressive Web App
+                      </p>
+                    </div>
                   </div>
                 </AccordionItem>
               </Accordion>

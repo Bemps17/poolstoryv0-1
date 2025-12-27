@@ -1,4 +1,4 @@
-import { Download, Upload, Target, Crosshair, RefreshCw, Brain, Zap, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell, Activity, Trash2 } from 'lucide-react';
+import { Download, Upload, Target, Crosshair, RefreshCw, Brain, Zap, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell, Activity } from 'lucide-react';
 import { useState } from 'react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -368,21 +368,7 @@ export function UnifiedTraining() {
         </AnimatePresence>
       </div>
 
-      {/* Actions rapides */}
-      <div className="space-y-2">
-        <button
-          onClick={() => {
-            const { clearBalls } = useBallsStore.getState();
-            if (hapticEnabled) vibrate(10);
-            clearBalls();
-          }}
-          className="w-full flex items-center gap-3 p-3 rounded-lg bg-red-500/20 hover:bg-red-500/30 transition-colors border border-red-500/50 text-red-400"
-        >
-          <Trash2 size={18} />
-          <span className="text-sm font-medium">Vider la table</span>
-        </button>
-      </div>
-
+      
       {/* Statistiques */}
       <div className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/30">
         <h4 className="text-xs font-semibold text-slate-400 mb-2">📊 Progression</h4>
