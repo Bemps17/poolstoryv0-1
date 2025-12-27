@@ -4,6 +4,16 @@ import { useCanvas, useDragBall, useBallDuplication } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { TrainingGuides } from './TrainingGuides';
 
+interface CanvasMetrics {
+  w: number;
+  h: number;
+  fieldW: number;
+  fieldH: number;
+  rColor: number;
+  fieldX: number;
+  fieldY: number;
+}
+
 export interface CanvasHandle {
   takeScreenshot: (share?: boolean) => Promise<void>;
   getMetrics: () => { w: number; h: number; fieldW: number; fieldH: number; rColor: number } | null;
@@ -36,10 +46,38 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
   const baseScaleRef = useRef(1);
   const lastTapRef = useRef<number>(0);
   const [loading, setLoading] = useState(true);
+  const [canvasState, setCanvasState] = useState<{
+    element: HTMLCanvasElement | null;
+    context: CanvasRenderingContext2D | null;
+    metrics: CanvasMetrics | null;
+  }>({
+    element: null,
+    context: null,
+    metrics: null,
+  });
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 300);
     return () => clearTimeout(t);
+  }, []);
+
+  // Update canvas state when refs change
+  useEffect(() => {
+    const updateState = () => {
+      setCanvasState({
+        element: canvasRef.current,
+        context: canvasRef.current?.getContext('2d') || null,
+        metrics: metricsRef.current,
+      });
+    };
+    
+    // Initial update
+    updateState();
+    
+    // Set up a timer to check for updates
+    const interval = setInterval(updateState, 100);
+    
+    return () => clearInterval(interval);
   }, []);
 
   const clampScale = (v: number) => Math.min(1.6, Math.max(0.7, v));
@@ -233,9 +271,9 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
         {/* Training Guides Overlay */}
         {showGuides && (
           <TrainingGuides 
-            canvas={canvasRef.current} 
-            ctx={canvasRef.current?.getContext('2d')} 
-            metrics={metricsRef.current} 
+            canvas={canvasState.element} 
+            ctx={canvasState.context} 
+            metrics={canvasState.metrics} 
           />
         )}
       </div>

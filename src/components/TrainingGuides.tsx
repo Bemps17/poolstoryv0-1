@@ -1,13 +1,23 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { calculateTrajectory, calculateGhostBall, calculateAngle, calculateDistance } from '../utils/physics';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Ball } from '../types';
 
+interface CanvasMetrics {
+  w: number;
+  h: number;
+  fieldW: number;
+  fieldH: number;
+  rColor: number;
+  fieldX: number;
+  fieldY: number;
+}
+
 interface TrainingGuidesProps {
   canvas: HTMLCanvasElement | null;
   ctx: CanvasRenderingContext2D | null | undefined;
-  metrics: any;
+  metrics: CanvasMetrics | null;
 }
 
 export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
@@ -46,44 +56,45 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
   };
 
   // Dessiner la trajectoire
-  const drawTrajectory = (startX: number, startY: number, endX: number, endY: number) => {
+  const drawTrajectory = useCallback((startX: number, startY: number, endX: number, endY: number) => {
     if (!ctx || !canvas) return;
 
     const trajectory = calculateTrajectory(startX, startY, endX, endY);
     
-    ctx.save();
-    ctx.strokeStyle = '#00a2ff';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([10, 5]);
+    const context = ctx;
+    context.save();
+    context.strokeStyle = '#00a2ff';
+    context.lineWidth = 2;
+    context.setLineDash([10, 5]);
     
-    ctx.beginPath();
+    context.beginPath();
     let isFirst = true;
     
     for (const point of trajectory) {
-      const canvas = normalizedToCanvas(point.x, point.y);
+      const canvasPos = normalizedToCanvas(point.x, point.y);
       
       if (isFirst) {
-        ctx.moveTo(canvas.x, canvas.y);
+        context.moveTo(canvasPos.x, canvasPos.y);
         isFirst = false;
       } else {
-        ctx.lineTo(canvas.x, canvas.y);
+        context.lineTo(canvasPos.x, canvasPos.y);
       }
       
       // Dessiner les points de rebond
       if (point.type === 'bounce') {
-        ctx.fillStyle = '#ff6b6b';
-        ctx.beginPath();
-        ctx.arc(canvas.x, canvas.y, 6, 0, Math.PI * 2);
-        ctx.fill();
+        context.fillStyle = '#ff6b6b';
+        context.beginPath();
+        context.arc(canvasPos.x, canvasPos.y, 6, 0, Math.PI * 2);
+        context.fill();
       }
     }
     
-    ctx.stroke();
-    ctx.restore();
-  };
+    context.stroke();
+    context.restore();
+  }, [ctx, canvas, metrics]);
 
   // Dessiner la ghost ball
-  const drawGhostBall = (targetBall: Ball) => {
+  const drawGhostBall = useCallback((targetBall: Ball) => {
     const cueBall = getCueBall();
     if (!cueBall || !ctx || !canvas) return;
 
@@ -92,30 +103,31 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
 
     const canvasPos = normalizedToCanvas(ghost.x, ghost.y);
     
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = '#00a2ff';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([5, 5]);
+    const context = ctx;
+    context.save();
+    context.globalAlpha = 0.5;
+    context.strokeStyle = '#00a2ff';
+    context.lineWidth = 2;
+    context.setLineDash([5, 5]);
     
     // Cercle de la ghost ball
-    ctx.beginPath();
-    ctx.arc(canvasPos.x, canvasPos.y, metrics.rColor, 0, Math.PI * 2);
-    ctx.stroke();
+    context.beginPath();
+    context.arc(canvasPos.x, canvasPos.y, metrics?.rColor || 15, 0, Math.PI * 2);
+    context.stroke();
     
     // Ligne de visée
     const cueCanvas = normalizedToCanvas(cueBall.x, cueBall.y);
     
-    ctx.beginPath();
-    ctx.moveTo(cueCanvas.x, cueCanvas.y);
-    ctx.lineTo(ghost.x, ghost.y);
-    ctx.stroke();
+    context.beginPath();
+    context.moveTo(cueCanvas.x, cueCanvas.y);
+    context.lineTo(ghost.x, ghost.y);
+    context.stroke();
     
-    ctx.restore();
-  };
+    context.restore();
+  }, [ctx, canvas, metrics]);
 
   // Dessiner les angles
-  const drawAngles = () => {
+  const drawAngles = useCallback(() => {
     const cueBall = getCueBall();
     if (!cueBall || !ctx || !canvas) return;
 
@@ -132,75 +144,78 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
         { x: cueBall.x, y: cueBall.y }
       );
       
-      ctx.save();
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '12px monospace';
-      ctx.fillText(`${Math.round(angle)}°`, ballCanvas.x + 20, ballCanvas.y - 20);
+      const context = ctx;
+      context.save();
+      context.fillStyle = '#fbbf24';
+      context.font = '12px monospace';
+      context.fillText(`${Math.round(angle)}°`, ballCanvas.x + 20, ballCanvas.y - 20);
       
       // Dessiner l'arc d'angle
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(ballCanvas.x, ballCanvas.y, 30, 0, (angle * Math.PI) / 180);
-      ctx.stroke();
-      ctx.restore();
+      context.strokeStyle = '#fbbf24';
+      context.lineWidth = 1;
+      context.beginPath();
+      context.arc(ballCanvas.x, ballCanvas.y, 30, 0, (angle * Math.PI) / 180);
+      context.stroke();
+      context.restore();
     });
-  };
+  }, [ctx, canvas, metrics, balls]);
 
   // Dessiner le système de coordonnées
-  const drawSystem = () => {
-    if (!ctx || !canvas) return;
+  const drawSystem = useCallback(() => {
+    if (!ctx || !canvas || !metrics) return;
 
-    ctx.save();
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 1;
-    ctx.font = '10px monospace';
-    ctx.fillStyle = '#64748b';
+    const context = ctx;
+    context.save();
+    context.strokeStyle = '#64748b';
+    context.lineWidth = 1;
+    context.font = '10px monospace';
+    context.fillStyle = '#64748b';
     
     // Grille de coordonnées
     for (let x = 0; x <= 10; x++) {
       const canvasX = metrics.fieldX + (x / 10) * metrics.fieldW;
-      ctx.beginPath();
-      ctx.moveTo(canvasX, metrics.fieldY);
-      ctx.lineTo(canvasX, metrics.fieldY + metrics.fieldH);
-      ctx.stroke();
+      context.beginPath();
+      context.moveTo(canvasX, metrics.fieldY);
+      context.lineTo(canvasX, metrics.fieldY + metrics.fieldH);
+      context.stroke();
       
       if (x % 2 === 0) {
-        ctx.fillText(`0.${x}`, canvasX - 10, metrics.fieldY + metrics.fieldH + 15);
+        context.fillText(`0.${x}`, canvasX - 10, metrics.fieldY + metrics.fieldH + 15);
       }
     }
     
     for (let y = 0; y <= 10; y++) {
       const canvasY = metrics.fieldY + (y / 10) * metrics.fieldH;
-      ctx.beginPath();
-      ctx.moveTo(metrics.fieldX, canvasY);
-      ctx.lineTo(metrics.fieldX + metrics.fieldW, canvasY);
-      ctx.stroke();
+      context.beginPath();
+      context.moveTo(metrics.fieldX, canvasY);
+      context.lineTo(metrics.fieldX + metrics.fieldW, canvasY);
+      context.stroke();
       
       if (y % 2 === 0) {
-        ctx.fillText(`0.${y}`, metrics.fieldX - 30, canvasY + 3);
+        context.fillText(`0.${y}`, metrics.fieldX - 30, canvasY + 3);
       }
     }
     
     // Coordonnées des billes
     balls.forEach(ball => {
       const canvas = normalizedToCanvas(ball.x, ball.y);
-      ctx.fillStyle = '#00a2ff';
-      ctx.fillText(`(${ball.x.toFixed(2)}, ${ball.y.toFixed(2)})`, canvas.x + 15, canvas.y - 15);
+      context.fillStyle = '#00a2ff';
+      context.fillText(`(${ball.x.toFixed(2)}, ${ball.y.toFixed(2)})`, canvas.x + 15, canvas.y - 15);
     });
     
-    ctx.restore();
-  };
+    context.restore();
+  }, [ctx, canvas, metrics, balls]);
 
   // Dessiner les mesures
-  const drawMeasure = () => {
-    if (!ctx || !canvas) return;
+  const drawMeasure = useCallback(() => {
+    if (!ctx || !canvas || !metrics) return;
 
-    ctx.save();
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 1;
-    ctx.font = '10px monospace';
-    ctx.fillStyle = '#10b981';
+    const context = ctx;
+    context.save();
+    context.strokeStyle = '#10b981';
+    context.lineWidth = 1;
+    context.font = '10px monospace';
+    context.fillStyle = '#10b981';
     
     // Mesurer la distance entre la bille blanche et les autres billes
     const cueBall = getCueBall();
@@ -214,22 +229,22 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
       const ballCanvas = normalizedToCanvas(ball.x, ball.y);
       
       // Ligne de mesure
-      ctx.beginPath();
-      ctx.moveTo(cueCanvas.x, cueCanvas.y);
-      ctx.lineTo(ballCanvas.x, ballCanvas.y);
-      ctx.stroke();
+      context.beginPath();
+      context.moveTo(cueCanvas.x, cueCanvas.y);
+      context.lineTo(ballCanvas.x, ballCanvas.y);
+      context.stroke();
       
       // Distance au milieu
       const midX = (cueCanvas.x + ballCanvas.x) / 2;
       const midY = (cueCanvas.y + ballCanvas.y) / 2;
-      ctx.fillText(`${(distance * 100).toFixed(1)}cm`, midX, midY - 5);
+      context.fillText(`${(distance * 100).toFixed(1)}cm`, midX, midY - 5);
     });
     
-    ctx.restore();
-  };
+    context.restore();
+  }, [ctx, canvas, metrics, balls]);
 
   // Gérer le mouvement de la souris
-  const handleMouseMove = (e: MouseEvent) => {
+  const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!canvas) return;
     
     const rect = canvas.getBoundingClientRect();
@@ -248,14 +263,14 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
         Math.pow(x - ballCanvas.x, 2) + Math.pow(y - ballCanvas.y, 2)
       );
       
-      if (distance < minDistance && distance < metrics.rColor * 2) {
+      if (distance < minDistance && distance < (metrics?.rColor || 15) * 2) {
         minDistance = distance;
         closestBall = ball;
       }
     });
     
     selectedBallRef.current = closestBall;
-  };
+  }, [canvas, balls, metrics]);
 
   // Effet principal
   useEffect(() => {
@@ -303,7 +318,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
     return () => {
       canvas.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [canvas, ctx, metrics, balls, guideMode]);
+  }, [canvas, ctx, metrics, balls, guideMode, drawTrajectory, drawGhostBall, drawAngles, drawSystem, drawMeasure, handleMouseMove, getCueBall]);
 
   return null;
 }
