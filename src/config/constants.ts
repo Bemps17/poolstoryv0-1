@@ -1,27 +1,63 @@
 export const DISCIPLINES = {
+  // Ultimate Pool / English 8-Ball (Rasson Apollo)
+  ultimatePool: {
+    name: 'Ultimate Pool',
+    ratio: 2,
+    ballDiameter: 50.8,        // mm (2 inches)
+    cueBallDiameter: 47.6,     // mm (1 7/8 inches) - smaller for separator
+    tableWidth: 1830,          // mm playing surface
+    tableHeight: 910,          // mm playing surface
+    pocketCorner: 86,          // mm diameter
+    pocketSide: 102,           // mm diameter
+    railHeight: 35,            // mm (Apollo specific)
+    holes: true,
+    colors: ['white', 'red', 'yellow', 'black'] as const,
+    ballCount: { red: 7, yellow: 7, black: 1, white: 1 }
+  },
+  // Pool US (American 8-Ball / 9-Ball)
   pool: { 
     name: 'Pool US', 
     ratio: 2, 
-    ballSize: 57.15, 
+    ballDiameter: 57.15,       // mm (2 1/4 inches)
+    cueBallDiameter: 57.15,
+    tableWidth: 2540,          // mm (9ft table)
+    tableHeight: 1270,
+    pocketCorner: 114,         // mm
+    pocketSide: 127,           // mm
+    railHeight: 37,
     holes: true, 
-    colors: ['white', 'red', 'yellow', 'black', 'blue'] as const,
-    tableWidth: 2540 // mm
+    colors: ['white', 'yellow', 'blue', 'red', 'purple', 'orange', 'green', 'brown', 'black'] as const,
+    ballCount: { solids: 7, stripes: 7, black: 1, white: 1 }
   },
+  // Snooker
   snooker: { 
     name: 'Snooker', 
     ratio: 2, 
-    ballSize: 52.5, 
+    ballDiameter: 52.5,        // mm
+    cueBallDiameter: 52.5,
+    tableWidth: 3569,          // mm (12ft table)
+    tableHeight: 1778,
+    pocketCorner: 86,          // mm
+    pocketSide: 89,            // mm
+    railHeight: 37,
     holes: true, 
     colors: ['white', 'red', 'yellow', 'green', 'brown', 'blue', 'pink', 'black'] as const,
-    tableWidth: 3569 // mm
+    ballCount: { red: 15, yellow: 1, green: 1, brown: 1, blue: 1, pink: 1, black: 1, white: 1 }
   },
+  // Carambole (French Billiards)
   carom: { 
     name: 'Carambole', 
     ratio: 2, 
-    ballSize: 61.5, 
+    ballDiameter: 61.5,        // mm
+    cueBallDiameter: 61.5,
+    tableWidth: 2840,          // mm
+    tableHeight: 1420,
+    pocketCorner: 0,
+    pocketSide: 0,
+    railHeight: 37,
     holes: false, 
     colors: ['white', 'yellow', 'red'] as const,
-    tableWidth: 2840 // mm
+    ballCount: { white: 1, yellow: 1, red: 1 }
   }
 } as const;
 

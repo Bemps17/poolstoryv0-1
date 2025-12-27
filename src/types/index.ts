@@ -93,4 +93,6 @@ export interface CanvasMetrics {
   fieldY: number;
   fieldW: number;
   fieldH: number;
+  pocketCornerR: number;
+  pocketSideR: number;
 }

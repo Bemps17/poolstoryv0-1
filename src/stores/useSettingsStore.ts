@@ -23,7 +23,7 @@ interface SettingsState {
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
-      discipline: 'pool',
+      discipline: 'ultimatePool',
       theme: 'standard',
       isTV: false,
       is3D: false,

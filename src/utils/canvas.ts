@@ -7,9 +7,27 @@ export function getMetrics(
   discipline: DisciplineKey
 ): CanvasMetrics {
   const disc = DISCIPLINES[discipline];
-  const pxMM = canvas.width / disc.tableWidth;
-  const rail = canvas.width * 0.05;
-  const rColor = (disc.ballSize / 2) * pxMM * 25;
+  
+  // Rail width as percentage of canvas
+  const railWidthRatio = 0.04;
+  const rail = canvas.width * railWidthRatio;
+  
+  // Playing field dimensions (inside rails)
+  const fieldW = canvas.width - rail * 2;
+  const fieldH = canvas.height - rail * 2;
+  
+  // Scale: pixels per mm based on playing surface width
+  const pxMM = fieldW / disc.tableWidth;
+  
+  // Ball radius in pixels (using actual ball diameter from specs)
+  const ballDiameter = disc.ballDiameter;
+  const cueBallDiameter = disc.cueBallDiameter;
+  const rColor = (ballDiameter / 2) * pxMM;
+  const rWhite = (cueBallDiameter / 2) * pxMM;
+  
+  // Pocket radii in pixels
+  const pocketCornerR = (disc.pocketCorner / 2) * pxMM;
+  const pocketSideR = (disc.pocketSide / 2) * pxMM;
   
   return {
     w: canvas.width,
@@ -17,11 +35,13 @@ export function getMetrics(
     pxMM,
     rail,
     rColor,
-    rWhite: rColor,
+    rWhite,
     fieldX: rail,
     fieldY: rail,
-    fieldW: canvas.width - rail * 2,
-    fieldH: canvas.height - rail * 2,
+    fieldW,
+    fieldH,
+    pocketCornerR,
+    pocketSideR,
   };
 }
 
@@ -32,7 +52,7 @@ export function drawTable(
   theme: ThemeKey,
   showGuides: boolean
 ): void {
-  const { w, h, rail, fieldX, fieldY, fieldW, fieldH, rColor } = metrics;
+  const { w, h, rail, fieldX, fieldY, fieldW, fieldH } = metrics;
   const themeConfig = THEMES[theme];
   const disc = DISCIPLINES[discipline];
 
@@ -62,29 +82,53 @@ export function drawTable(
 
   // Pockets
   if (disc.holes) {
-    const pR = rColor * 1.8;
-    const locs: [number, number][] = [
+    const { pocketCornerR, pocketSideR } = metrics;
+    
+    // Corner pockets
+    const cornerPockets: [number, number][] = [
       [fieldX, fieldY],
-      [fieldX + fieldW / 2, fieldY],
       [fieldX + fieldW, fieldY],
       [fieldX, fieldY + fieldH],
-      [fieldX + fieldW / 2, fieldY + fieldH],
       [fieldX + fieldW, fieldY + fieldH],
     ];
+    
+    // Side pockets (center of long rails)
+    const sidePockets: [number, number][] = [
+      [fieldX + fieldW / 2, fieldY],
+      [fieldX + fieldW / 2, fieldY + fieldH],
+    ];
 
-    locs.forEach(([px, py]) => {
+    // Draw corner pockets
+    cornerPockets.forEach(([px, py]) => {
       if (themeConfig.pocketGlow) {
-        const g = ctx.createRadialGradient(px, py, 0, px, py, pR * 2);
+        const g = ctx.createRadialGradient(px, py, 0, px, py, pocketCornerR * 2);
         g.addColorStop(0, 'rgba(0,162,255,0.15)');
         g.addColorStop(1, 'transparent');
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(px, py, pR * 2, 0, Math.PI * 2);
+        ctx.arc(px, py, pocketCornerR * 2, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = '#050505';
       ctx.beginPath();
-      ctx.arc(px, py, pR, 0, Math.PI * 2);
+      ctx.arc(px, py, pocketCornerR, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    
+    // Draw side pockets (larger)
+    sidePockets.forEach(([px, py]) => {
+      if (themeConfig.pocketGlow) {
+        const g = ctx.createRadialGradient(px, py, 0, px, py, pocketSideR * 2);
+        g.addColorStop(0, 'rgba(0,162,255,0.15)');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, pocketSideR * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#050505';
+      ctx.beginPath();
+      ctx.arc(px, py, pocketSideR, 0, Math.PI * 2);
       ctx.fill();
     });
   }
