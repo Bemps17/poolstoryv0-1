@@ -45,6 +45,12 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'poolstory-settings',
+      onRehydrateStorage: () => (state) => {
+        // Force Ultimate Pool as default discipline on first load
+        if (state && !state.discipline) {
+          state.discipline = 'ultimatePool';
+        }
+      },
     }
   )
 );

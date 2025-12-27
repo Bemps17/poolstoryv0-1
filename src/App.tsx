@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { Sidebar, Toolbar, Canvas, Canvas3D } from './components';
 import type { CanvasHandle } from './components/Canvas';
 import { useAutoSave, useKeyboardShortcuts } from './hooks';
@@ -8,7 +8,14 @@ import { THEMES } from './config/constants';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
-  const { theme, isTV, is3D } = useSettingsStore();
+  const { theme, isTV, is3D, discipline, setDiscipline } = useSettingsStore();
+  
+  // Force Ultimate Pool as default discipline on app load
+  useEffect(() => {
+    if (discipline !== 'ultimatePool') {
+      setDiscipline('ultimatePool');
+    }
+  }, [discipline, setDiscipline]);
   
   // Enable keyboard shortcuts
   useKeyboardShortcuts();
