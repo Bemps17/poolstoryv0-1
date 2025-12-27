@@ -1,4 +1,4 @@
-import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -15,6 +15,7 @@ interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
   onScreenshot?: (share?: boolean) => void;
+  onToggleFullscreen?: () => void;
 }
 
 const sidebarVariants = {
@@ -22,7 +23,7 @@ const sidebarVariants = {
   open: { x: 0, transition: { type: 'spring' as const, stiffness: 400, damping: 40 } },
 };
 
-export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
+export function SidebarModern({ isOpen, onClose, onScreenshot, onToggleFullscreen }: SidebarProps) {
   const { 
     discipline, 
     setDiscipline, 
@@ -100,6 +101,18 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         <div className="flex items-center justify-between p-4">
           <h2 className="text-xl font-bold text-white tracking-tight">PoolStory</h2>
           <div className="flex items-center gap-2">
+            {onToggleFullscreen && (
+              <button
+                onClick={() => {
+                  if (hapticEnabled) vibrate(3);
+                  onToggleFullscreen();
+                }}
+                className="p-2.5 rounded-xl hover:bg-slate-800 transition-colors"
+                title="Plein écran"
+              >
+                <Maximize2 size={20} className="text-slate-400" />
+              </button>
+            )}
             <button
               onClick={() => handleScreenshot(true)}
               className="p-2.5 rounded-xl hover:bg-slate-800 transition-colors"

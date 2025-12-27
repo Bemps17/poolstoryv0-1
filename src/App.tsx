@@ -87,6 +87,7 @@ function App() {
           isOpen={menuOpen}
           onClose={() => setMenuOpen(false)}
           onScreenshot={handleScreenshot}
+          onToggleFullscreen={isSupported ? toggleFullscreen : undefined}
         />
       )}
 
@@ -100,7 +101,6 @@ function App() {
         <Toolbar
           onMenuOpen={() => setMenuOpen(true)}
           getPosition={getAddBallPosition}
-          onToggleFullscreen={isSupported ? toggleFullscreen : undefined}
         />
       )}
     </div>

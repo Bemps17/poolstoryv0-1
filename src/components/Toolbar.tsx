@@ -1,4 +1,4 @@
-import { Menu, Undo2, Redo2, Maximize2 } from 'lucide-react';
+import { Menu, Undo2, Redo2 } from 'lucide-react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { vibrate } from '../utils/helpers';
@@ -8,11 +8,10 @@ import type { BallColor } from '../config/constants';
 interface ToolbarProps {
   onMenuOpen: () => void;
   getPosition: () => { centerX: number; centerY: number };
-  onToggleFullscreen?: () => void;
 }
 
 
-export function Toolbar({ onMenuOpen, getPosition, onToggleFullscreen }: ToolbarProps) {
+export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
   const { hapticEnabled } = useSettingsStore();
   const { addBall, undo, redo, canUndo, canRedo } = useBallsStore();
 
@@ -74,19 +73,8 @@ export function Toolbar({ onMenuOpen, getPosition, onToggleFullscreen }: Toolbar
           <Redo2 size={20} className="xs:w-5 xs:h-5 sm:w-5 sm:h-5 md:w-5 md:h-5" />
         </button>
 
-        {/* Fullscreen Button */}
-        {onToggleFullscreen && (
-          <button
-            onClick={() => {
-              if (hapticEnabled) vibrate(3);
-              onToggleFullscreen();
-            }}
-            aria-label="Plein écran"
-            className="flex-shrink-0 w-11 h-11 xs:w-12 xs:h-12 sm:w-12 sm:h-12 md:w-12 md:h-12 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-slate-200 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-          >
-            <Maximize2 size={20} className="xs:w-5 xs:h-5 sm:w-5 sm:h-5 md:w-5 md:h-5" />
-          </button>
-        )}
+        {/* Spacer */}
+        <div className="flex-1" />
       </div>
     </footer>
   );
