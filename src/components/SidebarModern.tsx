@@ -34,7 +34,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
     toggleHaptic
   } = useSettingsStore();
   const { balls, clearBalls } = useBallsStore();
-  const [activeSection, setActiveSection] = useState<'training' | 'settings' | 'discipline'>('settings');
+  const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>('exercises');
 
   // Swipe gesture to close sidebar
   useSwipeGesture({
@@ -118,7 +118,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         {/* Sélecteur de discipline */}
         <div className="px-4 pb-4">
           <button
-            onClick={() => setActiveSection(activeSection === 'discipline' ? 'training' : 'discipline')}
+            onClick={() => setActiveSection(activeSection === 'discipline' ? 'exercises' : 'discipline')}
               className={`w-full flex items-center justify-between p-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 transition-all border border-slate-700/50 ${
                 activeSection === 'discipline' ? 'ring-2 ring-blue-500/50' : ''
               }`}
@@ -160,7 +160,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                     key={key}
                     onClick={() => {
                       handleDisciplineChange(key as DisciplineKey);
-                      setActiveSection('training');
+                      setActiveSection('exercises');
                     }}
                     className={`w-full flex items-center justify-between p-3 rounded-xl transition-all ${
                       discipline === key
@@ -191,18 +191,29 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         </div>
       </div>
 
-      {/* Navigation tabs - plus gros pour tactile */}
+      {/* Navigation tabs - 3 onglets équilibrés */}
       <div className="flex border-b border-slate-800 flex-shrink-0">
         <button
-          onClick={() => setActiveSection('training')}
+          onClick={() => setActiveSection('exercises')}
           className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 transition-all ${
-            activeSection === 'training'
+            activeSection === 'exercises'
               ? 'text-blue-400 bg-slate-800/50 border-b-2 border-blue-400'
               : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
           }`}
         >
           <Dumbbell size={24} />
-          <span className="text-sm font-semibold">Entraînement</span>
+          <span className="text-sm font-semibold">Exercices</span>
+        </button>
+        <button
+          onClick={() => setActiveSection('guides')}
+          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 transition-all ${
+            activeSection === 'guides'
+              ? 'text-blue-400 bg-slate-800/50 border-b-2 border-blue-400'
+              : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
+          }`}
+        >
+          <BookOpen size={24} />
+          <span className="text-sm font-semibold">Guides</span>
         </button>
         <button
           onClick={() => setActiveSection('settings')}
@@ -230,52 +241,29 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
       {/* Content */}
       <div className="flex-1 overflow-y-auto">
         <AnimatePresence mode="wait">
-          {activeSection === 'training' && (
+          {activeSection === 'exercises' && (
             <motion.div
-              key="training"
+              key="exercises"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.2 }}
-              className="p-4 space-y-4"
+              className="p-4"
             >
-              {/* Théorie et guides */}
-              <div>
-                <h3 className="text-base font-bold text-slate-200 mb-3 flex items-center gap-2">
-                  <BookOpen size={18} />
-                  Théorie & Guides
-                </h3>
-                <BillardGuideModern />
-              </div>
-              
-              {/* Exercices */}
-              <div>
-                <h3 className="text-base font-bold text-slate-200 mb-3 flex items-center gap-2">
-                  <Dumbbell size={18} />
-                  Exercices d'entraînement
-                </h3>
-                <UnifiedTraining />
-              </div>
+              <UnifiedTraining />
+            </motion.div>
+          )}
 
-              {/* Actions rapides - flottantes en bas */}
-              <div className="sticky bottom-0 bg-slate-900/95 backdrop-blur-sm -mx-4 px-4 py-3 border-t border-slate-800">
-                <div className="flex gap-3">
-                  <button
-                    onClick={handleClear}
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 transition-all border border-red-500/50 text-red-400 font-medium"
-                  >
-                    <Trash2 size={18} />
-                    <span>Vider</span>
-                  </button>
-                  <button
-                    onClick={() => handleScreenshot(true)}
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 transition-all border border-blue-500/50 text-blue-400 font-medium"
-                  >
-                    <Share2 size={18} />
-                    <span>Partager</span>
-                  </button>
-                </div>
-              </div>
+          {activeSection === 'guides' && (
+            <motion.div
+              key="guides"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+              className="p-4"
+            >
+              <BillardGuideModern />
             </motion.div>
           )}
 
