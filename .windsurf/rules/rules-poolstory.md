@@ -1,3 +1,7 @@
+---
+trigger: model_decision
+description: for safety and security
+---
 # PoolStory – Règles projet
 
 ## Principes généraux

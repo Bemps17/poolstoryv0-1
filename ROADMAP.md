@@ -1,19 +1,20 @@
 # PoolStory – Roadmap (PWA + Firebase)
 
-## Phase 0 — Bootstrap & PWA (1-2 jours)
+## Phase 0 — Bootstrap & PWA (1-2 jours) ✅ EN COURS
 
-- Init Vite React TS + Tailwind + ESlint/Prettier.
-- Config Firebase SDK + env (.env).
-- PWA: `vite-plugin-pwa`, manifest, SW (cache-first static, network-first API).
-- Déploiement Hosting + domaines autorisés Auth.
-- Auto-save local (LocalStorage + IndexedDB), restauration au démarrage.
+- [x] Init Vite React TS + Tailwind + ESlint/Prettier.
+- [x] Config Firebase SDK + env (.env).
+- [x] PWA: `vite-plugin-pwa`, manifest, SW (cache-first static, network-first API).
+- [x] Auto-save local (LocalStorage), restauration au démarrage.
+- [ ] Déploiement Hosting + domaines autorisés Auth.
+- [ ] Générer icônes PWA (192x192, 512x512).
 
-## Phase 0.5 — Architecture & State (2-3 jours)
+## Phase 0.5 — Architecture & State (2-3 jours) ✅ FAIT
 
-- Stores Zustand: balls, settings (discipline, theme, guides, tv, is3D).
-- Hooks: `useCanvas2D`, `useDragBall`, `useResponsiveCanvas`, `useFirebaseAutoSave`.
-- Services Firebase (Firestore/Storage/Auth) avec typage.
-- Séparation `services/`, `stores/`, `hooks/`, `utils/`, `components/`.
+- [x] Stores Zustand: balls, settings (discipline, theme, guides, tv, is3D).
+- [x] Hooks: `useCanvas`, `useDragBall`, `useAutoSave`.
+- [x] Config Firebase (Firestore/Storage/Auth) avec typage.
+- [x] Séparation `services/`, `stores/`, `hooks/`, `utils/`, `components/`.
 
 ## Phase 1 — UI/UX Mobile-first (2-3 jours)
 
