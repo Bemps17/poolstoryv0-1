@@ -1,4 +1,4 @@
-import { Menu, X, Undo2, Redo2, Target, Grid3X3 } from 'lucide-react';
+import { Menu, X, Undo2, Redo2, Grid3X3 } from 'lucide-react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { vibrate } from '../utils/helpers';
@@ -12,7 +12,7 @@ interface ToolbarProps {
 
 
 export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
-  const { hapticEnabled, showGuides, toggleGuides, snapToGrid, toggleSnapToGrid } = useSettingsStore();
+  const { hapticEnabled, snapToGrid, toggleSnapToGrid } = useSettingsStore();
   const { addBall, clearBalls, undo, redo, canUndo, canRedo } = useBallsStore();
 
   const handleAddBall = (color: BallColor) => {
@@ -33,11 +33,6 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
   const handleRedo = () => {
     if (hapticEnabled) vibrate(3);
     redo();
-  };
-
-  const handleToggleGuides = () => {
-    if (hapticEnabled) vibrate(3);
-    toggleGuides();
   };
 
   return (
@@ -81,19 +76,6 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
           aria-label="Refaire"
         >
           <Redo2 size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
-        </button>
-
-        {/* Guides Toggle */}
-        <button
-          onClick={handleToggleGuides}
-          className={`flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl border active:scale-90 transition-all ${
-            showGuides
-              ? 'bg-[#00a2ff]/20 border-[#00a2ff]/50 text-[#00a2ff]'
-              : 'bg-slate-800 border-slate-700 text-slate-400'
-          }`}
-          aria-label="Afficher guides"
-        >
-          <Target size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Snap to Grid Toggle */}
