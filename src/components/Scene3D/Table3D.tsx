@@ -16,6 +16,9 @@ export function Table3D({ width, height, railHeight }: Table3DProps) {
   const railWidth = width * 0.08;
   const frameThickness = railHeight * 0.5;
   
+  // Rayon des poches (légèrement plus petit que la largeur du rail)
+  const pocketRadius = railWidth * 0.35; 
+
   return (
     <group>
       {/* Cloth surface */}
@@ -101,7 +104,7 @@ export function Table3D({ width, height, railHeight }: Table3DProps) {
         receiveShadow
       >
         <meshStandardMaterial
-          color="#1e293b"
+          color="#2a2a2a"
           roughness={0.7}
           metalness={0.2}
         />
@@ -109,16 +112,25 @@ export function Table3D({ width, height, railHeight }: Table3DProps) {
       
       {/* Pockets - 6 corners and sides */}
       {[
-        [-width / 2, -height / 2],
-        [0, -height / 2],
-        [width / 2, -height / 2],
-        [-width / 2, height / 2],
-        [0, height / 2],
-        [width / 2, height / 2],
+        [-width / 2, -height / 2], // Top Left
+        [0, -height / 2],          // Top Middle
+        [width / 2, -height / 2],  // Top Right
+        [-width / 2, height / 2],  // Bottom Left
+        [0, height / 2],           // Bottom Middle
+        [width / 2, height / 2],   // Bottom Right
       ].map(([x, z], i) => (
-        <mesh key={i} position={[x, 0, z]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[railWidth * 0.6, 32]} />
-          <meshStandardMaterial color="#0f172a" roughness={1} />
+        <mesh 
+          key={i} 
+          // Position en Y ajustée pour être au niveau des rails
+          position={[x, railHeight / 2, z]} 
+        >
+          {/* Cylindre pour la 3D au lieu d'un cercle plat */}
+          <cylinderGeometry args={[pocketRadius, pocketRadius, railHeight * 1.02, 32]} />
+          <meshStandardMaterial 
+            color="#050505" 
+            roughness={1} 
+            metalness={0} 
+          />
         </mesh>
       ))}
     </group>
