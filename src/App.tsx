@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { SidebarCompact, Toolbar, Canvas, Canvas3D } from './components';
+import { SidebarModern, Toolbar, Canvas, Canvas3D } from './components';
 import type { CanvasHandle } from './components/Canvas';
 import { useAutoSave, useKeyboardShortcuts } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
@@ -62,7 +62,7 @@ function App() {
       )}
 
       {/* Sidebar */}
-      <SidebarCompact
+      <SidebarModern
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         onScreenshot={handleScreenshot}
