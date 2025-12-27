@@ -6,6 +6,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { PresetSelector } from './PresetSelector';
+import { ImportExport } from './ImportExport';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -233,6 +234,11 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               >
                 <Share2 size={18} /> Partager
               </motion.button>
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={13}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Import/Export</h3>
+              <ImportExport />
             </motion.section>
 
             <motion.section variants={itemVariants} custom={14}>

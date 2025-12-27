@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "timestamp": 1703673600000,
+  "balls": [
+    {
+      "id": "ball-1",
+      "type": "white",
+      "x": 0.25,
+      "y": 0.5
+    },
+    {
+      "id": "ball-2",
+      "type": "yellow",
+      "x": 0.75,
+      "y": 0.5
+    },
+    {
+      "id": "ball-3",
+      "type": "red",
+      "x": 0.5,
+      "y": 0.25
+    }
+  ],
+  "settings": {
+    "discipline": "ultimatePool",
+    "theme": "dark",
+    "showGuides": true,
+    "snapToGrid": false,
+    "is3D": false,
+    "isTV": true
+  }
+}
