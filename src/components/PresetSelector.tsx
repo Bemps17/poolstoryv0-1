@@ -20,6 +20,7 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     
     const preset = POOL_PRESETS[presetKey];
     const newBalls: Ball[] = [];
+    const uniqueId = crypto.randomUUID(); // Generate unique ID for this preset application
     
     // Generate triangle rack for pool
     const startX = 0.7; // 70% from left
@@ -35,7 +36,7 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
           const y = startY + (col - row / 2) * spacing;
           
           const ball: Ball = {
-            id: `ball-${Date.now()}-${ballIndex}`,
+            id: `${uniqueId}-${presetKey}-${ballIndex}`,
             x,
             y,
             type: ballDef.color,

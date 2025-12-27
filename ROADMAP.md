@@ -104,12 +104,12 @@
 
 ### 2.2 Mode 3D (React Three Fiber)
 
-- [ ] Lazy loading R3F + drei
-- [ ] Modèle 3D table (géométrie simple)
-- [ ] Billes 3D avec matériaux PBR
-- [ ] Éclairage réaliste (spot + ambient)
-- [ ] OrbitControls pour rotation vue
-- [ ] Fallback si WebGL non supporté
+- [x] Lazy loading R3F + drei
+- [x] Modèle 3D table (géométrie simple)
+- [x] Billes 3D avec matériaux PBR
+- [x] Éclairage réaliste (spot + ambient)
+- [x] OrbitControls pour rotation vue
+- [x] Fallback si WebGL non supporté
 
 ### 2.3 Export & Capture
 

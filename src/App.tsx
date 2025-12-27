@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import { Sidebar, Toolbar, Canvas } from './components';
+import { Sidebar, Toolbar, Canvas, Canvas3D } from './components';
 import type { CanvasHandle } from './components/Canvas';
 import { useAutoSave, useKeyboardShortcuts } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
@@ -10,7 +10,7 @@ import { vibrate } from './utils/helpers';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
-  const { theme, isTV, discipline, hapticEnabled } = useSettingsStore();
+  const { theme, isTV, is3D, discipline, hapticEnabled } = useSettingsStore();
   const { setBalls } = useBallsStore();
   
   // Enable keyboard shortcuts
@@ -168,8 +168,8 @@ function App() {
         onScreenshot={handleScreenshot}
       />
 
-      {/* Canvas */}
-      <Canvas ref={canvasRef} />
+      {/* Canvas - 2D or 3D based on setting */}
+      {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
 
       {/* Toolbar */}
       <Toolbar
