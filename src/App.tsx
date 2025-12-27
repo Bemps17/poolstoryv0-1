@@ -27,7 +27,7 @@ function App() {
     const timer = setTimeout(() => {
       setIsLoading(false);
       setShowHome(true);
-    }, 2500); // 2.5 seconds loader
+    }, 1500); // 1.5 seconds loader - plus rapide
 
     return () => clearTimeout(timer);
   }, []);
