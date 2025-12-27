@@ -123,16 +123,16 @@
 
 ### 3.1 Presets & Structures
 
-- [ ] Triangle américain (8-ball, 9-ball)
-- [ ] Pool anglais (reds vs yellows)
-- [ ] Snooker (15 rouges + couleurs)
-- [ ] Carambole (3 billes)
+- [x] Triangle américain (8-ball, 9-ball)
+- [x] Pool anglais (reds vs yellows)
+- [x] Snooker (15 rouges + couleurs, 6-red)
+- [x] Carambole (3 billes)
 - [ ] Import/Export JSON des configurations
 
 ### 3.2 Raccourcis & Productivité
 
-- [ ] Raccourcis clavier (Ctrl+K clear, Ctrl+Z undo, Ctrl+3 toggle 3D)
-- [ ] Undo/Redo (pile 50 états)
+- [x] Raccourcis clavier (Ctrl+K clear, Ctrl+Z undo, Ctrl+3 toggle 3D, Ctrl+T TV, Ctrl+G guides)
+- [x] Undo/Redo (pile 50 états)
 - [ ] Duplication rapide de bille
 - [ ] Alignement magnétique (snap to grid optionnel)
 

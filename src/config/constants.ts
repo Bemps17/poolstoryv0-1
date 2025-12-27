@@ -118,6 +118,64 @@ export const POOL_PRESETS = {
 
 export type PoolPresetKey = keyof typeof POOL_PRESETS;
 
+// Snooker presets
+export const SNOOKER_PRESETS = {
+  'standard': {
+    name: 'Snooker Standard',
+    description: '15 rouges + 6 couleurs',
+    balls: [
+      // 15 red balls in triangle at foot spot
+      ...Array.from({ length: 15 }, () => ({ color: 'red' as const })),
+      // Colored balls on their spots
+      { color: 'yellow' as const, spot: 'D-left' },
+      { color: 'green' as const, spot: 'D-right' },
+      { color: 'brown' as const, spot: 'D-center' },
+      { color: 'blue' as const, spot: 'center' },
+      { color: 'pink' as const, spot: 'pink' },
+      { color: 'black' as const, spot: 'black' },
+    ]
+  },
+  '6-red': {
+    name: '6-Red Snooker',
+    description: '6 rouges + 6 couleurs',
+    balls: [
+      ...Array.from({ length: 6 }, () => ({ color: 'red' as const })),
+      { color: 'yellow' as const, spot: 'D-left' },
+      { color: 'green' as const, spot: 'D-right' },
+      { color: 'brown' as const, spot: 'D-center' },
+      { color: 'blue' as const, spot: 'center' },
+      { color: 'pink' as const, spot: 'pink' },
+      { color: 'black' as const, spot: 'black' },
+    ]
+  }
+} as const;
+
+export type SnookerPresetKey = keyof typeof SNOOKER_PRESETS;
+
+// Carambole presets
+export const CAROM_PRESETS = {
+  'standard': {
+    name: 'Carambole',
+    description: '3 billes',
+    balls: [
+      { color: 'white' as const, spot: 'player' },
+      { color: 'yellow' as const, spot: 'opponent' },
+      { color: 'red' as const, spot: 'object' },
+    ]
+  },
+  '3-cushion': {
+    name: '3 Bandes',
+    description: 'Position standard',
+    balls: [
+      { color: 'white' as const, spot: 'player' },
+      { color: 'yellow' as const, spot: 'opponent' },
+      { color: 'red' as const, spot: 'object' },
+    ]
+  }
+} as const;
+
+export type CaromPresetKey = keyof typeof CAROM_PRESETS;
+
 export const THEMES = {
   standard: { 
     cloth: 'rgb(0, 128, 128)', 

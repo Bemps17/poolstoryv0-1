@@ -1,4 +1,4 @@
-import { X, Monitor, Box, Triangle, Trash2, Save, Share2, Layers } from 'lucide-react';
+import { X, Monitor, Box, Trash2, Save, Share2, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
@@ -10,7 +10,6 @@ import { PresetSelector } from './PresetSelector';
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
-  onSetRack: () => void;
   onScreenshot?: (share?: boolean) => void;
 }
 
@@ -28,7 +27,7 @@ const itemVariants = {
   }),
 };
 
-export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarProps) {
+export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
   const { 
     discipline, 
     setDiscipline, 
@@ -168,19 +167,8 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
             <motion.section variants={itemVariants} custom={9}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
               
-              {/* Pool presets */}
+              {/* Presets for all disciplines */}
               <PresetSelector onSelect={onClose} />
-              
-              {/* Default rack for other disciplines */}
-              {discipline !== 'pool' && (
-                <motion.button
-                  onClick={onSetRack}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
-                >
-                  <Triangle size={18} /> Rack Officiel
-                </motion.button>
-              )}
               
               <motion.button
                 onClick={handleClearTable}
