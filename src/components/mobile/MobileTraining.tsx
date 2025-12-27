@@ -179,15 +179,15 @@ export function MobileTraining() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="h-full bg-slate-950 overflow-hidden flex flex-col">
       {/* Header mobile */}
       <MobileHeader 
         onMenuOpen={() => setIsDrawerOpen(true)}
         onDisciplineChange={() => setIsDisciplineOpen(true)}
       />
 
-      {/* Contenu principal */}
-      <main className="pb-20">
+      {/* Contenu principal - scrollable */}
+      <main className="flex-1 overflow-y-auto pb-20">
         {renderContent()}
       </main>
 

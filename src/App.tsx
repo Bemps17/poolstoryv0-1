@@ -59,6 +59,26 @@ function App() {
         {/* Vue mobile (écrans < 640px) */}
         <div className="sm:hidden flex flex-col flex-1">
           <MobileTraining />
+          
+          {/* Canvas mobile - toujours visible */}
+          <div className="flex-1 relative">
+            {/* Overlay when menu is open */}
+            {menuOpen && (
+              <div
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+                onClick={() => setMenuOpen(false)}
+              />
+            )}
+            
+            {/* Canvas - 2D or 3D based on setting */}
+            {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
+            
+            {/* Toolbar mobile */}
+            <Toolbar
+              onMenuOpen={() => setMenuOpen(true)}
+              getPosition={getAddBallPosition}
+            />
+          </div>
         </div>
 
         {/* Vue desktop (écrans ≥ 640px) */}
