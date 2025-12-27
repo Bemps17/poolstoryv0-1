@@ -20,11 +20,15 @@ export const useFullscreen = (elementRef?: React.RefObject<HTMLElement>): UseFul
     // Vérifier si le Fullscreen API est supporté
     const supported = !!(
       document.fullscreenEnabled ||
-      (document as any).webkitFullscreenEnabled ||
-      (document as any).mozFullScreenEnabled ||
-      (document as any).msFullscreenEnabled
+      (document as unknown as { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled ||
+      (document as unknown as { mozFullScreenEnabled?: boolean }).mozFullScreenEnabled ||
+      (document as unknown as { msFullscreenEnabled?: boolean }).msFullscreenEnabled
     );
-    setIsSupported(supported);
+    
+    // Utiliser setTimeout pour éviter setState synchrone dans l'effet
+    const timeoutId = setTimeout(() => {
+      setIsSupported(supported);
+    }, 0);
 
     // Si aucun ref n'est fourni, utiliser le document.documentElement
     if (!elementRef) {
@@ -35,9 +39,9 @@ export const useFullscreen = (elementRef?: React.RefObject<HTMLElement>): UseFul
     const handleFullscreenChange = () => {
       const fullscreenElement = 
         document.fullscreenElement ||
-        (document as any).webkitFullscreenElement ||
-        (document as any).mozFullScreenElement ||
-        (document as any).msFullscreenElement;
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement ||
+        (document as unknown as { mozFullScreenElement?: Element }).mozFullScreenElement ||
+        (document as unknown as { msFullscreenElement?: Element }).msFullscreenElement;
       
       setIsFullscreen(!!fullscreenElement);
     };
@@ -48,6 +52,7 @@ export const useFullscreen = (elementRef?: React.RefObject<HTMLElement>): UseFul
     document.addEventListener('MSFullscreenChange', handleFullscreenChange);
 
     return () => {
+      clearTimeout(timeoutId);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       document.removeEventListener('mozfullscreenchange', handleFullscreenChange);
@@ -61,12 +66,12 @@ export const useFullscreen = (elementRef?: React.RefObject<HTMLElement>): UseFul
     const element = targetRef.current;
     
     try {
-      if ((element as any).webkitRequestFullscreen) {
-        await (element as any).webkitRequestFullscreen();
-      } else if ((element as any).mozRequestFullScreen) {
-        await (element as any).mozRequestFullScreen();
-      } else if ((element as any).msRequestFullscreen) {
-        await (element as any).msRequestFullscreen();
+      if ((element as unknown as { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen) {
+        await (element as unknown as { webkitRequestFullscreen: () => Promise<void> }).webkitRequestFullscreen();
+      } else if ((element as unknown as { mozRequestFullScreen?: () => Promise<void> }).mozRequestFullScreen) {
+        await (element as unknown as { mozRequestFullScreen: () => Promise<void> }).mozRequestFullScreen();
+      } else if ((element as unknown as { msRequestFullscreen?: () => Promise<void> }).msRequestFullscreen) {
+        await (element as unknown as { msRequestFullscreen: () => Promise<void> }).msRequestFullscreen();
       }
     } catch (error) {
       console.error('Erreur lors de l\'entrée en plein écran:', error);
@@ -77,12 +82,12 @@ export const useFullscreen = (elementRef?: React.RefObject<HTMLElement>): UseFul
     if (!isSupported) return;
 
     try {
-      if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
-      } else if ((document as any).msExitFullscreen) {
-        await (document as any).msExitFullscreen();
+      if ((document as unknown as { webkitExitFullscreen?: () => Promise<void> }).webkitExitFullscreen) {
+        await (document as unknown as { webkitExitFullscreen: () => Promise<void> }).webkitExitFullscreen();
+      } else if ((document as unknown as { mozCancelFullScreen?: () => Promise<void> }).mozCancelFullScreen) {
+        await (document as unknown as { mozCancelFullScreen: () => Promise<void> }).mozCancelFullScreen();
+      } else if ((document as unknown as { msExitFullscreen?: () => Promise<void> }).msExitFullscreen) {
+        await (document as unknown as { msExitFullscreen: () => Promise<void> }).msExitFullscreen();
       }
     } catch (error) {
       console.error('Erreur lors de la sortie du plein écran:', error);

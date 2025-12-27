@@ -73,7 +73,7 @@ export const FullscreenToolbar: React.FC<FullscreenToolbarProps> = ({
   const handleToggleTheme = () => {
     if (hapticEnabled) vibrate(5);
     const themes: ('light' | 'tv' | 'classic' | 'neon' | 'standard')[] = ['standard', 'light', 'tv', 'classic', 'neon'];
-    const currentIndex = Math.max(0, themes.indexOf(theme as any));
+    const currentIndex = Math.max(0, themes.indexOf(theme as 'light' | 'tv' | 'classic' | 'neon' | 'standard'));
     const nextIndex = (currentIndex + 1) % themes.length;
     setTheme(themes[nextIndex]);
   };
