@@ -55,7 +55,9 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     }
     
     let ballIndex = 0;
-    for (let row = 0; row < 5; row++) {
+    const maxRows = 5;
+    
+    for (let row = 0; row < maxRows; row++) {
       for (let col = 0; col <= row; col++) {
         if (ballIndex < preset.rack.length) {
           const ballDef = preset.rack[ballIndex];
@@ -66,9 +68,11 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
             x = startX + (col - row / 2) * spacing;
             y = startY - row * spacing * 0.866;
           } else {
-            // Landscape: triangle pointing left
-            x = startX - row * spacing * 0.866;
-            y = startY + (col - row / 2) * spacing;
+            // Landscape: triangle pointing left (apex on the left)
+            // Invert rows to get proper triangle orientation
+            const invertedRow = maxRows - 1 - row;
+            x = startX - invertedRow * spacing * 0.866;
+            y = startY + (col - invertedRow / 2) * spacing;
           }
           
           const ball: Ball = {
