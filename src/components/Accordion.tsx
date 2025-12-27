@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface AccordionItemProps {
@@ -11,8 +11,9 @@ interface AccordionItemProps {
 
 export function AccordionItem({ title, children, defaultOpen = false, icon }: AccordionItemProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
-  const buttonId = `accordion-button-${Math.random().toString(36).substr(2, 9)}`;
-  const panelId = `accordion-panel-${Math.random().toString(36).substr(2, 9)}`;
+  const id = useId();
+  const buttonId = `accordion-button-${id}`;
+  const panelId = `accordion-panel-${id}`;
 
   return (
     <div className="border border-slate-700/50 rounded-lg overflow-hidden">
