@@ -9,6 +9,26 @@
 **Stack** : React + Vite + TypeScript + TailwindCSS + Firebase  
 **Méthodologie** : Agile / Itérative
 
+## 🎉 Dernières Implémentations (Déc 2025)
+
+### ✅ Mode Sombre/Clair Automatique
+- Toggle manuel/automatique dans les paramètres
+- Thème clair (light) ajouté avec couleurs optimisées
+- Détection `prefers-color-scheme` du système
+- Transitions fluides entre thèmes
+
+### ✅ Système de Règles Bilingue
+- Modal élégante avec toggle FR/EN 🇫🇷🇬🇧
+- Bouton d'accès rapide dans la sidebar
+- Documentation markdown formatée et structurée
+- Règles complètes du Ultimate Pool (8-ball)
+
+### ✅ Formatage Documentation Amélioré
+- Installation de `markdownlint-cli` pour formatage automatique
+- Configuration `.markdownlint.json` personnalisée
+- Correction automatique de tous les fichiers docs/
+- Structure markdown cohérente avec headers et espacement
+
 ---
 
 ## 🎯 Phase 0 — Bootstrap & PWA (1-2 jours) ✅ EN COURS
@@ -25,8 +45,8 @@
 - [x] `vite-plugin-pwa` avec manifest complet
 - [x] Service Worker Workbox (cache-first static, network-first API)
 - [x] Auto-save local (LocalStorage 30s + restauration au démarrage)
-- [ ] Générer icônes PWA (72, 96, 128, 144, 192, 512px)
-- [ ] Screenshots pour manifest (mobile + desktop)
+- [x] Générer icônes PWA (72, 96, 128, 144, 192, 512px)
+- [x] Screenshots pour manifest (mobile + desktop)
 
 ### 0.3 Firebase Setup
 
@@ -111,9 +131,16 @@
 ### Mode Sombre/Clair (1-2 jours) ✅ FAIT
 
 - [x] Toggle dark/light mode dans Paramètres
-- [x] Thème sombre optimisé pour utilisation nocturne
+- [x] Thème clair (light) ajouté
 - [x] Détection automatique `prefers-color-scheme`
 - [x] Transitions fluides entre thèmes
+
+### Système de Règles (1 jour) ✅ FAIT
+
+- [x] Modal RulesModal avec toggle FR/EN
+- [x] Bouton "Règles Ultimate Pool" dans sidebar
+- [x] Documentation markdown formatée
+- [x] Support bilingue pour règles de billard
 
 ### Système de Favoris (2-3 jours)
 
@@ -333,6 +360,34 @@
 
 ---
 
+## 🚀 Phase 1.5 — Features Prioritaires (1-2 semaines)
+
+### 1.5.1 Système de Favoris & Historique
+
+- [ ] Icône étoile pour marquer un exercice comme favori
+- [ ] Section "Favoris" dans sidebar avec tri par date/fréquence
+- [ ] Historique des 10 derniers exercices chargés
+- [ ] Tags personnalisables sur les exercices
+- [ ] Export des favoris en JSON
+
+### 1.5.2 Mode Plein Écran & UI Immersive
+
+- [ ] Toggle plein écran (F11 / bouton)
+- [ ] Auto-hide UI en cas d'inactivité (3s)
+- [ ] Mini-toolbar flottante en plein écran
+- [ ] Raccourcis clavier personnalisables
+- [ ] Layout compact pour petits écrans
+
+### 1.5.3 Améliorations Training
+
+- [ ] Mode "Pratique guidée" avec étapes
+- [ ] Timer pour exercices (chronomètre)
+- [ ] Statistiques de progression (billes placées/min)
+- [ ] Mode "Défi" avec contraintes
+- [ ] Partage score sur les réseaux
+
+---
+
 ## ⚡ Quick Wins à Prioriser
 
 | Feature | Effort | Impact | Statut |
@@ -345,3 +400,9 @@
 | Mode TV toggle | 30min | ⭐⭐ | ✅ Fait |
 | Sidebar moderne | 4h | ⭐⭐⭐ | ✅ Fait |
 | PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
+| Rules Modal | 3h | ⭐⭐ | ✅ Fait |
+| Dark/Light Mode | 4h | ⭐⭐⭐ | ✅ Fait |
+| Formatage Markdown | 2h | ⭐ | ✅ Fait |
+| Système de Favoris | 8h | ⭐⭐⭐ | 🔄 À faire |
+| Mode Plein Écran | 4h | ⭐⭐ | 🔄 À faire |
+| Timer Exercices | 3h | ⭐⭐ | 🔄 À faire |
