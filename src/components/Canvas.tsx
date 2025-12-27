@@ -1,4 +1,4 @@
-import { useRef, forwardRef, useImperativeHandle } from 'react';
+import { useRef, useState, useEffect, forwardRef, useImperativeHandle } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useCanvas, useDragBall } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -21,6 +21,73 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     handleCloseContextMenu,
   } = useDragBall(canvasRef, metricsRef);
 
+  // Zoom state (pinch or wheel)
+  const [scale, setScale] = useState(1);
+  const scaleRef = useRef(1);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const initialDistanceRef = useRef<number | null>(null);
+  const baseScaleRef = useRef(1);
+  const lastTapRef = useRef<number>(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 300);
+    return () => clearTimeout(t);
+  }, []);
+
+  const clampScale = (v: number) => Math.min(1.6, Math.max(0.7, v));
+
+  const updateScaleFromPointers = () => {
+    const pts = Array.from(pointersRef.current.values());
+    if (pts.length < 2) return;
+    const dx = pts[0].x - pts[1].x;
+    const dy = pts[0].y - pts[1].y;
+    const dist = Math.hypot(dx, dy);
+    if (initialDistanceRef.current === null) {
+      initialDistanceRef.current = dist;
+      baseScaleRef.current = scaleRef.current;
+      return;
+    }
+    const ratio = dist / initialDistanceRef.current;
+    const next = clampScale(baseScaleRef.current * ratio);
+    scaleRef.current = next;
+    setScale(next);
+  };
+
+  const handlePointerDownWrapper = (e: React.PointerEvent) => {
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointersRef.current.size === 2) {
+      initialDistanceRef.current = null;
+    }
+  };
+
+  const handlePointerMoveWrapper = (e: React.PointerEvent) => {
+    if (!pointersRef.current.has(e.pointerId)) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointersRef.current.size === 2) {
+      updateScaleFromPointers();
+    }
+  };
+
+  const handlePointerUpWrapper = (e: React.PointerEvent) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      initialDistanceRef.current = null;
+      baseScaleRef.current = scaleRef.current;
+    }
+
+    // Double tap to reset zoom
+    if (e.isPrimary) {
+      const now = Date.now();
+      if (now - lastTapRef.current < 250) {
+        const next = 1;
+        scaleRef.current = next;
+        setScale(next);
+      }
+      lastTapRef.current = now;
+    }
+  };
+
   useImperativeHandle(ref, () => ({
     takeScreenshot: () => {
       if (!canvasRef.current) return;
@@ -36,13 +103,15 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     <main
       ref={wrapperRef}
       className="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden"
+      onPointerDown={handlePointerDownWrapper}
+      onPointerMove={handlePointerMoveWrapper}
+      onPointerUp={handlePointerUpWrapper}
+      onPointerCancel={handlePointerUpWrapper}
     >
       <div
         className="relative transition-transform duration-700"
         style={{
-          transform: is3D
-            ? 'perspective(1200px) rotateX(25deg) translateY(20px)'
-            : 'none',
+          transform: `${is3D ? 'perspective(1200px) rotateX(25deg) translateY(20px)' : ''} scale(${scale})`,
         }}
       >
         <canvas
@@ -53,6 +122,11 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
         />
+
+        {/* Skeleton loader */}
+        {loading && (
+          <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 animate-pulse opacity-60 pointer-events-none" />
+        )}
 
         {/* Context Menu (Long Press) */}
         {contextMenu && (

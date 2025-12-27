@@ -63,6 +63,9 @@ export function useDragBall(
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
+      // Ignore secondary touches to avoid interfering with pinch zoom
+      if (!e.isPrimary) return;
+
       // Close context menu if open
       if (contextMenu) {
         setContextMenu(null);
@@ -105,6 +108,7 @@ export function useDragBall(
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
+      if (!e.isPrimary) return;
       if (!draggingRef.current) return;
 
       // Mark as moved to cancel long press

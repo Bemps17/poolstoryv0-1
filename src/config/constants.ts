@@ -66,7 +66,7 @@ export type BallColor = typeof DISCIPLINES[DisciplineKey]['colors'][number];
 
 export const THEMES = {
   standard: { 
-    cloth: '#2d7a9e', 
+    cloth: 'rgb(0, 128, 128)', 
     rail: '#1e293b', 
     bg: '#0f172a', 
     primary: '#00a2ff', 

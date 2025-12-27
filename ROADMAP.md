@@ -64,30 +64,30 @@
 
 ### 1.1 Composants UI Premium
 
-- [ ] `TabBar` : barre d'outils bas avec palette billes + contrôles
-- [ ] `Sidebar` : menu latéral glass-effect avec animations slide
-- [ ] `BallPalette` : sélection rapide des couleurs de billes
-- [ ] `ControlButton` : boutons avec feedback tactile et visuel
+- [x] `TabBar` : barre d'outils bas avec palette billes + contrôles (Toolbar refaite : palette, undo/redo, guides, clear)
+- [x] `Sidebar` : menu latéral glass-effect avec animations slide (Framer Motion)
+- [x] `BallPalette` : sélection rapide des couleurs de billes (toolbar)
+- [x] `ControlButton` : boutons avec feedback tactile et visuel (whileTap, états désactivés)
 
 ### 1.2 Interactions & Gestes
 
-- [ ] Drag & drop billes avec haptics optionnels
-- [ ] Long press pour menu contextuel (supprimer bille)
-- [ ] Pinch-to-zoom sur canvas (optionnel)
-- [ ] Double-tap pour centrer vue
+- [x] Drag & drop billes avec haptics optionnels
+- [x] Long press pour menu contextuel (supprimer bille)
+- [x] Pinch-to-zoom sur canvas
+- [x] Double-tap pour centrer / reset zoom
 
 ### 1.3 Responsive & Animations
 
-- [ ] Layout adaptatif portrait/paysage
-- [ ] Safe areas (notch, home indicator)
-- [ ] Animations Framer Motion (sidebar, transitions, micro-interactions)
-- [ ] Skeleton loaders pendant chargement
+- [x] Layout adaptatif portrait/paysage (orientation canvas)
+- [x] Safe areas (notch, home indicator)
+- [x] Animations Framer Motion (sidebar, transitions, micro-interactions)
+- [x] Skeleton loaders pendant chargement
 
 ### 1.4 Thèmes & Modes
 
-- [ ] Mode TV Black (cloth sombre, glow poches)
-- [ ] Mode 3D (perspective CSS transform)
-- [ ] Thèmes : Standard, TV, Classic, Neon, Wood
+- [x] Mode TV Black (cloth sombre, glow poches)
+- [x] Mode 3D (perspective CSS transform)
+- [x] Thèmes : Standard, TV, Classic, Neon, Wood
 
 ---
 
