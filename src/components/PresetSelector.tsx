@@ -1,9 +1,9 @@
 import { Triangle, ChevronDown } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
-import { generateRackPositions } from '../rules/ultimatePoolConfig';
+import { generateUltimateLayout, layoutToStoreBalls } from '../rules/ultimateEightBallLayout';
 import type { Ball } from '../types';
 
 interface PresetSelectorProps {
@@ -14,40 +14,16 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const [showComingSoon, setShowComingSoon] = useState(false);
-  const [isPortrait, setIsPortrait] = useState(window.innerHeight > window.innerWidth);
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsPortrait(window.innerHeight > window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Ultimate Pool preset handler using rules config
+  // Ultimate Pool preset handler using new layout engine
   const handleUltimatePoolPreset = () => {
     if (hapticEnabled) vibrate(5);
     
-    const uniqueId = crypto.randomUUID();
-    const { balls, cue } = generateRackPositions(isPortrait);
+    // Generate layout based on current screen orientation
+    const layout = generateUltimateLayout();
     
-    const newBalls: Ball[] = balls.map((ball, index) => ({
-      id: `${uniqueId}-ball-${index}`,
-      x: ball.x,
-      y: ball.y,
-      type: ball.color,
-      row: Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2),
-      col: index - (Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2) * (Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2) + 1)) / 2,
-    }));
-    
-    // Add cue ball
-    newBalls.push({ 
-      id: `${uniqueId}-cue`, 
-      x: cue.x, 
-      y: cue.y, 
-      type: 'white' 
-    });
+    // Convert to store format
+    const newBalls = layoutToStoreBalls(layout.rack) as Ball[];
     
     setBalls(newBalls);
     onSelect?.();
