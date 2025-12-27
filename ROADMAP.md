@@ -12,18 +12,21 @@
 ## 🎉 Dernières Implémentations (Déc 2025)
 
 ### ✅ Mode Sombre/Clair Automatique
+
 - Toggle manuel/automatique dans les paramètres
 - Thème clair (light) ajouté avec couleurs optimisées
 - Détection `prefers-color-scheme` du système
 - Transitions fluides entre thèmes
 
 ### ✅ Système de Règles Bilingue
+
 - Modal élégante avec toggle FR/EN 🇫🇷🇬🇧
 - Bouton d'accès rapide dans la sidebar
 - Documentation markdown formatée et structurée
 - Règles complètes du Ultimate Pool (8-ball)
 
 ### ✅ Formatage Documentation Amélioré
+
 - Installation de `markdownlint-cli` pour formatage automatique
 - Configuration `.markdownlint.json` personnalisée
 - Correction automatique de tous les fichiers docs/
