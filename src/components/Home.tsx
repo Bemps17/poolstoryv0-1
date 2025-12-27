@@ -78,11 +78,11 @@ export function Home({ onStart }: HomeProps) {
             scale: { duration: 0.5, delay: 0.1 },
             y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
           }}
-          className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-2xl shadow-blue-500/30 mx-auto mb-12"
+          className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-2xl shadow-blue-500/30 mx-auto mb-16 xs:mb-20"
         />
         
         {/* Titre avec espacement aéré */}
-        <motion.div className="space-y-6 mb-12">
+        <motion.div className="space-y-8 xs:space-y-10 mb-16 xs:mb-20">
           <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
