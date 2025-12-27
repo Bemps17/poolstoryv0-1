@@ -67,14 +67,14 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
     if (hapticEnabled) vibrate(5);
     
     // Vérifier si le prompt d'installation PWA est disponible
-    const deferredPrompt = (window as any).deferredPrompt;
+    const deferredPrompt = (window as Window & { deferredPrompt?: { prompt(): void; userChoice: Promise<{ outcome: string }> } }).deferredPrompt;
     if (deferredPrompt) {
       deferredPrompt.prompt();
-      deferredPrompt.userChoice.then((choiceResult: any) => {
+      deferredPrompt.userChoice.then((choiceResult) => {
         if (choiceResult.outcome === 'accepted') {
           console.log('PWA installée');
         }
-        (window as any).deferredPrompt = null;
+        (window as Window & { deferredPrompt?: unknown }).deferredPrompt = undefined;
       });
     } else {
       // Fallback : guider l'utilisateur manuellement
