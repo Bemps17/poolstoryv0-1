@@ -87,10 +87,104 @@ Est empochée ("In-off"), il y a perte de tour et le joueur entrant bénéficie 
 
 Quitte la surface de jeu, une faute standard sera appelée contre le casseur, le joueur entrant recevant une visite, jouée de n'importe où sur la surface de jeu (Voir Règle 6l (1)).
 
-1. LE TRIANGLE (RACK)
+## 5. LE TRIANGLE (RACK)
+
 Disposez comme indiqué avec la noire sur le point de la noire. La bille de tête sur le marqueur de tête de la ligne de rack. (Voir le diagramme à droite pour une illustration de l'emplacement des billes par rapport à la ligne de rack).
 
-2. DANS LE JEU
+RÈGLES INTERNATIONALES DU BILLARD ANGLAIS (8-POOL)
+1. ESPRIT DU JEU
+Le jeu est connu sous le nom de "Billard Anglais International" (International Eightball Pool) avec des règles qui doivent être appliquées de manière sportive à tout moment.
+
+2. ÉQUIPEMENT & DISPOSITION DE LA TABLE
+Tout équipement généralement accepté dans l'industrie est autorisé. Aucun autre équipement n'est permis à moins d'être ratifié par le Directeur du Tournoi.
+
+Cependant, l'utilisation de tout équipement d'une manière non habituelle n'est jamais autorisée et constitue une faute. Le billard anglais international se joue sur une table rectangulaire à six poches avec six bandes.
+
+Équipement autorisé :
+
+(a) Une blanche appelée bille de choc (cue ball)
+
+(b) Deux groupes de billes objets composés de sept rouges et sept jaunes
+
+(c) Une bille noire (la 8)
+
+(d) Repos, râteau, araignée, croix (accessoires de chevalet)
+
+(e) Queues réglementaires
+
+La surface de jeu est la partie plate de la table délimitée par les bandes. La surface doit être marquée d'un point de mouche pour la noire (spot) à l'intersection des deux lignes diagonales imaginaires joignant les poches centrales et les poches de coin.
+
+La surface doit être marquée d'une "ligne de rack" (ligne de formation). La ligne de rack doit être une ligne verticale de 280 mm descendant du point de la noire vers la bande supérieure (voir règle 5 pour une illustration). Sur la ligne de rack doivent figurer deux marqueurs : un pour la bille de tête et l'autre pour la bille noire.
+
+Le tapis est marqué d'une ligne de casse parallèle à la bande inférieure, située à 1/5ème de la longueur de la table depuis la bande de départ (baulk).
+
+3. BUT DU JEU
+Le billard anglais international se joue avec une bille blanche et quinze billes objets : sept rouges, sept jaunes et une noire (la 8).
+Un joueur doit empocher toutes les billes d'un groupe, tandis que l'autre joueur doit empocher les billes de la couleur opposée. Le joueur qui empoche tout son groupe et ENSUITE empoche légalement la bille noire gagne la partie. La noire doit être empochée lors d'un coup distinct.
+
+4. LA CASSE
+4a - Un "Tirage à la bande" (Lag) déterminera qui casse en premier, avec un format de casse alternée par la suite. Le vainqueur du tirage est le joueur dont la bille est la plus proche de la bande basse (baulk cushion). Le vainqueur a le choix de casser ou non.
+
+4b - Procédure du Tirage à la bande :
+
+Les billes doivent être de taille et de poids égaux.
+
+Pour commencer le tirage, l'arbitre effectuera un décompte de 3 à 1 (si un arbitre est présent).
+
+Les joueurs doivent frapper les billes simultanément (sur indication de l'arbitre) vers la bande supérieure.
+
+4c - C'est une perte automatique du tirage si une bille :
+
+Traverse dans la moitié de table de l'adversaire OU
+
+Ne touche pas la bande supérieure OU
+
+Tombe dans une poche OU
+
+Touche une bande latérale OU
+
+Saute hors de la table OU
+
+S'immobilise sur la surface de jeu dans la zone d'une poche de coin OU
+
+Le joueur commet une faute standard.
+
+4d - Les joueurs recommencent le tirage si :
+
+Les deux joueurs commettent une faute OU
+
+L'arbitre est incapable de décider quelle bille est la plus proche de la bande basse OU
+
+La bille d'un joueur touche la bande supérieure avant que la bille de l'autre joueur ne soit frappée.
+
+En résumé, les joueurs doivent frapper les billes simultanément vers la bande supérieure, mais s'ils ne frappent pas simultanément et que la bille d'un joueur touche la bande supérieure avant que l'autre bille ne soit frappée, le tirage doit être recommencé.
+
+4e - Pour commencer une manche, le joueur qui casse doit positionner la blanche n'importe où dans la zone de départ (baulk) mais NE DOIT PAS positionner la blanche au-delà de la ligne de casse de plus de 50% de son diamètre.
+
+4f - La Casse sera considérée comme une "Casse Légale" si le joueur qui casse obtient un minimum de trois points cumulés.
+
+1 point pour chaque bille objet empochée (noire incluse).
+
+1 point pour chaque bille objet qui a franchi une ligne imaginaire entre les deux poches centrales, et qui n'est pas empochée. Une bille est considérée comme ayant "franchi" la ligne centrale si la bille entière est au-delà de la ligne imaginaire.
+
+4g - L'échec à effectuer une casse légale DOIT entraîner un nouveau rack (re-rack). L'adversaire a l'option de casser ou de redonner la casse au casseur d'origine.
+
+4h - Les groupes ne sont pas décidés à la casse. La table reste ouverte après la casse. Si le joueur en contrôle de la table ne fait pas d'empochage légal, la table est toujours considérée comme ouverte pour le joueur entrant.
+
+4i - Si la noire est empochée à la casse, elle est toujours repochée (remise sur mouche) après que toutes les billes se soient arrêtées. Pour repointer la noire, son centre est placé sur le point de la noire (spot) ou, si celui-ci n'est pas disponible, aussi près que possible du spot sur une ligne directe entre le spot et le centre de la bande supérieure.
+S'il n'y a pas d'espace disponible sur cette ligne, placez la noire aussi près que possible de son spot sur une ligne directe entre le spot et la bande inférieure.
+Si la noire est la "seule bille empochée sur une casse légale", alors le contrôle de la table passe au joueur entrant. Si elle est empochée avec d'autres groupes et que les critères d'une casse légale sont remplis, le casseur continue.
+
+4j - Si la bille blanche sur une casse légale :
+
+Est empochée ("In-off"), il y a perte de tour et le joueur entrant bénéficie d'une visite avec bille en main, à jouer depuis la zone de départ (baulk), dans n'importe quelle direction.
+
+Quitte la surface de jeu, une faute standard sera appelée contre le casseur, le joueur entrant recevant une visite, jouée de n'importe où sur la surface de jeu (Voir Règle 6l (1)).
+
+5. LE TRIANGLE (RACK)
+Disposez comme indiqué avec la noire sur le point de la noire. La bille de tête sur le marqueur de tête de la ligne de rack. (Voir le diagramme à droite pour une illustration de l'emplacement des billes par rapport à la ligne de rack).
+
+6. DANS LE JEU
 6a Choix des groupes
 Les groupes sont décidés sur la première bille légalement empochée. L'arbitre annoncera le premier groupe en jeu.
 
@@ -300,7 +394,7 @@ DÉFINITION - Pour jouer un "coup légal", le joueur doit faire en sorte que le 
 6q Contact simultané
 Le contact simultané est autorisé tant que l'une des billes contactées est "on".
 
-1. FIN D'UNE MANCHE
+7. FIN D'UNE MANCHE
 Une manche est terminée quand la noire est empochée sur un coup légal et que toutes les billes sont arrêtées, ou dans une situation de "perte de manche".
 
 Règles Internationales approuvées par © Lee Kendall

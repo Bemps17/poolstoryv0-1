@@ -265,4 +265,4 @@ THEMES = {
 
 ---
 
-*Document maintenu à jour pour PoolStory v1.0*
+Document maintenu à jour pour PoolStory v1.0
