@@ -40,7 +40,7 @@ export function Home({ onStart }: HomeProps) {
     }));
   }, []);
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6 xs:px-8 sm:px-12 relative overflow-hidden">
       {/* Particules de fond */}
       {particles.map((particle) => (
         <motion.div
@@ -87,10 +87,10 @@ export function Home({ onStart }: HomeProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-5xl font-thin tracking-[0.3em] text-blue-400"
+            className="text-4xl xs:text-5xl sm:text-5xl font-thin tracking-[0.1em] xs:tracking-[0.2em] sm:tracking-[0.3em] text-blue-400 relative"
           >
-            POOL
-            <span className="text-white ml-2">STORY</span>
+            <span className="block">POOL</span>
+            <span className="block text-white -mt-2 xs:-mt-1 sm:-mt-0">STORY</span>
           </motion.h1>
           
           {/* Ligne décorative */}
