@@ -60,14 +60,15 @@
 
 ---
 
-## 🎨 Phase 1 — UI/UX Mobile-first (2-3 jours)
+## 🎨 Phase 1 — UI/UX Mobile-first (2-3 jours) ✅ FAIT
 
 ### 1.1 Composants UI Premium
 
 - [x] `TabBar` : barre d'outils bas avec palette billes + contrôles (Toolbar refaite : palette, undo/redo, guides, clear)
-- [x] `Sidebar` : menu latéral glass-effect avec animations slide (Framer Motion)
+- [x] `SidebarModern` : menu latéral restructuré avec 3 onglets clairs (Exercices | Guides | Paramètres)
 - [x] `BallPalette` : sélection rapide des couleurs de billes (toolbar)
-- [x] `ControlButton` : boutons avec feedback tactile et visuel (whileTap, états désactivés)
+- [x] `ControlButton` : boutons avec feedback tactile et visuel (scale au touch, états désactivés)
+- [x] `BillardGuideModern` : guides théoriques avec typographie moderne et structure claire
 
 ### 1.2 Interactions & Gestes
 
@@ -75,6 +76,7 @@
 - [x] Long press pour menu contextuel (supprimer bille)
 - [x] Pinch-to-zoom sur canvas
 - [x] Double-tap pour centrer / reset zoom
+- [x] Swipe gesture pour fermer la sidebar (mobile)
 
 ### 1.3 Responsive & Animations
 
@@ -82,6 +84,8 @@
 - [x] Safe areas (notch, home indicator)
 - [x] Animations Framer Motion (sidebar, transitions, micro-interactions)
 - [x] Skeleton loaders pendant chargement
+- [x] Touch targets minimum 44px pour mobile
+- [x] Police Inter moderne avec échelle typographique cohérente
 
 ### 1.4 Thèmes & Modes
 
@@ -89,9 +93,40 @@
 - [x] Mode 3D (perspective CSS transform)
 - [x] Thèmes : Standard, TV, Classic, Neon, Wood
 
+### 1.5 Navigation & Structure
+
+- [x] 3 onglets équilibrés avec responsabilité unique
+- [x] Onglet Exercices par défaut (logique pour app d'entraînement)
+- [x] Séparation claire entre pratique (Exercices) et théorie (Guides)
+- [x] Actions rapides centralisées dans Paramètres
+- [x] Installation PWA accessible depuis Paramètres
+- [x] Discipline en header pour accès rapide
+
 ---
 
-## 🖼️ Phase 2 — Visual & 3D (3-5 jours)
+## 🌟 Prochaines améliorations suggérées
+
+### Mode Sombre/Clair (1-2 jours)
+- [ ] Toggle dark/light mode dans Paramètres
+- [ ] Thème sombre optimisé pour utilisation nocturne
+- [ ] Détection automatique `prefers-color-scheme`
+- [ ] Transitions fluides entre thèmes
+
+### Système de Favoris (2-3 jours)
+- [ ] Marquer des exercices comme favoris
+- [ ] Accès rapide aux favoris dans sidebar
+- [ ] Sync des favoris avec Firebase
+- [ ] Catégories de favoris (à travailler, maîtrisés)
+
+### Améliorations UX (1-2 jours)
+- [ ] Mode plein écran
+- [ ] Raccourcis personnalisables
+- [ ] Historique récent (derniers exercices chargés)
+- [ ] Indicateurs de progression
+
+---
+
+## 🖼️ Phase 2 — Visual & 3D (3-5 jours) ✅ FAIT
 
 ### 2.1 Améliorations Canvas 2D
 
@@ -119,7 +154,7 @@
 
 ---
 
-## ⚡ Phase 3 — Features Avancées (4-6 jours)
+## ⚡ Phase 3 — Features Avancées (4-6 jours) ✅ EN PARTIE
 
 ### 3.1 Presets & Structures
 
@@ -295,11 +330,13 @@
 
 ## ⚡ Quick Wins à Prioriser
 
-| Feature | Effort | Impact |
-|---------|--------|--------|
-| Export PNG HD | 2h | ⭐⭐⭐ |
-| Undo/Redo | 1h | ⭐⭐⭐ |
-| Raccourcis clavier | 2h | ⭐⭐ |
-| Icônes PWA | 1h | ⭐⭐⭐ |
-| Presets (triangles) | 3h | ⭐⭐⭐ |
-| Mode TV toggle | 30min | ⭐⭐ |
+| Feature | Effort | Impact | Statut |
+|---------|--------|--------|--------|
+| Export PNG HD | 2h | ⭐⭐⭐ | ✅ Fait |
+| Undo/Redo | 1h | ⭐⭐⭐ | ✅ Fait |
+| Raccourcis clavier | 2h | ⭐⭐ | ✅ Fait |
+| Icônes PWA | 1h | ⭐⭐⭐ | 🔄 En cours |
+| Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait |
+| Mode TV toggle | 30min | ⭐⭐ | ✅ Fait |
+| Sidebar moderne | 4h | ⭐⭐⭐ | ✅ Fait |
+| PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
