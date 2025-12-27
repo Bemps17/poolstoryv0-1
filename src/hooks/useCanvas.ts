@@ -57,11 +57,21 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Check if canvas has valid dimensions
+    if (canvas.width <= 0 || canvas.height <= 0) {
+      return;
+    }
+
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
     const metrics = getMetrics(canvas, discipline);
     metricsRef.current = metrics;
+
+    // Double-check metrics before drawing
+    if (metrics.w <= 0 || metrics.h <= 0 || metrics.fieldW <= 0 || metrics.fieldH <= 0) {
+      return;
+    }
 
     drawTable(ctx, metrics, discipline, theme, showGuides);
     

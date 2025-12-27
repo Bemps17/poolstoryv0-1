@@ -62,6 +62,11 @@ export function drawTable(
   const themeConfig = THEMES[theme];
   const disc = DISCIPLINES[discipline];
 
+  // Early return if canvas dimensions are invalid
+  if (w <= 0 || h <= 0 || fieldW <= 0 || fieldH <= 0) {
+    return;
+  }
+
   ctx.clearRect(0, 0, w, h);
 
   // Outer frame (dark border around entire table)
@@ -114,15 +119,18 @@ export function drawTable(
   ctx.clip();
   
   // Create subtle fabric texture with semi-transparent noise
-  const imageData = ctx.getImageData(fieldX, fieldY, fieldW, fieldH);
-  const data = imageData.data;
-  for (let i = 0; i < data.length; i += 4) {
-    const noise = (Math.random() - 0.5) * 8;
-    data[i] = Math.max(0, Math.min(255, data[i] + noise));
-    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
-    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+  // Only apply texture if canvas has valid dimensions
+  if (fieldW > 0 && fieldH > 0) {
+    const imageData = ctx.getImageData(fieldX, fieldY, fieldW, fieldH);
+    const data = imageData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const noise = (Math.random() - 0.5) * 8;
+      data[i] = Math.max(0, Math.min(255, data[i] + noise));
+      data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+      data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+    }
+    ctx.putImageData(imageData, fieldX, fieldY);
   }
-  ctx.putImageData(imageData, fieldX, fieldY);
   ctx.restore();
 
   // Determine orientation
