@@ -1,5 +1,5 @@
 import { Triangle, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   POOL_PRESETS,
   type PoolPresetKey
@@ -17,6 +17,16 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const [showComingSoon, setShowComingSoon] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(window.innerHeight > window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsPortrait(window.innerHeight > window.innerWidth);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Pool preset handler
   const handlePoolPreset = (presetKey: PoolPresetKey) => {
@@ -26,17 +36,40 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     const newBalls: Ball[] = [];
     const uniqueId = crypto.randomUUID();
     
-    const startX = 0.7;
-    const startY = 0.5;
+    // Adjust rack position based on orientation
+    let startX, startY, cueX, cueY;
     const spacing = 0.045;
+    
+    if (isPortrait) {
+      // Portrait: rack at bottom, cue at top
+      startX = 0.5;
+      startY = 0.75;
+      cueX = 0.5;
+      cueY = 0.25;
+    } else {
+      // Landscape: rack on right, cue on left
+      startX = 0.75;
+      startY = 0.5;
+      cueX = 0.25;
+      cueY = 0.5;
+    }
     
     let ballIndex = 0;
     for (let row = 0; row < 5; row++) {
       for (let col = 0; col <= row; col++) {
         if (ballIndex < preset.rack.length) {
           const ballDef = preset.rack[ballIndex];
-          const x = startX - row * spacing * 0.866;
-          const y = startY + (col - row / 2) * spacing;
+          let x, y;
+          
+          if (isPortrait) {
+            // Portrait: triangle pointing up
+            x = startX + (col - row / 2) * spacing;
+            y = startY - row * spacing * 0.866;
+          } else {
+            // Landscape: triangle pointing left
+            x = startX - row * spacing * 0.866;
+            y = startY + (col - row / 2) * spacing;
+          }
           
           const ball: Ball = {
             id: `${uniqueId}-pool-${ballIndex}`,
@@ -55,7 +88,7 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
       }
     }
     
-    newBalls.push({ id: `${uniqueId}-cue`, x: 0.25, y: 0.5, type: 'white' });
+    newBalls.push({ id: `${uniqueId}-cue`, x: cueX, y: cueY, type: 'white' });
     setBalls(newBalls);
     onSelect?.();
   };
