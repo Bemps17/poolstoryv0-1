@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
-import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { PresetSelector } from './PresetSelector';
 
@@ -29,8 +28,6 @@ const itemVariants = {
 
 export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
   const { 
-    discipline, 
-    setDiscipline, 
     isTV, 
     toggleTV, 
     is3D, 
@@ -38,12 +35,6 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
     hapticEnabled 
   } = useSettingsStore();
   const { clearBalls } = useBallsStore();
-
-  const handleDisciplineChange = (key: DisciplineKey) => {
-    if (hapticEnabled) vibrate(5);
-    setDiscipline(key);
-    onClose();
-  };
 
   const handleClearTable = () => {
     if (hapticEnabled) vibrate([10, 30, 10]);
@@ -92,29 +83,47 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
                 Discipline
               </h3>
               <div className="space-y-2">
-                {(Object.keys(DISCIPLINES) as DisciplineKey[]).map((key, i) => (
+                <motion.button
+                  variants={itemVariants}
+                  custom={3}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full flex items-center justify-between p-3 rounded-lg transition-colors border bg-[#00a2ff] border-[#00a2ff] text-black font-bold"
+                  disabled
+                >
+                  <div className="flex items-center gap-3">
+                    <Layers size={18} />
+                    Ultimate Pool
+                  </div>
+                  <span className="text-xs bg-black/20 px-2 py-1 rounded">ACTIF</span>
+                </motion.button>
+              </div>
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={4}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
+                Bientôt disponible
+              </h3>
+              <div className="space-y-2">
+                {Object.entries(DISCIPLINES).filter(([key]) => key !== 'ultimatePool').map(([key, disc], i) => (
                   <motion.button
                     key={key}
                     variants={itemVariants}
-                    custom={3 + i}
-                    onClick={() => handleDisciplineChange(key)}
+                    custom={5 + i}
                     whileTap={{ scale: 0.98 }}
-                    className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors border ${
-                      discipline === key
-                        ? 'bg-[#00a2ff] border-[#00a2ff] text-black font-bold'
-                        : 'bg-slate-800 border-slate-700 hover:bg-slate-700'
-                    }`}
+                    className="w-full flex items-center justify-between p-3 rounded-lg transition-colors border bg-slate-800/50 border-slate-700/50 text-slate-400 cursor-not-allowed"
+                    disabled
                   >
                     <div className="flex items-center gap-3">
                       <Layers size={18} />
-                      {DISCIPLINES[key].name}
+                      {disc.name}
                     </div>
+                    <span className="text-xs bg-slate-700/50 px-2 py-1 rounded">Bientôt</span>
                   </motion.button>
                 ))}
               </div>
             </motion.section>
 
-            <motion.section variants={itemVariants} custom={7}>
+            <motion.section variants={itemVariants} custom={8}>
               <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">
                 Paramètres Vidéo
               </label>
@@ -164,7 +173,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               </div>
             </motion.section>
 
-            <motion.section variants={itemVariants} custom={9}>
+            <motion.section variants={itemVariants} custom={10}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
               
               {/* Presets for all disciplines */}
@@ -179,7 +188,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               </motion.button>
             </motion.section>
 
-            <motion.section variants={itemVariants} custom={11}>
+            <motion.section variants={itemVariants} custom={12}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Outils</h3>
               <motion.button
                 onClick={() => handleScreenshot(false)}
@@ -197,7 +206,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               </motion.button>
             </motion.section>
 
-            <motion.section variants={itemVariants} custom={12}>
+            <motion.section variants={itemVariants} custom={14}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Raccourcis</h3>
               <div className="space-y-1 text-xs text-slate-400">
                 <div className="flex justify-between">
