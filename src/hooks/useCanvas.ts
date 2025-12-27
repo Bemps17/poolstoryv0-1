@@ -2,6 +2,7 @@ import { useRef, useEffect, useCallback } from 'react';
 import { getMetrics, drawTable, drawAllBalls } from '../utils/canvas';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
+import { DISCIPLINES } from '../config/constants';
 import type { CanvasMetrics } from '../types';
 
 export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
@@ -18,13 +19,31 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     const w = wrapperRef.current.clientWidth - padding;
     const h = wrapperRef.current.clientHeight - padding;
 
-    const ratio = 2; // Standard billiard table ratio
-    let canvasW = w;
-    let canvasH = w / ratio;
+    const disc = DISCIPLINES[discipline];
+    const TABLE_RATIO = disc.tableWidth / disc.tableHeight; // ~2 for most tables
 
-    if (canvasH > h) {
+    // Mobile-first: orient table based on available space
+    // In portrait mode (h > w), table is vertical (height > width)
+    // In landscape mode (w > h), table is horizontal (width > height)
+    let canvasW: number;
+    let canvasH: number;
+
+    if (h > w) {
+      // Portrait: table is vertical (long side = height)
       canvasH = h;
-      canvasW = h * ratio;
+      canvasW = h / TABLE_RATIO;
+      if (canvasW > w) {
+        canvasW = w;
+        canvasH = w * TABLE_RATIO;
+      }
+    } else {
+      // Landscape: table is horizontal (long side = width)
+      canvasW = w;
+      canvasH = w / TABLE_RATIO;
+      if (canvasH > h) {
+        canvasH = h;
+        canvasW = h * TABLE_RATIO;
+      }
     }
 
     const canvas = canvasRef.current;

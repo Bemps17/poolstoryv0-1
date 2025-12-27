@@ -8,16 +8,22 @@ export function getMetrics(
 ): CanvasMetrics {
   const disc = DISCIPLINES[discipline];
   
-  // Rail width as percentage of canvas
-  const railWidthRatio = 0.04;
-  const rail = canvas.width * railWidthRatio;
+  // Determine orientation: portrait (h > w) or landscape (w >= h)
+  const isPortrait = canvas.height > canvas.width;
+  
+  // Rail width as percentage of the smaller dimension
+  const railWidthRatio = 0.085;
+  const rail = (isPortrait ? canvas.width : canvas.height) * railWidthRatio;
   
   // Playing field dimensions (inside rails)
   const fieldW = canvas.width - rail * 2;
   const fieldH = canvas.height - rail * 2;
   
-  // Scale: pixels per mm based on playing surface width
-  const pxMM = fieldW / disc.tableWidth;
+  // Scale: pixels per mm based on the long side of the table
+  // In portrait: height is the long side (tableWidth in mm)
+  // In landscape: width is the long side (tableWidth in mm)
+  const longSidePx = isPortrait ? fieldH : fieldW;
+  const pxMM = longSidePx / disc.tableWidth;
   
   // Ball radius in pixels (using actual ball diameter from specs)
   const ballDiameter = disc.ballDiameter;
@@ -69,22 +75,59 @@ export function drawTable(
   ctx.lineWidth = rail;
   ctx.strokeRect(fieldX - rail / 2, fieldY - rail / 2, fieldW + rail, fieldH + rail);
 
-  // Guides
+  // Determine orientation
+  const isPortrait = h > w;
+
+  // Guides (baulk line and D)
   if (showGuides) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.strokeStyle = themeConfig.pocketGlow ? 'rgba(0, 162, 255, 0.4)' : 'rgba(255,255,255,0.2)';
     ctx.lineWidth = 1;
-    const baulkX = fieldX + fieldW * 0.2;
-    ctx.beginPath();
-    ctx.moveTo(baulkX, fieldY);
-    ctx.lineTo(baulkX, fieldY + fieldH);
-    ctx.stroke();
+    
+    if (isPortrait) {
+      // Portrait: baulk line is horizontal near top
+      const baulkY = fieldY + fieldH * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(fieldX, baulkY);
+      ctx.lineTo(fieldX + fieldW, baulkY);
+      ctx.stroke();
+      // D arc
+      ctx.beginPath();
+      ctx.arc(fieldX + fieldW / 2, baulkY, fieldW * 0.16, Math.PI, 0);
+      ctx.stroke();
+      // Spot
+      const spotY = fieldY + fieldH * 0.72;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath();
+      ctx.arc(fieldX + fieldW / 2, spotY, 3, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Landscape: baulk line is vertical near left
+      const baulkX = fieldX + fieldW * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(baulkX, fieldY);
+      ctx.lineTo(baulkX, fieldY + fieldH);
+      ctx.stroke();
+      // D arc
+      ctx.beginPath();
+      ctx.arc(baulkX, fieldY + fieldH / 2, fieldH * 0.16, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+      // Spot
+      const spotX = fieldX + fieldW * 0.72;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath();
+      ctx.arc(spotX, fieldY + fieldH / 2, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   // Pockets
   if (disc.holes) {
-    const { pocketCornerR, pocketSideR } = metrics;
+    const { pocketCornerR, pocketSideR, rColor } = metrics;
+    // Use rColor-based pocket size if pocketCornerR is 0 (fallback)
+    const cornerR = pocketCornerR > 0 ? pocketCornerR : rColor * 1.5;
+    const sideR = pocketSideR > 0 ? pocketSideR : rColor * 1.5;
     
-    // Corner pockets
+    // Corner pockets (4 corners)
     const cornerPockets: [number, number][] = [
       [fieldX, fieldY],
       [fieldX + fieldW, fieldY],
@@ -92,43 +135,50 @@ export function drawTable(
       [fieldX + fieldW, fieldY + fieldH],
     ];
     
-    // Side pockets (center of long rails)
-    const sidePockets: [number, number][] = [
-      [fieldX + fieldW / 2, fieldY],
-      [fieldX + fieldW / 2, fieldY + fieldH],
-    ];
+    // Side pockets depend on orientation
+    // In portrait: side pockets are on left and right (middle of long sides)
+    // In landscape: side pockets are on top and bottom (middle of long sides)
+    const sidePockets: [number, number][] = isPortrait
+      ? [
+          [fieldX, fieldY + fieldH / 2],
+          [fieldX + fieldW, fieldY + fieldH / 2],
+        ]
+      : [
+          [fieldX + fieldW / 2, fieldY],
+          [fieldX + fieldW / 2, fieldY + fieldH],
+        ];
 
     // Draw corner pockets
     cornerPockets.forEach(([px, py]) => {
       if (themeConfig.pocketGlow) {
-        const g = ctx.createRadialGradient(px, py, 0, px, py, pocketCornerR * 2);
-        g.addColorStop(0, 'rgba(0,162,255,0.15)');
+        const g = ctx.createRadialGradient(px, py, 0, px, py, cornerR * 3);
+        g.addColorStop(0, 'rgba(0,162,255,0.25)');
         g.addColorStop(1, 'transparent');
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(px, py, pocketCornerR * 2, 0, Math.PI * 2);
+        ctx.arc(px, py, cornerR * 3, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = '#050505';
+      ctx.fillStyle = '#080808';
       ctx.beginPath();
-      ctx.arc(px, py, pocketCornerR, 0, Math.PI * 2);
+      ctx.arc(px, py, cornerR, 0, Math.PI * 2);
       ctx.fill();
     });
     
-    // Draw side pockets (larger)
+    // Draw side pockets
     sidePockets.forEach(([px, py]) => {
       if (themeConfig.pocketGlow) {
-        const g = ctx.createRadialGradient(px, py, 0, px, py, pocketSideR * 2);
-        g.addColorStop(0, 'rgba(0,162,255,0.15)');
+        const g = ctx.createRadialGradient(px, py, 0, px, py, sideR * 3);
+        g.addColorStop(0, 'rgba(0,162,255,0.25)');
         g.addColorStop(1, 'transparent');
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(px, py, pocketSideR * 2, 0, Math.PI * 2);
+        ctx.arc(px, py, sideR * 3, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = '#050505';
+      ctx.fillStyle = '#080808';
       ctx.beginPath();
-      ctx.arc(px, py, pocketSideR, 0, Math.PI * 2);
+      ctx.arc(px, py, sideR, 0, Math.PI * 2);
       ctx.fill();
     });
   }

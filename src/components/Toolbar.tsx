@@ -1,4 +1,4 @@
-import { Menu, Target } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -7,64 +7,70 @@ import type { BallColor } from '../config/constants';
 
 interface ToolbarProps {
   onMenuOpen: () => void;
-  centerX: number;
-  centerY: number;
+  getPosition: () => { centerX: number; centerY: number };
 }
 
-const BALL_STYLES: Record<string, string> = {
-  white: 'bg-white',
-  red: 'bg-red-500',
-  yellow: 'bg-yellow-400',
-  black: 'bg-slate-900',
-  blue: 'bg-blue-600',
-  pink: 'bg-pink-500',
-  green: 'bg-green-500',
-  brown: 'bg-amber-700',
+const BALL_GRADIENTS: Record<string, string> = {
+  white: 'bg-gradient-to-br from-white to-slate-300',
+  red: 'bg-gradient-to-br from-red-500 to-red-900',
+  yellow: 'bg-gradient-to-br from-yellow-400 to-yellow-700',
+  black: 'bg-gradient-to-br from-slate-700 to-black',
+  blue: 'bg-gradient-to-br from-blue-500 to-blue-900',
+  pink: 'bg-gradient-to-br from-pink-400 to-pink-800',
+  green: 'bg-gradient-to-br from-green-500 to-green-900',
+  brown: 'bg-gradient-to-br from-amber-600 to-amber-900',
+  purple: 'bg-gradient-to-br from-purple-500 to-purple-900',
+  orange: 'bg-gradient-to-br from-orange-400 to-orange-700',
 };
 
-export function Toolbar({ onMenuOpen, centerX, centerY }: ToolbarProps) {
-  const { discipline, showGuides, toggleGuides, hapticEnabled } = useSettingsStore();
-  const { addBall } = useBallsStore();
+export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
+  const { discipline, hapticEnabled } = useSettingsStore();
+  const { addBall, clearBalls } = useBallsStore();
 
   const colors = DISCIPLINES[discipline].colors;
 
   const handleAddBall = (color: BallColor) => {
     if (hapticEnabled) vibrate(5);
+    const { centerX, centerY } = getPosition();
     addBall(color, centerX, centerY);
   };
 
+  const handleClear = () => {
+    if (hapticEnabled) vibrate([10, 30, 10]);
+    clearBalls();
+  };
+
   return (
-    <footer className="glass border-t border-white/10 p-4 pb-8 sm:pb-4">
-      <div className="max-w-2xl mx-auto flex items-center gap-4">
+    <footer className="bg-slate-900/95 backdrop-blur-md border-t border-slate-700 w-full z-30 safe-area-bottom">
+      <div className="max-w-3xl mx-auto flex items-center justify-between p-2 sm:p-4 gap-2">
+        {/* Menu Button */}
         <button
           onClick={onMenuOpen}
-          className="p-4 rounded-2xl bg-white/5 border border-white/10 active:scale-90 transition-transform hover:bg-white/10"
+          className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
         >
-          <Menu size={24} />
+          <Menu size={20} className="sm:w-6 sm:h-6" />
         </button>
 
-        <div className="flex-1 flex items-center justify-center gap-3 bg-black/20 p-2 rounded-3xl border border-white/5 overflow-x-auto no-scrollbar">
+        {/* Ball Selector */}
+        <div className="flex flex-1 justify-center items-center gap-1.5 sm:gap-3 bg-slate-800/40 p-1.5 rounded-2xl border border-slate-700/50 overflow-x-auto no-scrollbar">
           {colors.map((color) => (
             <button
               key={color}
               onClick={() => handleAddBall(color)}
-              className={`w-12 h-12 rounded-full shadow-xl active:scale-75 transition-transform flex-shrink-0 border-2 border-white/10 ${
-                BALL_STYLES[color] || 'bg-slate-400'
+              className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-lg ring-1 ring-white/10 active:scale-90 transition-transform ${
+                BALL_GRADIENTS[color] || 'bg-slate-400'
               }`}
               aria-label={`Ajouter bille ${color}`}
             />
           ))}
         </div>
 
+        {/* Clear Button */}
         <button
-          onClick={toggleGuides}
-          className={`p-4 rounded-2xl border transition-colors ${
-            showGuides
-              ? 'bg-[#00a2ff]/20 border-[#00a2ff]/50 text-[#00a2ff]'
-              : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'
-          }`}
+          onClick={handleClear}
+          className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
         >
-          <Target size={24} />
+          <X size={20} className="sm:w-6 sm:h-6" />
         </button>
       </div>
     </footer>

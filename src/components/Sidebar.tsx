@@ -1,16 +1,18 @@
-import { X, Monitor, Box, Layers, Triangle, Trash2 } from 'lucide-react';
+import { X, Monitor, Box, Triangle, Trash2, Save, Layers } from 'lucide-react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
+import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
   onSetRack: () => void;
+  onScreenshot?: () => void;
 }
 
-export function Sidebar({ isOpen, onClose, onSetRack }: SidebarProps) {
+export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarProps) {
   const { 
     discipline, 
     setDiscipline, 
@@ -22,7 +24,7 @@ export function Sidebar({ isOpen, onClose, onSetRack }: SidebarProps) {
   } = useSettingsStore();
   const { clearBalls } = useBallsStore();
 
-  const handleDisciplineChange = (key: 'pool' | 'snooker' | 'carom') => {
+  const handleDisciplineChange = (key: DisciplineKey) => {
     if (hapticEnabled) vibrate(5);
     setDiscipline(key);
     onClose();
@@ -33,45 +35,53 @@ export function Sidebar({ isOpen, onClose, onSetRack }: SidebarProps) {
     clearBalls();
   };
 
+  const handleScreenshot = () => {
+    if (onScreenshot) {
+      onScreenshot();
+      onClose();
+    }
+  };
+
   return (
     <div
-      className={`fixed inset-y-0 left-0 w-80 glass border-r border-white/10 z-50 transform transition-transform duration-300 p-6 ${
+      className={`fixed inset-y-0 left-0 w-72 bg-slate-900 border-r border-slate-700 z-50 transform transition-transform duration-300 ease-out p-6 shadow-2xl ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
-      <div className="flex justify-between items-center mb-10">
-        <h2 className="text-xl font-black italic tracking-tighter">
-          <span className="text-[#00a2ff]">POOL</span>STORY
+      <div className="flex justify-between items-center mb-8">
+        <h2 className="text-2xl font-black tracking-tighter">
+          <span className="text-[#00a2ff]">ULTIMATE</span> POOL
         </h2>
         <button
           onClick={onClose}
-          className="p-2 hover:bg-white/10 rounded-full transition-colors"
+          className="lg:hidden text-slate-400"
         >
-          <X size={20} />
+          <X size={24} />
         </button>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         <section>
-          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">
+          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
             Discipline
-          </label>
-          <div className="grid grid-cols-1 gap-2">
-            {(Object.entries(DISCIPLINES) as [keyof typeof DISCIPLINES, typeof DISCIPLINES[keyof typeof DISCIPLINES]][]).map(
-              ([key, d]) => (
-                <button
-                  key={key}
-                  onClick={() => handleDisciplineChange(key)}
-                  className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
-                    discipline === key
-                      ? 'bg-[#00a2ff] border-[#00a2ff] text-black font-bold'
-                      : 'bg-white/5 border-white/10 hover:bg-white/10'
-                  }`}
-                >
-                  {d.name} <Layers size={16} opacity={0.5} />
-                </button>
-              )
-            )}
+          </h3>
+          <div className="space-y-2">
+            {(Object.keys(DISCIPLINES) as DisciplineKey[]).map((key) => (
+              <button
+                key={key}
+                onClick={() => handleDisciplineChange(key)}
+                className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors border ${
+                  discipline === key
+                    ? 'bg-[#00a2ff] border-[#00a2ff] text-black font-bold'
+                    : 'bg-slate-800 border-slate-700 hover:bg-slate-700'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Layers size={18} />
+                  {DISCIPLINES[key].name}
+                </div>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -121,19 +131,29 @@ export function Sidebar({ isOpen, onClose, onSetRack }: SidebarProps) {
           </div>
         </section>
 
-        <section className="pt-4 border-t border-white/10">
+        <section>
+          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
           <button
             onClick={onSetRack}
-            className="w-full py-4 bg-white text-black rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-[#00a2ff] transition-colors mb-2"
+            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
           >
-            <Triangle size={18} fill="currentColor" /> Placer Rack
+            <Triangle size={18} /> Rack Officiel (15)
           </button>
           <button
             onClick={handleClearTable}
-            className="w-full py-4 bg-red-500/10 text-red-400 rounded-2xl font-bold border border-red-500/20 hover:bg-red-500/20 transition-colors"
+            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 text-red-400"
           >
-            <Trash2 size={18} className="inline mr-2" />
-            Vider la table
+            <Trash2 size={18} /> Vider la table
+          </button>
+        </section>
+
+        <section>
+          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Outils</h3>
+          <button
+            onClick={handleScreenshot}
+            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+          >
+            <Save size={18} /> Exporter Image
           </button>
         </section>
       </div>
