@@ -37,28 +37,28 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
 
   return (
     <footer className="bg-slate-900/95 backdrop-blur-md border-t border-slate-700 w-full z-30 safe-area-bottom">
-      <div className="max-w-4xl mx-auto flex items-center justify-between px-1 py-2 sm:px-2 sm:py-3 md:px-3 md:py-4 gap-1 sm:gap-2">
+      <div className="w-full flex items-center justify-between px-1 py-1.5 xs:px-1.5 xs:py-2 sm:px-2 sm:py-3 md:px-3 md:py-4 gap-0.5 xs:gap-1 sm:gap-2">
         {/* Menu Button */}
         <button
           onClick={onMenuOpen}
-          className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
           aria-label="Menu"
         >
-          <Menu size={16} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
+          <Menu size={14} className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Undo Button */}
         <button
           onClick={handleUndo}
           disabled={!canUndo()}
-          className={`flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
             canUndo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
           aria-label="Annuler"
         >
-          <Undo2 size={16} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
+          <Undo2 size={14} className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Ball Selector with swipe */}
@@ -68,36 +68,36 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
         <button
           onClick={handleRedo}
           disabled={!canRedo()}
-          className={`flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
             canRedo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
           aria-label="Refaire"
         >
-          <Redo2 size={16} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
+          <Redo2 size={14} className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Snap to Grid Toggle */}
         <button
           onClick={toggleSnapToGrid}
-          className={`flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
             snapToGrid
               ? 'bg-purple-500/20 border-purple-500/50 text-purple-400'
               : 'bg-slate-800 border-slate-700 text-slate-400'
           }`}
           aria-label="Grille magnétique"
         >
-          <Grid3X3 size={16} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
+          <Grid3X3 size={14} className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Clear Button */}
         <button
           onClick={handleClear}
-          className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
           aria-label="Vider la table"
         >
-          <X size={16} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
+          <X size={14} className="xs:w-4 xs:h-4 sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
       </div>
     </footer>
