@@ -42,28 +42,28 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
 
   return (
     <footer className="bg-slate-900/95 backdrop-blur-md border-t border-slate-700 w-full z-30 safe-area-bottom">
-      <div className="max-w-4xl mx-auto flex items-center justify-between p-2 sm:p-3 gap-1 sm:gap-2">
+      <div className="max-w-4xl mx-auto flex items-center justify-between p-1 sm:p-2 md:p-3 gap-0.5 sm:gap-2">
         {/* Menu Button */}
         <button
           onClick={onMenuOpen}
-          className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
           aria-label="Menu"
         >
-          <Menu size={18} className="sm:w-5 sm:h-5" />
+          <Menu size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Undo Button */}
         <button
           onClick={handleUndo}
           disabled={!canUndo()}
-          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl border active:scale-90 transition-all ${
             canUndo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
           aria-label="Annuler"
         >
-          <Undo2 size={18} className="sm:w-5 sm:h-5" />
+          <Undo2 size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Ball Selector with swipe */}
@@ -73,36 +73,36 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
         <button
           onClick={handleRedo}
           disabled={!canRedo()}
-          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl border active:scale-90 transition-all ${
             canRedo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
           aria-label="Refaire"
         >
-          <Redo2 size={18} className="sm:w-5 sm:h-5" />
+          <Redo2 size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Guides Toggle */}
         <button
           onClick={handleToggleGuides}
-          className={`flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border active:scale-90 transition-all ${
+          className={`flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl border active:scale-90 transition-all ${
             showGuides
               ? 'bg-[#00a2ff]/20 border-[#00a2ff]/50 text-[#00a2ff]'
               : 'bg-slate-800 border-slate-700 text-slate-400'
           }`}
           aria-label="Afficher guides"
         >
-          <Target size={18} className="sm:w-5 sm:h-5" />
+          <Target size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
 
         {/* Clear Button */}
         <button
           onClick={handleClear}
-          className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
+          className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center rounded-lg sm:rounded-xl bg-slate-800 border border-slate-700 text-red-400 active:scale-90 transition-transform"
           aria-label="Vider la table"
         >
-          <X size={18} className="sm:w-5 sm:h-5" />
+          <X size={12} className="sm:w-4 sm:h-4 md:w-5 md:h-5" />
         </button>
       </div>
     </footer>

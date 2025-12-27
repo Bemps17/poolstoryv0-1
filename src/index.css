@@ -32,3 +32,38 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 380px) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+  }
+  
+  /* Ensure toolbar buttons are touch-friendly */
+  footer button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Adjust ball selector for tiny screens */
+  .ball-selector-container {
+    max-width: 160px !important;
+  }
+  
+  .ball-selector-button {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* Small phones (iPhone SE, etc.) */
+@media (max-width: 320px) {
+  .ball-selector-container {
+    max-width: 140px !important;
+  }
+  
+  .ball-selector-button {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
