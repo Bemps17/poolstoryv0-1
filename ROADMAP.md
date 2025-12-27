@@ -1,5 +1,7 @@
 # 🎱 PoolStory – Roadmap PWA (Ultimate Pool Reconstructor Pro)
 
+<!-- markdownlint-disable MD060 -->
+
 ## 📋 Vue d'ensemble
 
 **Application** : Reconstructeur interactif de parties de billard (Pool US, Snooker, Carambole)  
