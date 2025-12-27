@@ -5,6 +5,9 @@ export interface Ball {
   type: BallColor;
   x: number;
   y: number;
+  number?: number;  // Ball number (1-15 for pool, 8 for black)
+  row?: number;     // Row in rack (0 = apex)
+  col?: number;     // Column position in row
 }
 
 export interface UserSettings {

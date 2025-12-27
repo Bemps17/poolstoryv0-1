@@ -32,7 +32,7 @@ function App() {
     const r = rColor;
     const dy = r * 1.732; // Vertical spacing for triangle
 
-    const newBalls: { id: string; type: string; x: number; y: number }[] = [];
+    const newBalls: { id: string; type: string; x: number; y: number; number?: number; row?: number; col?: number }[] = [];
     const disc = DISCIPLINES[discipline];
 
     if (discipline === 'carom') {
@@ -44,40 +44,45 @@ function App() {
       );
     } else if (discipline === 'ultimatePool') {
       // Ultimate Pool: 15 balls rack (7 red, 7 yellow, 1 black)
-      // Official layout from image (apex = ball 1, back row = 13,6,14,15,7)
-      // Row 1 (apex):    1(R)
-      // Row 2:           2(R), 9(Y)
-      // Row 3:           10(Y), 8(Black), 3(Y)
-      // Row 4:           4(R), 11(R), 5(Y), 12(Y)
-      // Row 5 (back):    13(Y), 6(R), 14(Y), 15(Y), 7(Y)
-      const spotY = fieldH * 0.72;
-      const layout = [
-        ['red'],                                    // 1
-        ['red', 'yellow'],                          // 2, 9
-        ['yellow', 'black', 'yellow'],              // 10, 8, 3
-        ['red', 'red', 'yellow', 'yellow'],         // 4, 11, 5, 12
-        ['yellow', 'red', 'yellow', 'yellow', 'yellow']  // 13, 6, 14, 15, 7
+      // Official layout with ball numbers (apex = ball 1, back row = 13,6,14,15,7)
+      // Triangle équilatéral, billes tangentiellement jointes
+      const rackDefinition: { number: number; color: 'red' | 'yellow' | 'black' }[][] = [
+        [{ number: 1, color: 'red' }],
+        [{ number: 2, color: 'red' }, { number: 9, color: 'yellow' }],
+        [{ number: 10, color: 'yellow' }, { number: 8, color: 'black' }, { number: 3, color: 'red' }],
+        [{ number: 4, color: 'red' }, { number: 11, color: 'yellow' }, { number: 5, color: 'red' }, { number: 12, color: 'yellow' }],
+        [{ number: 13, color: 'yellow' }, { number: 6, color: 'red' }, { number: 14, color: 'yellow' }, { number: 15, color: 'yellow' }, { number: 7, color: 'red' }]
       ];
 
-      layout.forEach((row, i) => {
-        const rowY = spotY + (i * dy);
-        const xOffset = centerX - (i * r);
-        row.forEach((type, j) => {
+      // Geometric positioning: triangle équilatéral
+      const ballDiameter = r * 2;
+      const verticalSpacing = ballDiameter * 0.866; // sin(60°) ≈ 0.866
+      const spotY = fieldH * 0.72; // Position du spot (apex du triangle)
+
+      rackDefinition.forEach((row, rowIndex) => {
+        const rowWidth = row.length * ballDiameter;
+        const startX = centerX - rowWidth / 2 + ballDiameter / 2;
+
+        row.forEach((ball, colIndex) => {
           newBalls.push({
-            id: `ball_${i}_${j}`,
-            type,
-            x: xOffset + (j * 2 * r),
-            y: rowY,
+            id: `ball_${ball.number}`,
+            type: ball.color,
+            x: startX + colIndex * ballDiameter,
+            y: spotY + rowIndex * verticalSpacing,
+            number: ball.number,
+            row: rowIndex,
+            col: colIndex,
           });
         });
       });
 
-      // Cue ball at baulk
+      // Cue ball at baulk line (1/5 from baulk end)
       newBalls.push({
         id: 'cueball',
         type: 'white',
         x: centerX,
         y: fieldH * 0.2,
+        number: 0,
       });
     } else {
       // Pool US / Snooker: Generic triangle
