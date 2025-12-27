@@ -101,11 +101,29 @@ export function drawTable(
   ctx.lineWidth = 2;
   ctx.strokeRect(fieldX, fieldY, fieldW, fieldH);
 
-  // Cloth
+  // Cloth base color
   ctx.fillStyle = themeConfig.cloth;
   ctx.beginPath();
   ctx.roundRect(fieldX + 2, fieldY + 2, fieldW - 4, fieldH - 4, 6);
   ctx.fill();
+
+  // Cloth texture (subtle noise pattern)
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(fieldX + 2, fieldY + 2, fieldW - 4, fieldH - 4, 6);
+  ctx.clip();
+  
+  // Create subtle fabric texture with semi-transparent noise
+  const imageData = ctx.getImageData(fieldX, fieldY, fieldW, fieldH);
+  const data = imageData.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const noise = (Math.random() - 0.5) * 8;
+    data[i] = Math.max(0, Math.min(255, data[i] + noise));
+    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+  }
+  ctx.putImageData(imageData, fieldX, fieldY);
+  ctx.restore();
 
   // Determine orientation
   const isPortrait = h > w;

@@ -1,4 +1,4 @@
-import { X, Monitor, Box, Triangle, Trash2, Save, Layers } from 'lucide-react';
+import { X, Monitor, Box, Triangle, Trash2, Save, Share2, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
@@ -10,7 +10,7 @@ interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
   onSetRack: () => void;
-  onScreenshot?: () => void;
+  onScreenshot?: (share?: boolean) => void;
 }
 
 const sidebarVariants = {
@@ -50,9 +50,9 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
     clearBalls();
   };
 
-  const handleScreenshot = () => {
+  const handleScreenshot = (share: boolean) => {
     if (onScreenshot) {
-      onScreenshot();
+      onScreenshot(share);
       onClose();
     }
   };
@@ -185,11 +185,18 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
             <motion.section variants={itemVariants} custom={11}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Outils</h3>
               <motion.button
-                onClick={handleScreenshot}
+                onClick={() => handleScreenshot(false)}
                 whileTap={{ scale: 0.98 }}
-                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
               >
-                <Save size={18} /> Exporter Image
+                <Save size={18} /> Exporter Image HD
+              </motion.button>
+              <motion.button
+                onClick={() => handleScreenshot(true)}
+                whileTap={{ scale: 0.98 }}
+                className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#00a2ff]/20 hover:bg-[#00a2ff]/30 transition-colors border border-[#00a2ff]/50 text-[#00a2ff]"
+              >
+                <Share2 size={18} /> Partager
               </motion.button>
             </motion.section>
           </div>

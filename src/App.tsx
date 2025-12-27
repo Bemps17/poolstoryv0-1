@@ -119,8 +119,8 @@ function App() {
   }, [discipline, hapticEnabled, setBalls]);
 
   // Screenshot handler
-  const handleScreenshot = useCallback(() => {
-    canvasRef.current?.takeScreenshot();
+  const handleScreenshot = useCallback((share?: boolean) => {
+    canvasRef.current?.takeScreenshot(share);
   }, []);
 
   // Get center position for adding balls (called in event handler, not render)

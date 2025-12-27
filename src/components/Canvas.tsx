@@ -4,7 +4,7 @@ import { useCanvas, useDragBall } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
 
 export interface CanvasHandle {
-  takeScreenshot: () => void;
+  takeScreenshot: (share?: boolean) => Promise<void>;
   getMetrics: () => { w: number; h: number; fieldW: number; fieldH: number; rColor: number } | null;
 }
 
@@ -89,11 +89,44 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
   };
 
   useImperativeHandle(ref, () => ({
-    takeScreenshot: () => {
+    takeScreenshot: async (share = false) => {
       if (!canvasRef.current) return;
+      
+      // Create HD export (2x scale)
+      const originalCanvas = canvasRef.current;
+      const hdCanvas = document.createElement('canvas');
+      hdCanvas.width = originalCanvas.width * 2;
+      hdCanvas.height = originalCanvas.height * 2;
+      const hdCtx = hdCanvas.getContext('2d');
+      if (!hdCtx) return;
+      
+      hdCtx.scale(2, 2);
+      hdCtx.drawImage(originalCanvas, 0, 0);
+      
+      const dataUrl = hdCanvas.toDataURL('image/png');
+      const filename = `poolstory-${new Date().getTime()}.png`;
+      
+      // Try Web Share API if share requested and available
+      if (share && navigator.share && navigator.canShare) {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: 'PoolStory - Ma configuration',
+              files: [file],
+            });
+            return;
+          }
+        } catch (err) {
+          console.log('Share cancelled or failed:', err);
+        }
+      }
+      
+      // Fallback: download
       const link = document.createElement('a');
-      link.download = `poolstory-${new Date().getTime()}.png`;
-      link.href = canvasRef.current.toDataURL();
+      link.download = filename;
+      link.href = dataUrl;
       link.click();
     },
     getMetrics: () => metricsRef.current,
