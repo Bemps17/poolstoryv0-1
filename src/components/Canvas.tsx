@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, forwardRef, useImperativeHandle } from 'react';
 import { Trash2, Copy } from 'lucide-react';
-import { useCanvas, useDragBall, useBallDuplication } from '../hooks';
+import { useCanvas, useDragBall } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { TrainingGuides } from './TrainingGuides';
 
@@ -32,11 +32,18 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     handleCloseContextMenu,
   } = useDragBall(canvasRef, metricsRef);
   
-  const {
-    handleDuplicate,
-    quickDuplicatePattern,
-    duplicateInCircle
-  } = useBallDuplication();
+  // TODO: Implement ball duplication functionality
+  const handleDuplicate = () => {
+    console.log('Duplicate ball - not implemented yet');
+  };
+  
+  const quickDuplicatePattern = () => {
+    console.log('Quick duplicate - not implemented yet');
+  };
+  
+  const duplicateInCircle = () => {
+    console.log('Duplicate in circle - not implemented yet');
+  };
 
   // Zoom state (pinch or wheel)
   const [scale, setScale] = useState(1);
@@ -225,7 +232,7 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
             >
               <button
                 onClick={() => {
-                  handleDuplicate(contextMenu.ballId);
+                  handleDuplicate();
                   handleCloseContextMenu();
                 }}
                 className="flex items-center gap-3 px-4 py-3 text-blue-400 hover:bg-blue-500/20 transition-colors w-full border-b border-slate-700"
@@ -237,7 +244,7 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
               
               <button
                 onClick={() => {
-                  quickDuplicatePattern(contextMenu.ballId, 3, 0.05, 0);
+                  quickDuplicatePattern();
                   handleCloseContextMenu();
                 }}
                 className="flex items-center gap-3 px-4 py-3 text-purple-400 hover:bg-purple-500/20 transition-colors w-full border-b border-slate-700"
@@ -248,7 +255,7 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
               
               <button
                 onClick={() => {
-                  duplicateInCircle(contextMenu.ballId, 0.08, 6);
+                  duplicateInCircle();
                   handleCloseContextMenu();
                 }}
                 className="flex items-center gap-3 px-4 py-3 text-green-400 hover:bg-green-500/20 transition-colors w-full border-b border-slate-700"

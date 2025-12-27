@@ -1,8 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { SidebarModern, Toolbar, Canvas, Canvas3D } from './components';
+import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar } from './components';
 import { MobileTraining } from './components/mobile';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave, useKeyboardShortcuts, useTheme } from './hooks';
+import { useAutoSave, useTheme } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { THEMES } from './config/constants';
 
@@ -21,9 +21,6 @@ function App() {
     }
   }, [discipline, setDiscipline]);
   
-  // Enable keyboard shortcuts
-  useKeyboardShortcuts();
-
   // Auto-save hook
   useAutoSave();
 
@@ -111,6 +108,13 @@ function App() {
           />
         </div>
       </div>
+
+      {/* Fullscreen Toolbar - apparaît en mode plein écran */}
+      <FullscreenToolbar
+        onScreenshot={handleScreenshot}
+        onToggleSidebar={() => setMenuOpen(!menuOpen)}
+        showSidebar={menuOpen}
+      />
     </div>
   );
 }

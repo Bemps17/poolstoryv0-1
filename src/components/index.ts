@@ -15,3 +15,4 @@ export { BillardGuide } from './BillardGuide';
 export { BillardGuideModern } from './BillardGuideModern';
 export { AdvancedTraining } from './AdvancedTraining';
 export { FavoriteButton } from './FavoriteButton';
+export { FullscreenToolbar } from './FullscreenToolbar';
