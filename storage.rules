@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isValidSize() {
+      return request.resource.size < 5 * 1024 * 1024; // 5MB max
+    }
+
+    // Table screenshots
+    match /tables/{tableId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                   && isOwner(tableId.split('_')[0])
+                   && isImage()
+                   && isValidSize();
+    }
+
+    // User avatars
+    match /avatars/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isOwner(userId)
+                   && isImage()
+                   && isValidSize();
+    }
+
+    // Custom themes
+    match /themes/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isOwner(userId)
+                   && request.resource.contentType == 'application/json'
+                   && isValidSize();
+    }
+  }
+}
