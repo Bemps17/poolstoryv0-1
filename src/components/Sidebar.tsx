@@ -1,4 +1,5 @@
 import { X, Monitor, Box, Triangle, Trash2, Save, Layers } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -11,6 +12,20 @@ interface SidebarProps {
   onSetRack: () => void;
   onScreenshot?: () => void;
 }
+
+const sidebarVariants = {
+  closed: { x: '-100%', transition: { type: 'spring' as const, stiffness: 400, damping: 40 } },
+  open: { x: 0, transition: { type: 'spring' as const, stiffness: 400, damping: 40 } },
+};
+
+const itemVariants = {
+  closed: { opacity: 0, x: -20 },
+  open: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: i * 0.05, type: 'spring' as const, stiffness: 300, damping: 24 },
+  }),
+};
 
 export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarProps) {
   const { 
@@ -43,120 +58,143 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
   };
 
   return (
-    <div
-      className={`fixed inset-y-0 left-0 w-72 bg-slate-900 border-r border-slate-700 z-50 transform transition-transform duration-300 ease-out p-6 shadow-2xl ${
-        isOpen ? 'translate-x-0' : '-translate-x-full'
-      }`}
-    >
-      <div className="flex justify-between items-center mb-8">
-        <h2 className="text-2xl font-black tracking-tighter">
-          <span className="text-[#00a2ff]">ULTIMATE</span> POOL
-        </h2>
-        <button
-          onClick={onClose}
-          className="lg:hidden text-slate-400"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial="closed"
+          animate="open"
+          exit="closed"
+          variants={sidebarVariants}
+          className="fixed inset-y-0 left-0 w-72 bg-slate-900/95 backdrop-blur-md border-r border-slate-700 z-50 p-6 shadow-2xl"
         >
-          <X size={24} />
-        </button>
-      </div>
-
-      <div className="space-y-6">
-        <section>
-          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
-            Discipline
-          </h3>
-          <div className="space-y-2">
-            {(Object.keys(DISCIPLINES) as DisciplineKey[]).map((key) => (
-              <button
-                key={key}
-                onClick={() => handleDisciplineChange(key)}
-                className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors border ${
-                  discipline === key
-                    ? 'bg-[#00a2ff] border-[#00a2ff] text-black font-bold'
-                    : 'bg-slate-800 border-slate-700 hover:bg-slate-700'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Layers size={18} />
-                  {DISCIPLINES[key].name}
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">
-            Paramètres Vidéo
-          </label>
-          <div className="space-y-2">
-            <button
-              onClick={toggleTV}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+          <div className="flex justify-between items-center mb-8">
+            <motion.h2
+              variants={itemVariants}
+              custom={0}
+              className="text-2xl font-black tracking-tighter"
             >
-              <div className="flex items-center gap-3">
-                <Monitor size={18} /> Mode Broadcast
-              </div>
-              <div
-                className={`w-10 h-5 rounded-full relative transition-colors ${
-                  isTV ? 'bg-[#00a2ff]' : 'bg-slate-700'
-                }`}
-              >
-                <div
-                  className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-all ${
-                    isTV ? 'left-6' : 'left-1'
-                  }`}
-                />
-              </div>
-            </button>
-            <button
-              onClick={toggle3D}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              <span className="text-[#00a2ff]">ULTIMATE</span> POOL
+            </motion.h2>
+            <motion.button
+              variants={itemVariants}
+              custom={1}
+              onClick={onClose}
+              className="text-slate-400 hover:text-white transition-colors"
+              whileTap={{ scale: 0.9 }}
             >
-              <div className="flex items-center gap-3">
-                <Box size={18} /> Perspective 3D
-              </div>
-              <div
-                className={`w-10 h-5 rounded-full relative transition-colors ${
-                  is3D ? 'bg-[#00a2ff]' : 'bg-slate-700'
-                }`}
-              >
-                <div
-                  className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-all ${
-                    is3D ? 'left-6' : 'left-1'
-                  }`}
-                />
-              </div>
-            </button>
+              <X size={24} />
+            </motion.button>
           </div>
-        </section>
 
-        <section>
-          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
-          <button
-            onClick={onSetRack}
-            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
-          >
-            <Triangle size={18} /> Rack Officiel (15)
-          </button>
-          <button
-            onClick={handleClearTable}
-            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 text-red-400"
-          >
-            <Trash2 size={18} /> Vider la table
-          </button>
-        </section>
+          <div className="space-y-6">
+            <motion.section variants={itemVariants} custom={2}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
+                Discipline
+              </h3>
+              <div className="space-y-2">
+                {(Object.keys(DISCIPLINES) as DisciplineKey[]).map((key, i) => (
+                  <motion.button
+                    key={key}
+                    variants={itemVariants}
+                    custom={3 + i}
+                    onClick={() => handleDisciplineChange(key)}
+                    whileTap={{ scale: 0.98 }}
+                    className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors border ${
+                      discipline === key
+                        ? 'bg-[#00a2ff] border-[#00a2ff] text-black font-bold'
+                        : 'bg-slate-800 border-slate-700 hover:bg-slate-700'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Layers size={18} />
+                      {DISCIPLINES[key].name}
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.section>
 
-        <section>
-          <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Outils</h3>
-          <button
-            onClick={handleScreenshot}
-            className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
-          >
-            <Save size={18} /> Exporter Image
-          </button>
-        </section>
-      </div>
-    </div>
+            <motion.section variants={itemVariants} custom={7}>
+              <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">
+                Paramètres Vidéo
+              </label>
+              <div className="space-y-2">
+                <motion.button
+                  onClick={toggleTV}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Monitor size={18} /> Mode Broadcast
+                  </div>
+                  <motion.div
+                    className={`w-10 h-5 rounded-full relative ${
+                      isTV ? 'bg-[#00a2ff]' : 'bg-slate-700'
+                    }`}
+                    animate={{ backgroundColor: isTV ? '#00a2ff' : '#334155' }}
+                  >
+                    <motion.div
+                      className="absolute top-1 w-3 h-3 bg-white rounded-full"
+                      animate={{ left: isTV ? 24 : 4 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                    />
+                  </motion.div>
+                </motion.button>
+                <motion.button
+                  onClick={toggle3D}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Box size={18} /> Perspective 3D
+                  </div>
+                  <motion.div
+                    className={`w-10 h-5 rounded-full relative ${
+                      is3D ? 'bg-[#00a2ff]' : 'bg-slate-700'
+                    }`}
+                    animate={{ backgroundColor: is3D ? '#00a2ff' : '#334155' }}
+                  >
+                    <motion.div
+                      className="absolute top-1 w-3 h-3 bg-white rounded-full"
+                      animate={{ left: is3D ? 24 : 4 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                    />
+                  </motion.div>
+                </motion.button>
+              </div>
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={9}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
+              <motion.button
+                onClick={onSetRack}
+                whileTap={{ scale: 0.98 }}
+                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
+              >
+                <Triangle size={18} /> Rack Officiel (15)
+              </motion.button>
+              <motion.button
+                onClick={handleClearTable}
+                whileTap={{ scale: 0.98 }}
+                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 text-red-400"
+              >
+                <Trash2 size={18} /> Vider la table
+              </motion.button>
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={11}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Outils</h3>
+              <motion.button
+                onClick={handleScreenshot}
+                whileTap={{ scale: 0.98 }}
+                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+              >
+                <Save size={18} /> Exporter Image
+              </motion.button>
+            </motion.section>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
