@@ -1,4 +1,5 @@
 import { useRef, forwardRef, useImperativeHandle } from 'react';
+import { Trash2 } from 'lucide-react';
 import { useCanvas, useDragBall } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
 
@@ -11,10 +12,14 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const { is3D } = useSettingsStore();
   const { canvasRef, metricsRef } = useCanvas(wrapperRef);
-  const { handlePointerDown, handlePointerMove, handlePointerUp } = useDragBall(
-    canvasRef,
-    metricsRef
-  );
+  const {
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    contextMenu,
+    handleDeleteBall,
+    handleCloseContextMenu,
+  } = useDragBall(canvasRef, metricsRef);
 
   useImperativeHandle(ref, () => ({
     takeScreenshot: () => {
@@ -48,6 +53,34 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
         />
+
+        {/* Context Menu (Long Press) */}
+        {contextMenu && (
+          <>
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 z-40"
+              onClick={handleCloseContextMenu}
+            />
+            {/* Menu */}
+            <div
+              className="absolute z-50 bg-slate-800/95 backdrop-blur-md rounded-xl border border-slate-600 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              style={{
+                left: contextMenu.x,
+                top: contextMenu.y,
+                transform: 'translate(-50%, -100%) translateY(-8px)',
+              }}
+            >
+              <button
+                onClick={handleDeleteBall}
+                className="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/20 transition-colors w-full"
+              >
+                <Trash2 size={18} />
+                <span className="text-sm font-medium">Supprimer</span>
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </main>
   );
