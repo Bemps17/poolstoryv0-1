@@ -333,13 +333,13 @@
 
 ## ⚡ Quick Wins à Prioriser
 
-| Feature     | Effort | Impact | Statut   |
-|-------------|--------|--------|----------|
-| Export PNG HD | 2h    | ⭐⭐⭐   | ✅ Fait  |
-| Undo/Redo     | 1h    | ⭐⭐⭐   | ✅ Fait  |
-| Raccourcis clavier | 2h | ⭐⭐     | ✅ Fait  |
-| Icônes PWA    | 1h    | ⭐⭐⭐   | 🔄 En cours |
-| Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait  |
-| Mode TV toggle | 30min | ⭐⭐   | ✅ Fait  |
-| Sidebar moderne | 4h  | ⭐⭐⭐   | ✅ Fait  |
-| PWA Install  | 2h    | ⭐⭐⭐   | ✅ Fait  |
+| Feature | Effort | Impact | Statut |
+|---|---|---|---|
+| Export PNG HD | 2h | ⭐⭐⭐ | ✅ Fait |
+| Undo/Redo | 1h | ⭐⭐⭐ | ✅ Fait |
+| Raccourcis clavier | 2h | ⭐⭐ | ✅ Fait |
+| Icônes PWA | 1h | ⭐⭐⭐ | 🔄 En cours |
+| Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait |
+| Mode TV toggle | 30min | ⭐⭐ | ✅ Fait |
+| Sidebar moderne | 4h | ⭐⭐⭐ | ✅ Fait |
+| PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
