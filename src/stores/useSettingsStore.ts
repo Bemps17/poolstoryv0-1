@@ -5,6 +5,7 @@ import type { DisciplineKey, ThemeKey } from '../config/constants';
 interface SettingsState {
   discipline: DisciplineKey;
   theme: ThemeKey;
+  autoTheme: boolean;
   isTV: boolean;
   is3D: boolean;
   showGuides: boolean;
@@ -15,6 +16,7 @@ interface SettingsState {
   
   setDiscipline: (discipline: DisciplineKey) => void;
   setTheme: (theme: ThemeKey) => void;
+  toggleAutoTheme: () => void;
   toggleTV: () => void;
   toggle3D: () => void;
   toggleGuides: () => void;
@@ -29,6 +31,7 @@ export const useSettingsStore = create<SettingsState>()(
     (set) => ({
       discipline: 'ultimatePool',
       theme: 'standard',
+      autoTheme: false,
       isTV: false,
       is3D: false,
       showGuides: true,
@@ -38,7 +41,8 @@ export const useSettingsStore = create<SettingsState>()(
       guideMode: 'grid',
 
       setDiscipline: (discipline) => set({ discipline }),
-      setTheme: (theme) => set({ theme }),
+      setTheme: (theme) => set({ theme, autoTheme: false }),
+      toggleAutoTheme: () => set((state) => ({ autoTheme: !state.autoTheme })),
       toggleTV: () => set((state) => ({ isTV: !state.isTV })),
       toggle3D: () => set((state) => ({ is3D: !state.is3D })),
       toggleGuides: () => set((state) => ({ showGuides: !state.showGuides })),

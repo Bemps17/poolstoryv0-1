@@ -1,10 +1,10 @@
-import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Sun, Moon, Monitor } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
-import type { DisciplineKey } from '../config/constants';
+import type { DisciplineKey, ThemeKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { UnifiedTraining } from './UnifiedTraining';
@@ -26,6 +26,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
   const { 
     discipline, 
     setDiscipline, 
+    theme,
+    setTheme,
+    autoTheme,
+    toggleAutoTheme,
     is3D, 
     toggle3D,
     showGuides,
@@ -323,6 +327,72 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
               <Accordion>
                 <AccordionItem title="🎨 Affichage" defaultOpen={false}>
                   <div className="space-y-4">
+                    {/* Sélecteur de thème */}
+                    <div className="p-3 rounded-lg bg-slate-800/30">
+                      <h4 className="text-sm font-semibold text-slate-200 mb-3 flex items-center gap-2">
+                        {theme === 'light' ? <Sun size={16} /> : <Moon size={16} />}
+                        Thème
+                      </h4>
+                      
+                      {/* Toggle Auto Theme */}
+                      <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-slate-800/50 transition-colors mb-3">
+                        <div className="flex items-center gap-2">
+                          <Monitor size={16} className="text-slate-400" />
+                          <span className="text-sm text-slate-300">Automatique</span>
+                        </div>
+                        <button
+                          onClick={() => {
+                            toggleAutoTheme();
+                            if (hapticEnabled) vibrate(5);
+                          }}
+                          aria-label={autoTheme ? "Désactiver le thème automatique" : "Activer le thème automatique"}
+                          aria-checked={autoTheme}
+                          role="switch"
+                          className={`w-12 h-6 min-h-[24px] rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
+                            autoTheme ? 'bg-blue-500' : 'bg-slate-700'
+                          }`}
+                        >
+                          <div
+                            className={`w-4 h-4 bg-white rounded-full transition-transform shadow-md ${
+                              autoTheme ? 'translate-x-7' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      </label>
+
+                      {/* Sélection manuelle du thème */}
+                      {!autoTheme && (
+                        <div className="grid grid-cols-2 gap-2">
+                          {[
+                            { key: 'standard', label: 'Sombre', icon: <Moon size={16} /> },
+                            { key: 'light', label: 'Clair', icon: <Sun size={16} /> },
+                            { key: 'classic', label: 'Classique', icon: '🎱' },
+                            { key: 'neon', label: 'Néon', icon: '✨' }
+                          ].map((themeOption) => (
+                            <button
+                              key={themeOption.key}
+                              onClick={() => {
+                                setTheme(themeOption.key as ThemeKey);
+                                if (hapticEnabled) vibrate(5);
+                              }}
+                              className={`flex items-center justify-center gap-2 p-3 rounded-lg transition-all min-h-[44px] ${
+                                theme === themeOption.key
+                                  ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
+                                  : 'bg-slate-700/50 text-slate-300 border border-slate-600/50 hover:bg-slate-700'
+                              }`}
+                            >
+                              {typeof themeOption.icon === 'string' ? (
+                                <span>{themeOption.icon}</span>
+                              ) : (
+                                themeOption.icon
+                              )}
+                              <span className="text-xs font-medium">{themeOption.label}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                     <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-slate-800/50 transition-colors">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">

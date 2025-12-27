@@ -2,7 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { SidebarModern, Toolbar, Canvas, Canvas3D } from './components';
 import { MobileTraining } from './components/mobile';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave, useKeyboardShortcuts } from './hooks';
+import { useAutoSave, useKeyboardShortcuts, useTheme } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { THEMES } from './config/constants';
 
@@ -10,6 +10,9 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
   const { theme, isTV, is3D, discipline, setDiscipline } = useSettingsStore();
+  
+  // Enable automatic theme detection
+  useTheme();
   
   // Force Ultimate Pool as default discipline on app load
   useEffect(() => {

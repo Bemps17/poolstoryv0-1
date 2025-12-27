@@ -206,6 +206,13 @@ export const THEMES = {
     bg: '#050510',
     primary: '#ff00ff',
     pocketGlow: true
+  },
+  light: {
+    cloth: 'rgb(0, 150, 150)',
+    rail: '#e5e7eb',
+    bg: '#f8fafc',
+    primary: '#0284c7',
+    pocketGlow: false
   }
 } as const;
 
