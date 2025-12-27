@@ -139,16 +139,16 @@
 ### 3.3 Physique & Training (optionnel)
 
 - [ ] Collisions billes/bandes basiques
-- [ ] Trajectoire anticipée (ligne pointillée)
-- [ ] Ghost ball visualization
-- [ ] Indicateurs d'angle
-- [ ] **Modes de guides avancés** :
-  - [ ] Mode Grille (actuel)
-  - [ ] Mode Angles (visualiser angles de tir)
-  - [ ] Mode Trajectoire (ligne pointillée dynamique)
-  - [ ] Mode Ghost Ball (bille fantôme au point d'impact)
-  - [ ] Mode Système (coordonnées X/Y sur la table)
-  - [ ] Mode Mesure (distance entre billes)
+- [x] Trajectoire anticipée (ligne pointillée)
+- [x] Ghost ball visualization
+- [x] Indicateurs d'angle
+- [x] **Modes de guides avancés** :
+  - [x] Mode Grille (actuel)
+  - [x] Mode Angles (visualiser angles de tir)
+  - [x] Mode Trajectoire (ligne pointillée dynamique)
+  - [x] Mode Ghost Ball (bille fantôme au point d'impact)
+  - [x] Mode Système (coordonnées X/Y sur la table)
+  - [x] Mode Mesure (distance entre billes)
 
 ---
 
