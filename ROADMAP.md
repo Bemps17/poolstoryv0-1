@@ -347,6 +347,11 @@
 | PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
 | Mode Plein Écran | 3h | ⭐⭐ | ✅ Fait |
 | Règles dans Guides | 1h | ⭐⭐ | ✅ Fait |
+| TabBar Responsive | 3h | ⭐⭐⭐ | ✅ Fait |
+| Bouton Retour Android | 2h | ⭐⭐ | ✅ Fait |
+| Page d'accueil avec Loader | 2h | ⭐⭐⭐ | ✅ Fait |
+| Harmonisation couleurs tapis | 1h | ⭐⭐ | ✅ Fait |
+| Amélioration Table 3D | 2h | ⭐⭐ | ✅ Fait |
 | Correction Canvas | 2h | ⭐⭐⭐ | ✅ Fait |
 
 ---
