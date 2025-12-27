@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Download, Upload, Target, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell } from 'lucide-react';
+import { Download, Upload, Target, Trophy, Star, Clock, ChevronDown } from 'lucide-react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useFavoritesStore } from '../stores/useFavoritesStore';
 import { vibrate } from '../utils/helpers';
 import { TRAINING_CONFIGS } from '../data/trainingConfigs';
-import { ADVANCED_TRAINING_CONFIGS, WEEKLY_PROGRAM } from '../data/advancedTrainingConfigs';
+import { ADVANCED_TRAINING_CONFIGS } from '../data/advancedTrainingConfigs';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AccordionItem } from './Accordion';
 import { FavoriteButton } from './FavoriteButton';
@@ -34,10 +34,8 @@ export function UnifiedTraining() {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const { addToRecent } = useFavoritesStore();
-  const [selectedType, setSelectedType] = useState<'all' | 'advanced'>('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState<'all' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro'>('all');
-  const [showWeeklyProgram, setShowWeeklyProgram] = useState(false);
 
   // Combiner toutes les configurations
   const allConfigs: UnifiedConfig[] = [
@@ -57,10 +55,9 @@ export function UnifiedTraining() {
 
   // Filtrer les configurations
   const filteredConfigs = allConfigs.filter(config => {
-    const typeMatch = selectedType === 'all' || config.type === selectedType;
     const categoryMatch = selectedCategory === 'all' || config.category === selectedCategory;
     const levelMatch = selectedLevel === 'all' || config.level === selectedLevel;
-    return typeMatch && categoryMatch && levelMatch;
+    return categoryMatch && levelMatch;
   });
 
   // Charger une configuration
@@ -143,20 +140,11 @@ export function UnifiedTraining() {
     <div className="space-y-4">
       {/* En-tête explicatif */}
       <div className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/50">
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
-            <Dumbbell size={16} />
+        <div className="flex items-center justify-between">
+          <h3 className="text-base font-bold text-white">
+            <Trophy className="inline mr-2" size={20} />
             Exercices d'entraînement
           </h3>
-          <button
-            onClick={() => setShowWeeklyProgram(!showWeeklyProgram)}
-            className={`p-2 rounded-lg transition-colors min-h-[36px] min-w-[36px] ${
-              showWeeklyProgram ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-slate-400'
-            }`}
-            title="Programme hebdomadaire"
-          >
-            <Calendar size={16} />
-          </button>
         </div>
         <p className="text-xs text-slate-400 leading-relaxed">
           🎯 Choisissez des exercices adaptés à votre niveau et améliorez votre technique.
@@ -165,74 +153,9 @@ export function UnifiedTraining() {
         </p>
       </div>
 
-      {/* Programme hebdomadaire */}
-      <AnimatePresence>
-        {showWeeklyProgram && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50"
-          >
-            <h4 className="text-sm font-semibold text-slate-200 mb-3 flex items-center gap-2">
-              <TrendingUp size={16} className="text-green-400" />
-              Programme semaine
-            </h4>
-            <div className="space-y-2">
-              {WEEKLY_PROGRAM.map((day) => (
-                <div key={day.day} className="flex items-center justify-between p-2 rounded bg-slate-900/30">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-slate-400 w-16">{day.day}</span>
-                    <span className="text-xs text-slate-300">{day.focus}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    {day.exercises.slice(0, 2).map((_, i) => (
-                      <div key={i} className="w-1.5 h-1.5 bg-blue-400 rounded-full" />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-500 italic mt-3 text-center">
-              💪 Répétition jusqu'à la perfection
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Filtres */}
       <div className="space-y-3">
-        {/* Type d'entraînement */}
-        <div>
-          <h4 className="text-xs font-semibold text-slate-400 mb-2">Type d'exercices</h4>
-          <div className="flex gap-2">
-            {[
-              { id: 'all', label: 'Tous les exercices', icon: <Target size={12} />, desc: 'Voir tout' },
-              { id: 'advanced', label: 'Exercices experts', icon: <Trophy size={12} />, desc: 'Expert' }
-            ].map((type) => (
-              <button
-                key={type.id}
-                onClick={() => setSelectedType(type.id as 'all' | 'advanced')}
-                title={type.desc}
-                className={`flex-1 flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg text-xs font-medium transition-colors min-h-[48px] ${
-                  selectedType === type.id
-                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
-                    : 'bg-slate-800/50 text-slate-400 border border-slate-700/50 hover:bg-slate-800'
-                }`}
-              >
-                {type.icon}
-                <span className="hidden xs:inline">{type.label.split(' ')[0]}</span>
-                <span className="xs:hidden text-[10px]">{type.label.split(' ')[0]}</span>
-              </button>
-            ))}
-          </div>
-          <p className="text-xs text-slate-500 mt-2">
-            {selectedType === 'all' && '📚 Affiche tous les exercices disponibles'}
-            {selectedType === 'advanced' && '🏆 Exercices techniques pour joueurs expérimentés'}
-          </p>
-        </div>
-
-        {/* Filtres supplémentaires */}
+        {/* Filtres par catégorie et niveau */}
         <div>
           <h4 className="text-xs font-semibold text-slate-400 mb-2">Filtrer par catégorie et niveau</h4>
           <div className="flex gap-2">
@@ -396,7 +319,7 @@ export function UnifiedTraining() {
           <div className="flex justify-between">
             <span className="text-slate-500">Type actuel</span>
             <span className="text-slate-300">
-              {selectedType === 'all' ? 'Mixte' : 'Avancé'}
+              Avancé
             </span>
           </div>
         </div>

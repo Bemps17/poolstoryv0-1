@@ -83,8 +83,6 @@ interface FilterSheetProps {
   onClose: () => void;
   onApply: () => void;
   onReset: () => void;
-  selectedType: 'all' | 'advanced';
-  setSelectedType: (type: 'all' | 'advanced') => void;
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
   selectedLevel: string;
@@ -97,19 +95,12 @@ export function FilterSheet({
   onClose,
   onApply,
   onReset,
-  selectedType,
-  setSelectedType,
   selectedCategory,
   setSelectedCategory,
   selectedLevel,
   setSelectedLevel,
   activeFilters
 }: FilterSheetProps) {
-  const exerciseTypes = [
-    { id: 'all', label: 'Tous les types', icon: '📚' },
-    { id: 'advanced', label: 'Exercices experts', icon: '🏆' }
-  ];
-
   const categories = [
     { id: 'all', label: 'Toutes catégories', icon: '📋' },
     { id: 'positioning', label: 'Position', icon: '🎯' },
@@ -135,27 +126,6 @@ export function FilterSheet({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Filtres">
       <div className="space-y-6">
-        {/* Type d'exercices */}
-        <div>
-          <h4 className="text-sm font-medium text-slate-300 mb-3">Type d'exercices</h4>
-          <div className="space-y-2">
-            {exerciseTypes.map((type) => (
-              <button
-                key={type.id}
-                onClick={() => setSelectedType(type.id as 'all' | 'advanced')}
-                className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors ${
-                  selectedType === type.id
-                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
-                    : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-800/50'
-                }`}
-              >
-                <span className="text-xl">{type.icon}</span>
-                <span className="text-sm font-medium">{type.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Niveau */}
         <div>
           <h4 className="text-sm font-medium text-slate-300 mb-3">Niveau</h4>

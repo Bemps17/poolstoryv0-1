@@ -34,7 +34,6 @@ export function MobileTraining() {
   const [isDisciplineOpen, setIsDisciplineOpen] = useState(false);
   
   // Filtres
-  const [selectedType, setSelectedType] = useState<'all' | 'advanced'>('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
 
@@ -56,15 +55,13 @@ export function MobileTraining() {
 
   // Filtrer les configurations
   const filteredConfigs = allConfigs.filter(config => {
-    const typeMatch = selectedType === 'all' || config.type === selectedType;
     const categoryMatch = selectedCategory === 'all' || config.category === selectedCategory;
     const levelMatch = selectedLevel === 'all' || config.level === selectedLevel;
-    return typeMatch && categoryMatch && levelMatch;
+    return categoryMatch && levelMatch;
   });
 
   // Compter les filtres actifs
   const activeFilters = [
-    selectedType !== 'all',
     selectedCategory !== 'all',
     selectedLevel !== 'all'
   ].filter(Boolean).length;
@@ -77,7 +74,6 @@ export function MobileTraining() {
 
   // Réinitialiser les filtres
   const resetFilters = () => {
-    setSelectedType('all');
     setSelectedCategory('all');
     setSelectedLevel('all');
   };
@@ -238,8 +234,6 @@ export function MobileTraining() {
         onClose={() => setIsFilterOpen(false)}
         onApply={() => {}}
         onReset={resetFilters}
-        selectedType={selectedType}
-        setSelectedType={setSelectedType}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         selectedLevel={selectedLevel}
