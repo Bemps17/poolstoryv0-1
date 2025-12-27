@@ -55,8 +55,10 @@ export function AdvancedTraining() {
     URL.revokeObjectURL(url);
   };
 
-  const getCategoryIcon = (categoryId: string) => {
-    const icons: Record<string, any> = {
+  // Get icon component outside render
+  const CategoryIcon = (() => {
+    type IconComponent = React.ComponentType<{ size?: number; className?: string }>;
+    const icons: Record<string, IconComponent> = {
       all: Target,
       control: Crosshair,
       bande: RefreshCw,
@@ -64,9 +66,13 @@ export function AdvancedTraining() {
       mental: Zap,
       match: Trophy
     };
-    return icons[categoryId] || Target;
-  };
+    return icons[selectedCategory] || Target;
+  })();
 
+  // Filter level type
+  type FilterLevel = 'all' | 'advanced' | 'expert' | 'pro';
+
+  // Get difficulty stars
   const getDifficultyStars = (difficulty: number) => {
     return Array.from({ length: 5 }, (_, i) => (
       <Star
@@ -76,8 +82,6 @@ export function AdvancedTraining() {
       />
     ));
   };
-
-  const CategoryIcon = getCategoryIcon(selectedCategory);
 
   return (
     <div className="space-y-4">
@@ -158,7 +162,7 @@ export function AdvancedTraining() {
           ].map((level) => (
             <button
               key={level.id}
-              onClick={() => setSelectedLevel(level.id as any)}
+              onClick={() => setSelectedLevel(level.id as FilterLevel)}
               className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                 selectedLevel === level.id
                   ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
