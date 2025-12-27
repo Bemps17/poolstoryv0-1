@@ -60,11 +60,15 @@ export const useBallsStore = create<BallsState>()(
       duplicateBall: (id, offsetX = 0.05, offsetY = 0.05) => {
         const ball = get().balls.find(b => b.id === id);
         if (ball) {
+          // Constrain the new position within playing field
+          const newX = Math.max(0.02, Math.min(0.98, ball.x + offsetX));
+          const newY = Math.max(0.02, Math.min(0.98, ball.y + offsetY));
+          
           const newBall: Ball = { 
             id: generateId(), 
             type: ball.type, 
-            x: ball.x + offsetX, 
-            y: ball.y + offsetY,
+            x: newX, 
+            y: newY,
             number: ball.number,
             row: ball.row,
             col: ball.col

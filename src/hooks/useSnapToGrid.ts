@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from 'react';
-import { useSettingsStore } from '../stores/useSettingsStore';
 
 interface GridConfig {
   enabled: boolean;
@@ -14,18 +13,16 @@ interface Point {
   y: number;
 }
 
-export function useSnapToGrid(config: Partial<GridConfig> = {}) {
-  const { snapToGrid, showGuides } = useSettingsStore();
-  
+export function useSnapToGrid(snapToGrid: boolean = false, config: Partial<Omit<GridConfig, 'enabled'>> = {}) {
   // Default grid configuration
   const gridConfig: GridConfig = useMemo(() => ({
-    enabled: snapToGrid ?? false,
+    enabled: snapToGrid,
     size: 0.025, // 2.5% of table width/height
-    showGrid: showGuides ?? false,
+    showGrid: false,
     snapToCenter: true,
     snapToEdges: true,
     ...config
-  }), [snapToGrid, showGuides, config]);
+  }), [snapToGrid, config]);
 
   // Snap a point to the grid
   const snapPoint = useCallback((point: Point): Point => {

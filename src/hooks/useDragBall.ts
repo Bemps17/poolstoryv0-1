@@ -3,7 +3,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
 import type { CanvasMetrics } from '../types';
-import { useSnapToGrid } from './useSnapToGrid';
+import { useSnapToGrid } from './index';
 
 interface DragState {
   id: string;
@@ -24,8 +24,8 @@ export function useDragBall(
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; ballId: string } | null>(null);
   
   const { balls, updateBall, removeBall, saveToHistory } = useBallsStore();
-  const { hapticEnabled } = useSettingsStore();
-  const { snapPoint } = useSnapToGrid();
+  const { hapticEnabled, snapToGrid } = useSettingsStore();
+  const { snapPoint } = useSnapToGrid(snapToGrid);
 
   const getCanvasCoords = useCallback(
     (clientX: number, clientY: number) => {
@@ -40,6 +40,36 @@ export function useDragBall(
       };
     },
     [canvasRef]
+  );
+
+  // Convert canvas coordinates to playing field coordinates (0-1 range)
+  const canvasToFieldCoords = useCallback(
+    (canvasX: number, canvasY: number) => {
+      const metrics = metricsRef.current;
+      if (!metrics) return { x: 0, y: 0 };
+
+      // Convert from canvas pixels to field-relative coordinates (0-1)
+      const fieldX = (canvasX - metrics.fieldX) / metrics.fieldW;
+      const fieldY = (canvasY - metrics.fieldY) / metrics.fieldH;
+
+      return { x: fieldX, y: fieldY };
+    },
+    [metricsRef]
+  );
+
+  // Convert field coordinates (0-1) back to canvas coordinates
+  const fieldToCanvasCoords = useCallback(
+    (fieldX: number, fieldY: number) => {
+      const metrics = metricsRef.current;
+      if (!metrics) return { x: 0, y: 0 };
+
+      // Convert from field-relative (0-1) to canvas pixels
+      const canvasX = fieldX * metrics.fieldW + metrics.fieldX;
+      const canvasY = fieldY * metrics.fieldH + metrics.fieldY;
+
+      return { x: canvasX, y: canvasY };
+    },
+    [metricsRef]
   );
 
   const getScreenCoords = useCallback(
@@ -79,16 +109,24 @@ export function useDragBall(
       const metrics = metricsRef.current;
       if (!metrics) return;
 
+      // Convert click position to field coordinates
+      const fieldPos = canvasToFieldCoords(x, y);
+      
+      // Find ball using field coordinates
       const hitBall = [...balls].reverse().find(
-        (b) => Math.hypot(b.x - x, b.y - y) < metrics.rColor * 1.5
+        (b) => {
+          // Convert ball position from field (0-1) to canvas coordinates
+          const ballCanvas = fieldToCanvasCoords(b.x, b.y);
+          return Math.hypot(ballCanvas.x - x, ballCanvas.y - y) < metrics.rColor * 1.5;
+        }
       );
 
       if (hitBall) {
         if (hapticEnabled) vibrate(7);
         draggingRef.current = {
           id: hitBall.id,
-          offsetX: x - hitBall.x,
-          offsetY: y - hitBall.y,
+          offsetX: fieldPos.x - hitBall.x, // Store offset in field coordinates
+          offsetY: fieldPos.y - hitBall.y,
           startTime: Date.now(),
           hasMoved: false,
         };
@@ -120,11 +158,21 @@ export function useDragBall(
       }
 
       const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      const newX = x - draggingRef.current.offsetX;
-      const newY = y - draggingRef.current.offsetY;
       
-      // Apply snap to grid
-      const snappedPos = snapPoint({ x: newX, y: newY });
+      // Convert to field coordinates (0-1)
+      const fieldCoords = canvasToFieldCoords(x, y);
+      
+      // Calculate new position in field coordinates
+      const newX = fieldCoords.x - draggingRef.current.offsetX;
+      const newY = fieldCoords.y - draggingRef.current.offsetY;
+      
+      // Constrain to playing field (0-1 with margin for ball radius)
+      const margin = 0.02; // 2% margin from edges
+      const constrainedX = Math.max(margin, Math.min(1 - margin, newX));
+      const constrainedY = Math.max(margin, Math.min(1 - margin, newY));
+      
+      // Apply snap to grid (works in field coordinates)
+      const snappedPos = snapPoint({ x: constrainedX, y: constrainedY });
       
       updateBall(
         draggingRef.current.id,
@@ -132,7 +180,7 @@ export function useDragBall(
         snappedPos.y
       );
     },
-    [getCanvasCoords, updateBall, clearLongPressTimer, snapPoint]
+    [getCanvasCoords, updateBall, clearLongPressTimer, snapPoint, canvasToFieldCoords]
   );
 
   const handlePointerUp = useCallback(() => {

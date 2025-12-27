@@ -358,7 +358,19 @@ export function drawAllBalls(
   ctx: CanvasRenderingContext2D,
   balls: Ball[],
   radius: number,
-  isEnglishPool: boolean = false
+  isEnglishPool: boolean = false,
+  metrics?: CanvasMetrics
 ): void {
-  balls.forEach((ball) => drawBall(ctx, ball, radius, isEnglishPool));
+  balls.forEach((ball) => {
+    // Convert normalized coordinates to canvas coordinates if metrics provided
+    const ballToDraw = metrics 
+      ? {
+          ...ball,
+          x: ball.x * metrics.fieldW + metrics.fieldX,
+          y: ball.y * metrics.fieldH + metrics.fieldY,
+        }
+      : ball;
+    
+    drawBall(ctx, ballToDraw, radius, isEnglishPool);
+  });
 }

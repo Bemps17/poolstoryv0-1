@@ -25,15 +25,12 @@ function App() {
 
   // Get center position for adding balls (called in event handler, not render)
   const getAddBallPosition = useCallback(() => {
-    const metrics = canvasRef.current?.getMetrics();
-    if (metrics) {
-      const rail = metrics.fieldW * 0.085;
-      return {
-        centerX: metrics.fieldW / 2 + rail,
-        centerY: metrics.fieldH / 2 + rail,
-      };
-    }
-    return { centerX: 200, centerY: 400 };
+    // Return normalized coordinates (0-1) for the playing field
+    // Center of the playing field
+    return {
+      centerX: 0.5,
+      centerY: 0.5,
+    };
   }, []);
 
   return (
