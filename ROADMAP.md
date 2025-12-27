@@ -131,9 +131,9 @@
 
 ### 3.2 Raccourcis & Productivité
 
-- [x] Raccourcis clavier (Ctrl+K clear, Ctrl+Z undo, Ctrl+3 toggle 3D, Ctrl+T TV, Ctrl+G guides)
+- [x] Raccourcis clavier (Ctrl+K clear, Ctrl+Z undo, Ctrl+3 toggle 3D, Ctrl+T TV, Ctrl+G guides, Ctrl+D dupliquer)
 - [x] Undo/Redo (pile 50 états)
-- [ ] Duplication rapide de bille
+- [x] Duplication rapide de bille
 - [ ] Alignement magnétique (snap to grid optionnel)
 
 ### 3.3 Physique & Training (optionnel)
@@ -142,6 +142,13 @@
 - [ ] Trajectoire anticipée (ligne pointillée)
 - [ ] Ghost ball visualization
 - [ ] Indicateurs d'angle
+- [ ] **Modes de guides avancés** :
+  - [ ] Mode Grille (actuel)
+  - [ ] Mode Angles (visualiser angles de tir)
+  - [ ] Mode Trajectoire (ligne pointillée dynamique)
+  - [ ] Mode Ghost Ball (bille fantôme au point d'impact)
+  - [ ] Mode Système (coordonnées X/Y sur la table)
+  - [ ] Mode Mesure (distance entre billes)
 
 ---
 

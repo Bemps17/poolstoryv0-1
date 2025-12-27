@@ -13,6 +13,7 @@ interface BallsState {
   removeBall: (id: string) => void;
   setBalls: (balls: Ball[]) => void;
   clearBalls: () => void;
+  duplicateBall: (id: string, offsetX?: number, offsetY?: number) => void;
   undo: () => void;
   redo: () => void;
   canUndo: () => boolean;
@@ -54,6 +55,23 @@ export const useBallsStore = create<BallsState>()(
       clearBalls: () => {
         set({ balls: [] });
         get().saveToHistory();
+      },
+
+      duplicateBall: (id, offsetX = 0.05, offsetY = 0.05) => {
+        const ball = get().balls.find(b => b.id === id);
+        if (ball) {
+          const newBall: Ball = { 
+            id: generateId(), 
+            type: ball.type, 
+            x: ball.x + offsetX, 
+            y: ball.y + offsetY,
+            number: ball.number,
+            row: ball.row,
+            col: ball.col
+          };
+          set((state) => ({ balls: [...state.balls, newBall] }));
+          get().saveToHistory();
+        }
       },
 
       saveToHistory: () => {
