@@ -10,6 +10,8 @@ import { TRAINING_CONFIGS } from '../../data/trainingConfigs';
 import { ADVANCED_TRAINING_CONFIGS } from '../../data/advancedTrainingConfigs';
 import { BillardGuideModern } from '../BillardGuideModern';
 
+import type { Ball } from '../../types';
+
 interface UnifiedConfig {
   id: string;
   name: string;
@@ -17,7 +19,7 @@ interface UnifiedConfig {
   type: 'basic' | 'advanced';
   level?: string;
   category?: string;
-  balls: any[];
+  balls: Ball[];
   difficulty?: number;
   tags: string[];
 }
@@ -200,7 +202,7 @@ export function MobileTraining() {
             <button
               key={section.id}
               onClick={() => {
-                setActiveSection(section.id as any);
+                setActiveSection(section.id as 'exercises' | 'guides' | 'settings');
                 setIsDrawerOpen(false);
               }}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
