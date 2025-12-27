@@ -340,8 +340,23 @@
 | Export PNG HD | 2h | ⭐⭐⭐ | ✅ Fait |
 | Undo/Redo | 1h | ⭐⭐⭐ | ✅ Fait |
 | Raccourcis clavier | 2h | ⭐⭐ | ✅ Fait |
-| Icônes PWA | 1h | ⭐⭐⭐ | 🔄 En cours |
+| Icônes PWA | 1h | ⭐⭐⭐ | ✅ Fait |
 | Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait |
 | Mode TV toggle | 30min | ⭐⭐ | ✅ Fait |
 | Sidebar moderne | 4h | ⭐⭐⭐ | ✅ Fait |
 | PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
+| Mode Plein Écran | 3h | ⭐⭐ | ✅ Fait |
+| Règles dans Guides | 1h | ⭐⭐ | ✅ Fait |
+| Correction Canvas | 2h | ⭐⭐⭐ | ✅ Fait |
+
+---
+
+## 🎯 Prochaines fonctionnalités (à développer)
+
+| Feature | Effort | Impact | Priorité |
+|---|---|---|---|
+| Timer pour exercices | 3h | ⭐⭐⭐ | 🔴 Haute |
+| Statistiques de progression | 4h | ⭐⭐⭐ | 🟡 Moyenne |
+| Mode défi avec contraintes | 5h | ⭐⭐ | 🟢 Basse |
+| Système de favoris | 6h | ⭐⭐⭐ | 🟡 Moyenne |
+| Mode sombre/clair | 4h | ⭐⭐ | 🟢 Basse |

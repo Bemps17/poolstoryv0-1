@@ -180,7 +180,7 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
   return (
     <main
       ref={wrapperRef}
-      className="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden"
+      className="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden w-full h-full min-w-0 min-h-0"
       onPointerDown={handlePointerDownWrapper}
       onPointerMove={handlePointerMoveWrapper}
       onPointerUp={handlePointerUpWrapper}

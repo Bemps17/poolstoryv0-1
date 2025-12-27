@@ -47,6 +47,7 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     }
 
     const canvas = canvasRef.current;
+    console.log('Canvas dimensions:', canvasW, canvasH, 'wrapper:', w, h);
     canvas.width = canvasW;
     canvas.height = canvasH;
 
@@ -89,8 +90,27 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
       draw();
     };
 
+    // Also listen for fullscreen changes
+    const handleFullscreenChange = () => {
+      setTimeout(() => {
+        calculateDimensions();
+        draw();
+      }, 100); // Small delay to ensure DOM is updated
+    };
+
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('fullscreenchange', handleFullscreenChange);
+    window.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    window.addEventListener('mozfullscreenchange', handleFullscreenChange);
+    window.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('fullscreenchange', handleFullscreenChange);
+      window.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      window.removeEventListener('mozfullscreenchange', handleFullscreenChange);
+      window.removeEventListener('MSFullscreenChange', handleFullscreenChange);
+    };
   }, [calculateDimensions, draw]);
 
   useEffect(() => {

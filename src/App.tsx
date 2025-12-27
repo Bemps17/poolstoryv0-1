@@ -57,7 +57,7 @@ function App() {
         .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        ${isFullscreen ? '.fullscreen-canvas { height: 100vh !important; }' : ''}
+        ${isFullscreen ? '.fullscreen-canvas { height: 100vh !important; width: 100vw !important; } .fullscreen-canvas main { width: 100vw !important; height: 100vh !important; }' : ''}
       `}</style>
 
       {/* Fullscreen Toolbar - visible only in fullscreen */}
@@ -91,7 +91,7 @@ function App() {
       )}
 
       {/* Canvas - 2D or 3D based on setting */}
-      <div className={`flex-1 relative ${isFullscreen ? 'fullscreen-canvas' : ''}`}>
+      <div className={`flex-1 relative w-full h-full ${isFullscreen ? 'fullscreen-canvas' : ''}`}>
         {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
       </div>
 
