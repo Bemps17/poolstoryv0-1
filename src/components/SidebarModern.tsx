@@ -1,6 +1,6 @@
 import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -39,14 +39,9 @@ export function SidebarModern({ isOpen, onClose, onScreenshot, activeTab = 'home
   const { isFullscreen, toggleFullscreen, isSupported } = useFullscreen();
   
   // Use activeTab for navigation, fallback to 'exercises' for internal discipline state
-  const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>('exercises');
-  
-  // Sync activeSection with activeTab when onTabChange is provided
-  useEffect(() => {
-    if (onTabChange && activeTab !== 'home') {
-      setActiveSection(activeTab as 'exercises' | 'guides' | 'settings');
-    }
-  }, [activeTab, onTabChange]);
+  const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>(
+    activeTab !== 'home' ? activeTab as 'exercises' | 'guides' | 'settings' : 'exercises'
+  );
 
   // Swipe gesture to close sidebar
   useSwipeGesture({

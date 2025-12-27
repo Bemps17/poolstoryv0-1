@@ -29,12 +29,12 @@ export function useBackButton(handler: BackButtonHandler) {
 
     // For Android WebView
     if (window.document) {
-      document.addEventListener('backbutton', handleBackButton as any);
+      document.addEventListener('backbutton', handleBackButton as EventListener);
     }
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
-      document.removeEventListener('backbutton', handleBackButton as any);
+      document.removeEventListener('backbutton', handleBackButton as EventListener);
     };
   }, [handler]);
 }
