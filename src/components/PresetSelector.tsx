@@ -1,12 +1,9 @@
 import { Triangle, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { 
-  POOL_PRESETS,
-  type PoolPresetKey
-} from '../config/constants';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
+import { generateRackPositions } from '../rules/ultimatePoolConfig';
 import type { Ball } from '../types';
 
 interface PresetSelectorProps {
@@ -28,71 +25,30 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Pool preset handler
-  const handlePoolPreset = (presetKey: PoolPresetKey) => {
+  // Ultimate Pool preset handler using rules config
+  const handleUltimatePoolPreset = () => {
     if (hapticEnabled) vibrate(5);
     
-    const preset = POOL_PRESETS[presetKey];
-    const newBalls: Ball[] = [];
     const uniqueId = crypto.randomUUID();
+    const { balls, cue } = generateRackPositions(isPortrait);
     
-    // Adjust rack position based on orientation
-    let startX, startY, cueX, cueY;
-    const spacing = 0.045;
+    const newBalls: Ball[] = balls.map((ball, index) => ({
+      id: `${uniqueId}-ball-${index}`,
+      x: ball.x,
+      y: ball.y,
+      type: ball.color,
+      row: Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2),
+      col: index - (Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2) * (Math.floor((-1 + Math.sqrt(1 + 8 * index)) / 2) + 1)) / 2,
+    }));
     
-    if (isPortrait) {
-      // Portrait: rack at bottom, cue at top
-      startX = 0.5;
-      startY = 0.75;
-      cueX = 0.5;
-      cueY = 0.25;
-    } else {
-      // Landscape: rack on right, cue on left
-      startX = 0.75;
-      startY = 0.5;
-      cueX = 0.25;
-      cueY = 0.5;
-    }
+    // Add cue ball
+    newBalls.push({ 
+      id: `${uniqueId}-cue`, 
+      x: cue.x, 
+      y: cue.y, 
+      type: 'white' 
+    });
     
-    let ballIndex = 0;
-    const maxRows = 5;
-    
-    for (let row = 0; row < maxRows; row++) {
-      for (let col = 0; col <= row; col++) {
-        if (ballIndex < preset.rack.length) {
-          const ballDef = preset.rack[ballIndex];
-          let x, y;
-          
-          if (isPortrait) {
-            // Portrait: triangle pointing up
-            x = startX + (col - row / 2) * spacing;
-            y = startY - row * spacing * 0.866;
-          } else {
-            // Landscape: triangle pointing left (apex on the left)
-            // Invert rows to get proper triangle orientation
-            const invertedRow = maxRows - 1 - row;
-            x = startX - invertedRow * spacing * 0.866;
-            y = startY + (col - invertedRow / 2) * spacing;
-          }
-          
-          const ball: Ball = {
-            id: `${uniqueId}-pool-${ballIndex}`,
-            x, y,
-            type: ballDef.color,
-            row, col
-          };
-          
-          if ('number' in ballDef && ballDef.number !== undefined) {
-            ball.number = ballDef.number;
-          }
-          
-          newBalls.push(ball);
-          ballIndex++;
-        }
-      }
-    }
-    
-    newBalls.push({ id: `${uniqueId}-cue`, x: cueX, y: cueY, type: 'white' });
     setBalls(newBalls);
     onSelect?.();
   };
@@ -102,7 +58,7 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     <div className="space-y-3 mb-2">
       {/* Ultimate Pool Rack - Always visible */}
       <button
-        onClick={() => handlePoolPreset('english')}
+        onClick={handleUltimatePoolPreset}
         className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
       >
         <Triangle size={18} />
