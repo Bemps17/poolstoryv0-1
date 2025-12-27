@@ -108,13 +108,13 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
   };
 
   return (
-    <div className="relative flex-1 max-w-[180px] sm:max-w-[220px] md:max-w-xs lg:max-w-sm ball-selector-container">
+    <div className="relative flex-1 max-w-[140px] xs:max-w-[160px] sm:max-w-[200px] md:max-w-xs lg:max-w-sm ball-selector-container">
       {/* Swipe indicator */}
-      <div className="absolute -top-1 left-0 right-0 flex justify-center gap-0.5 sm:gap-1 z-10">
+      <div className="absolute -top-0.5 left-0 right-0 flex justify-center gap-0.5 z-10">
         {colors.map((_unused: BallColor, i: number) => (
           <div
             key={i}
-            className={`h-0.5 w-3 sm:w-4 rounded-full transition-all ${
+            className={`h-0.5 w-2 xs:w-3 sm:w-4 rounded-full transition-all ${
               i === selectedIndex ? 'bg-[#00a2ff]' : 'bg-slate-600'
             }`}
           />
@@ -124,7 +124,7 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
       {/* Scrollable container */}
       <div
         ref={containerRef}
-        className="flex overflow-x-auto no-scrollbar bg-slate-800/40 p-1.5 sm:p-2 rounded-2xl border border-slate-700/50 select-none cursor-grab active:cursor-grabbing"
+        className="flex overflow-x-auto no-scrollbar bg-slate-800/40 p-1 xs:p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-700/50 select-none cursor-grab active:cursor-grabbing"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleEnd}
@@ -141,7 +141,7 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
               itemRefs.current[index] = el;
             }}
             onClick={() => handleBallClick(color, index)}
-            className={`flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 rounded-full shadow-lg ring-2 transition-all mx-0.5 sm:mx-1 first:ml-1 sm:first:ml-2 last:mr-1 sm:last:mr-2 ball-selector-button ${
+            className={`flex-shrink-0 w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-full shadow-lg ring-2 transition-all mx-0.5 xs:mx-1 first:ml-0.5 xs:first:ml-1 sm:first:ml-2 last:mr-0.5 xs:last:mr-1 sm:last:mr-2 ball-selector-button ${
               index === selectedIndex
                 ? 'ring-[#00a2ff] scale-110'
                 : 'ring-white/20 hover:ring-white/40'
@@ -155,10 +155,10 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
       </div>
 
       {/* Side swipe hints */}
-      <div className="absolute -left-1 sm:-left-2 top-1/2 -translate-y-1/2 text-slate-500 text-[10px] sm:text-xs opacity-50 pointer-events-none">
+      <div className="absolute -left-0.5 sm:-left-2 top-1/2 -translate-y-1/2 text-slate-500 text-[8px] xs:text-[10px] sm:text-xs opacity-50 pointer-events-none">
         ←
       </div>
-      <div className="absolute -right-1 sm:-right-2 top-1/2 -translate-y-1/2 text-slate-500 text-[10px] sm:text-xs opacity-50 pointer-events-none">
+      <div className="absolute -right-0.5 sm:-right-2 top-1/2 -translate-y-1/2 text-slate-500 text-[8px] xs:text-[10px] sm:text-xs opacity-50 pointer-events-none">
         →
       </div>
     </div>
