@@ -1,3 +1,5 @@
+export type DisciplineId = 'ultimatePool' | 'pool' | 'snooker' | 'carom';
+
 export const DISCIPLINES = {
   // Ultimate Pool / English 8-Ball (Rasson Apollo)
   ultimatePool: {

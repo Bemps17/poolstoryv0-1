@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { SidebarModern, Toolbar, Canvas, Canvas3D } from './components';
+import { MobileTraining } from './components/mobile';
 import type { CanvasHandle } from './components/Canvas';
 import { useAutoSave, useKeyboardShortcuts } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
@@ -53,29 +54,40 @@ function App() {
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
 
-      {/* Overlay when menu is open */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
+      {/* Layout conditionnel : mobile vs desktop */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Vue mobile (écrans < 640px) */}
+        <div className="sm:hidden flex flex-col flex-1">
+          <MobileTraining />
+        </div>
 
-      {/* Sidebar */}
-      <SidebarModern
-        isOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onScreenshot={handleScreenshot}
-      />
+        {/* Vue desktop (écrans ≥ 640px) */}
+        <div className="hidden sm:flex flex-1">
+          {/* Overlay when menu is open */}
+          {menuOpen && (
+            <div
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+              onClick={() => setMenuOpen(false)}
+            />
+          )}
 
-      {/* Canvas - 2D or 3D based on setting */}
-      {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
+          {/* Sidebar */}
+          <SidebarModern
+            isOpen={menuOpen}
+            onClose={() => setMenuOpen(false)}
+            onScreenshot={handleScreenshot}
+          />
 
-      {/* Toolbar */}
-      <Toolbar
-        onMenuOpen={() => setMenuOpen(true)}
-        getPosition={getAddBallPosition}
-      />
+          {/* Canvas - 2D or 3D based on setting */}
+          {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
+
+          {/* Toolbar */}
+          <Toolbar
+            onMenuOpen={() => setMenuOpen(true)}
+            getPosition={getAddBallPosition}
+          />
+        </div>
+      </div>
     </div>
   );
 }
