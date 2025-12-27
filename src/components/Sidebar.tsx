@@ -1,5 +1,6 @@
-import { X, Monitor, Box, Trash2, Save, Share2, Layers } from 'lucide-react';
+import { X, Monitor, Box, Trash2, Save, Share2, Layers, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -35,6 +36,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
     hapticEnabled 
   } = useSettingsStore();
   const { clearBalls } = useBallsStore();
+  const [showComingSoonDisciplines, setShowComingSoonDisciplines] = useState(false);
 
   const handleClearTable = () => {
     if (hapticEnabled) vibrate([10, 30, 10]);
@@ -100,26 +102,38 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
             </motion.section>
 
             <motion.section variants={itemVariants} custom={4}>
-              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">
-                Bientôt disponible
-              </h3>
-              <div className="space-y-2">
-                {Object.entries(DISCIPLINES).filter(([key]) => key !== 'ultimatePool').map(([key, disc], i) => (
-                  <motion.button
-                    key={key}
-                    variants={itemVariants}
-                    custom={5 + i}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full flex items-center justify-between p-3 rounded-lg transition-colors border bg-slate-800/50 border-slate-700/50 text-slate-400 cursor-not-allowed"
-                    disabled
-                  >
-                    <div className="flex items-center gap-3">
-                      <Layers size={18} />
-                      {disc.name}
-                    </div>
-                    <span className="text-xs bg-slate-700/50 px-2 py-1 rounded">Bientôt</span>
-                  </motion.button>
-                ))}
+              <div className="border border-slate-700/50 rounded-lg overflow-hidden">
+                <button
+                  onClick={() => setShowComingSoonDisciplines(!showComingSoonDisciplines)}
+                  className="w-full flex items-center justify-between p-3 bg-slate-800/50 hover:bg-slate-800/70 transition-colors"
+                >
+                  <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">Bientôt disponible</span>
+                  <ChevronDown 
+                    size={14} 
+                    className={`text-slate-400 transition-transform ${showComingSoonDisciplines ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                
+                {showComingSoonDisciplines && (
+                  <div className="p-2 space-y-1 bg-slate-900/30 border-t border-slate-700/50">
+                    {Object.entries(DISCIPLINES).filter(([key]) => key !== 'ultimatePool').map(([key, disc], i) => (
+                      <motion.button
+                        key={key}
+                        variants={itemVariants}
+                        custom={5 + i}
+                        whileTap={{ scale: 0.98 }}
+                        className="w-full flex items-center justify-between p-3 rounded-lg transition-colors border bg-slate-800/50 border-slate-700/50 text-slate-400 cursor-not-allowed"
+                        disabled
+                      >
+                        <div className="flex items-center gap-3">
+                          <Layers size={16} />
+                          {disc.name}
+                        </div>
+                        <span className="text-xs bg-slate-700/50 px-2 py-1 rounded">Bientôt</span>
+                      </motion.button>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.section>
 
