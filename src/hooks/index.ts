@@ -5,3 +5,4 @@ export { useSwipeGesture } from './useSwipeGesture';
 export { useKeyboardShortcuts } from './useKeyboardShortcuts';
 export { useBallDuplication } from './useBallDuplication';
 export { useSnapToGrid } from './useSnapToGrid';
+export { useFullscreen } from './useFullscreen';

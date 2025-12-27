@@ -1,14 +1,17 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { SidebarModern, Toolbar, Canvas, Canvas3D } from './components';
+import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar } from './components';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave, useKeyboardShortcuts } from './hooks';
+import { useAutoSave, useKeyboardShortcuts, useFullscreen } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { THEMES } from './config/constants';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
-  const { theme, isTV, is3D, discipline, setDiscipline } = useSettingsStore();
+  const { theme, isTV, is3D, discipline, setDiscipline, toggleGuides } = useSettingsStore();
+  
+  // Fullscreen hook
+  const { isFullscreen, isSupported, containerRef, toggleFullscreen } = useFullscreen();
   
   // Force Ultimate Pool as default discipline on app load
   useEffect(() => {
@@ -42,8 +45,11 @@ function App() {
 
   return (
     <div
-      className="flex flex-col h-[100dvh] w-screen overflow-hidden text-slate-100 font-sans transition-colors duration-300"
-      style={{ backgroundColor: currentTheme.bg }}
+      ref={containerRef}
+      className={`flex flex-col h-[100dvh] w-screen overflow-hidden text-slate-100 font-sans transition-colors duration-300 ${
+        isFullscreen ? '' : 'bg-slate-900'
+      }`}
+      style={{ backgroundColor: isFullscreen ? '#000' : currentTheme.bg }}
     >
       <style>{`
         :root { color-scheme: dark; }
@@ -51,31 +57,52 @@ function App() {
         .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ${isFullscreen ? '.fullscreen-canvas { height: 100vh !important; }' : ''}
       `}</style>
 
+      {/* Fullscreen Toolbar - visible only in fullscreen */}
+      {isSupported && (
+        <FullscreenToolbar
+          isVisible={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
+          onToggleSettings={() => setMenuOpen(!menuOpen)}
+          onScreenshot={handleScreenshot}
+          onToggleGrid={undefined}
+          onToggleGuides={toggleGuides}
+          isFullscreen={isFullscreen}
+        />
+      )}
+
       {/* Overlay when menu is open */}
-      {menuOpen && (
+      {menuOpen && !isFullscreen && (
         <div
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
           onClick={() => setMenuOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
-      <SidebarModern
-        isOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onScreenshot={handleScreenshot}
-      />
+      {/* Sidebar - hidden in fullscreen unless explicitly opened */}
+      {(!isFullscreen || menuOpen) && (
+        <SidebarModern
+          isOpen={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          onScreenshot={handleScreenshot}
+        />
+      )}
 
       {/* Canvas - 2D or 3D based on setting */}
-      {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
+      <div className={`flex-1 relative ${isFullscreen ? 'fullscreen-canvas' : ''}`}>
+        {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
+      </div>
 
-      {/* Toolbar */}
-      <Toolbar
-        onMenuOpen={() => setMenuOpen(true)}
-        getPosition={getAddBallPosition}
-      />
+      {/* Toolbar - hidden in fullscreen */}
+      {!isFullscreen && (
+        <Toolbar
+          onMenuOpen={() => setMenuOpen(true)}
+          getPosition={getAddBallPosition}
+          onToggleFullscreen={isSupported ? toggleFullscreen : undefined}
+        />
+      )}
     </div>
   );
 }

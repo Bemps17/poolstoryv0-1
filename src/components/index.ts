@@ -11,3 +11,4 @@ export { BillardGuide } from './BillardGuide';
 export { BillardGuideModern } from './BillardGuideModern';
 export { AdvancedTraining } from './AdvancedTraining';
 export { UnifiedTraining } from './UnifiedTraining';
+export { FullscreenToolbar } from './FullscreenToolbar';
