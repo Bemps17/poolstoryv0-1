@@ -107,18 +107,21 @@
 ## 🌟 Prochaines améliorations suggérées
 
 ### Mode Sombre/Clair (1-2 jours)
+
 - [ ] Toggle dark/light mode dans Paramètres
 - [ ] Thème sombre optimisé pour utilisation nocturne
 - [ ] Détection automatique `prefers-color-scheme`
 - [ ] Transitions fluides entre thèmes
 
 ### Système de Favoris (2-3 jours)
+
 - [ ] Marquer des exercices comme favoris
 - [ ] Accès rapide aux favoris dans sidebar
 - [ ] Sync des favoris avec Firebase
 - [ ] Catégories de favoris (à travailler, maîtrisés)
 
 ### Améliorations UX (1-2 jours)
+
 - [ ] Mode plein écran
 - [ ] Raccourcis personnalisables
 - [ ] Historique récent (derniers exercices chargés)
@@ -330,13 +333,13 @@
 
 ## ⚡ Quick Wins à Prioriser
 
-| Feature | Effort | Impact | Statut |
-|---------|--------|--------|--------|
-| Export PNG HD | 2h | ⭐⭐⭐ | ✅ Fait |
-| Undo/Redo | 1h | ⭐⭐⭐ | ✅ Fait |
-| Raccourcis clavier | 2h | ⭐⭐ | ✅ Fait |
-| Icônes PWA | 1h | ⭐⭐⭐ | 🔄 En cours |
-| Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait |
-| Mode TV toggle | 30min | ⭐⭐ | ✅ Fait |
-| Sidebar moderne | 4h | ⭐⭐⭐ | ✅ Fait |
-| PWA Install | 2h | ⭐⭐⭐ | ✅ Fait |
+| Feature     | Effort | Impact | Statut   |
+|-------------|--------|--------|----------|
+| Export PNG HD | 2h    | ⭐⭐⭐   | ✅ Fait  |
+| Undo/Redo     | 1h    | ⭐⭐⭐   | ✅ Fait  |
+| Raccourcis clavier | 2h | ⭐⭐     | ✅ Fait  |
+| Icônes PWA    | 1h    | ⭐⭐⭐   | 🔄 En cours |
+| Presets (triangles) | 3h | ⭐⭐⭐ | ✅ Fait  |
+| Mode TV toggle | 30min | ⭐⭐   | ✅ Fait  |
+| Sidebar moderne | 4h  | ⭐⭐⭐   | ✅ Fait  |
+| PWA Install  | 2h    | ⭐⭐⭐   | ✅ Fait  |
