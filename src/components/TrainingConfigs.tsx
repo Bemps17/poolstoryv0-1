@@ -14,6 +14,19 @@ export function TrainingConfigs() {
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [configName, setConfigName] = useState('');
 
+  // Get icon component outside render
+  const CategoryIcon = (() => {
+    type IconComponent = React.ComponentType<{ size?: number; className?: string }>;
+    const icons: Record<string, IconComponent> = {
+      all: Grid3X3,
+      positioning: Target,
+      technique: Zap,
+      game: Trophy,
+      drill: Activity
+    };
+    return icons[selectedCategory] || Grid3X3;
+  })();
+
   // Filtrer les configurations selon la catégorie et la discipline
   const filteredConfigs = TRAINING_CONFIGS.filter(config => {
     const categoryMatch = selectedCategory === 'all' || config.category === selectedCategory;
@@ -105,17 +118,7 @@ export function TrainingConfigs() {
     e.target.value = '';
   };
 
-  const getCategoryIcon = (categoryId: string) => {
-    const icons: Record<string, any> = {
-      all: Grid3X3,
-      positioning: Target,
-      technique: Zap,
-      game: Trophy,
-      drill: Activity
-    };
-    return icons[categoryId] || Grid3X3;
-  };
-
+  
   return (
     <div className="space-y-4">
       {/* En-tête */}
@@ -143,10 +146,7 @@ export function TrainingConfigs() {
           className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors"
         >
           <div className="flex items-center gap-2">
-            {(() => {
-              const Icon = getCategoryIcon(selectedCategory);
-              return <Icon size={16} className="text-slate-400" />;
-            })()}
+            <CategoryIcon size={16} className="text-slate-400" />
             <span className="text-sm text-slate-300">
               {CONFIG_CATEGORIES.find(c => c.id === selectedCategory)?.name || 'Toutes'}
             </span>
