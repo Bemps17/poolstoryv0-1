@@ -1,19 +1,30 @@
 import { motion } from 'framer-motion';
+import { useMemo } from 'react';
 
 interface HomeProps {
   onStart: () => void;
 }
 
 export function Home({ onStart }: HomeProps) {
+  // Générer les particules avec des positions aléatoires une seule fois
+  const particles = useMemo(() => {
+    return [...Array(20)].map((_, i) => ({
+      id: i,
+      x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
+      y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1000),
+      duration: 3 + Math.random() * 2,
+      delay: Math.random() * 2
+    }));
+  }, []);
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center px-4 relative overflow-hidden">
       {/* Particules de fond */}
-      {[...Array(20)].map((_, i) => (
+      {particles.map((particle) => (
         <motion.div
-          key={i}
+          key={particle.id}
           initial={{ 
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
+            x: particle.x,
+            y: particle.y,
             opacity: 0
           }}
           animate={{
@@ -21,9 +32,9 @@ export function Home({ onStart }: HomeProps) {
             opacity: [0, 0.5, 0]
           }}
           transition={{
-            duration: 3 + Math.random() * 2,
+            duration: particle.duration,
             repeat: Infinity,
-            delay: Math.random() * 2,
+            delay: particle.delay,
             ease: "linear"
           }}
           className="absolute w-1 h-1 rounded-full bg-blue-400/30"
