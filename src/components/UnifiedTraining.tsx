@@ -1,4 +1,4 @@
-import { Download, Upload, Target, Crosshair, RefreshCw, Brain, Zap, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell, Activity } from 'lucide-react';
+import { Download, Upload, Target, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell } from 'lucide-react';
 import { useState } from 'react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -96,24 +96,7 @@ export function UnifiedTraining() {
     URL.revokeObjectURL(url);
   };
 
-  // Get icon component outside render
-  const CategoryIcon = (() => {
-    type IconComponent = React.ComponentType<{ size?: number; className?: string }>;
-    const icons: Record<string, IconComponent> = {
-      all: Target,
-      positioning: Target,
-      technique: Zap,
-      game: Trophy,
-      drill: Activity,
-      control: Crosshair,
-      bande: RefreshCw,
-      strategy: Brain,
-      mental: Zap,
-      match: Trophy
-    };
-    return icons[selectedCategory] || Target;
-  })();
-
+  
   // Filter level type
   type FilterLevel = 'all' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro';
 
@@ -216,8 +199,8 @@ export function UnifiedTraining() {
           <div className="flex gap-2">
             {[
               { id: 'all', label: 'Tous les exercices', icon: <Target size={12} />, desc: 'Voir tout' },
-              { id: 'basic', label: 'Exercices de base', icon: <Dumbbell size={12} />, desc: 'Fundamentaux' },
-              { id: 'advanced', label: 'Exercices avancés', icon: <Trophy size={12} />, desc: 'Expert' }
+              { id: 'basic', label: 'Exercices fondamentaux', icon: <Dumbbell size={12} />, desc: 'Base' },
+              { id: 'advanced', label: 'Exercices experts', icon: <Trophy size={12} />, desc: 'Expert' }
             ].map((type) => (
               <button
                 key={type.id}
@@ -248,27 +231,24 @@ export function UnifiedTraining() {
           <div className="flex gap-2">
             {/* Catégorie */}
             <div className="flex-1 relative">
-              <button
-                onClick={() => setSelectedCategory(selectedCategory === 'all' ? 'positioning' : 'all')}
-                className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors text-xs min-h-[44px]"
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="appearance-none w-full bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 rounded-lg px-3 py-3 text-xs text-slate-300 cursor-pointer pr-8 min-h-[44px] font-medium"
                 title="Filtrer par catégorie d'exercice"
               >
-                <div className="flex items-center gap-2">
-                  <CategoryIcon size={14} className="text-slate-400" />
-                  <span className="truncate font-medium">
-                    {selectedCategory === 'all' ? 'Toutes catégories' : 
-                     selectedCategory === 'positioning' ? 'Position' :
-                     selectedCategory === 'technique' ? 'Technique' :
-                     selectedCategory === 'game' ? 'Jeu' :
-                     selectedCategory === 'drill' ? 'Exercices' :
-                     selectedCategory === 'control' ? 'Contrôle' :
-                     selectedCategory === 'bande' ? 'Bandes' :
-                     selectedCategory === 'strategy' ? 'Stratégie' :
-                     selectedCategory === 'mental' ? 'Mental' : 'Match'}
-                  </span>
-                </div>
-                <ChevronDown size={12} className="text-slate-500" />
-              </button>
+                <option value="all">📋 Toutes catégories</option>
+                <option value="positioning">🎯 Position</option>
+                <option value="technique">⚡ Technique</option>
+                <option value="game">🎮 Jeu</option>
+                <option value="drill">🏃 Entraînement</option>
+                <option value="control">🎚️ Contrôle</option>
+                <option value="bande">↩️ Bandes</option>
+                <option value="strategy">🧠 Stratégie</option>
+                <option value="mental">💪 Mental</option>
+                <option value="match">🏆 Match</option>
+              </select>
+              <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
             </div>
 
             {/* Niveau */}
