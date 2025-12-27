@@ -3,6 +3,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
 import type { CanvasMetrics } from '../types';
+import { useSnapToGrid } from './useSnapToGrid';
 
 interface DragState {
   id: string;
@@ -24,6 +25,7 @@ export function useDragBall(
   
   const { balls, updateBall, removeBall, saveToHistory } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
+  const { snapPoint } = useSnapToGrid();
 
   const getCanvasCoords = useCallback(
     (clientX: number, clientY: number) => {
@@ -118,13 +120,19 @@ export function useDragBall(
       }
 
       const { x, y } = getCanvasCoords(e.clientX, e.clientY);
+      const newX = x - draggingRef.current.offsetX;
+      const newY = y - draggingRef.current.offsetY;
+      
+      // Apply snap to grid
+      const snappedPos = snapPoint({ x: newX, y: newY });
+      
       updateBall(
         draggingRef.current.id,
-        x - draggingRef.current.offsetX,
-        y - draggingRef.current.offsetY
+        snappedPos.x,
+        snappedPos.y
       );
     },
-    [getCanvasCoords, updateBall, clearLongPressTimer]
+    [getCanvasCoords, updateBall, clearLongPressTimer, snapPoint]
   );
 
   const handlePointerUp = useCallback(() => {
