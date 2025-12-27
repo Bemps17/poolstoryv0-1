@@ -44,14 +44,19 @@ function App() {
       );
     } else if (discipline === 'ultimatePool') {
       // Ultimate Pool: 15 balls rack (7 red, 7 yellow, 1 black)
-      // Layout: apex at top, black (8) in center of 3rd row
+      // Official layout from image (apex = ball 1, back row = 13,6,14,15,7)
+      // Row 1 (apex):    1(R)
+      // Row 2:           2(R), 9(Y)
+      // Row 3:           10(Y), 8(Black), 3(Y)
+      // Row 4:           4(R), 11(R), 5(Y), 12(Y)
+      // Row 5 (back):    13(Y), 6(R), 14(Y), 15(Y), 7(Y)
       const spotY = fieldH * 0.72;
       const layout = [
-        ['red'],
-        ['yellow', 'red'],
-        ['red', 'black', 'yellow'],
-        ['yellow', 'red', 'yellow', 'red'],
-        ['red', 'yellow', 'red', 'yellow', 'yellow']
+        ['red'],                                    // 1
+        ['red', 'yellow'],                          // 2, 9
+        ['yellow', 'black', 'yellow'],              // 10, 8, 3
+        ['red', 'red', 'yellow', 'yellow'],         // 4, 11, 5, 12
+        ['yellow', 'red', 'yellow', 'yellow', 'yellow']  // 13, 6, 14, 15, 7
       ];
 
       layout.forEach((row, i) => {

@@ -276,17 +276,34 @@ LÉGENDE :
 4. **Autres billes** : Placement aléatoire
 
 ```
-Triangle détaillé (R=Rouge, Y=Jaune, 8=Noire) :
+Triangle détaillé OFFICIEL (R=Rouge, Y=Jaune, 8=Noire) :
 
-         R ou Y        ← Apex (bille de tête)
-        /     \
-       Y       R       ← 2ème rangée
-      / \     / \
-     R   8   Y   R     ← 3ème rangée (8 au centre)
-    / \ / \ / \ / \
-   Y   R   Y   R   Y   ← 4ème rangée
-  / \ / \ / \ / \ / \
- R   Y   R   Y   R   Y ← 5ème rangée (coins = 1R + 1Y)
+Vue du joueur (apex vers soi) :
+
+Rangée 5 (arrière) :  13(Y) - 6(R) - 14(Y) - 15(Y) - 7(Y)
+Rangée 4          :      4(R) - 11(R) - 5(Y) - 12(Y)
+Rangée 3          :         10(Y) - 8(N) - 3(Y)
+Rangée 2          :            2(R) - 9(Y)
+Rangée 1 (apex)   :               1(R)
+
+Schéma ASCII :
+
+              1(R)           ← Apex (bille 1, rouge)
+             /    \
+          2(R)    9(Y)       ← 2ème rangée
+         /    \  /    \
+      10(Y)   8(N)   3(Y)    ← 3ème rangée (8 au centre)
+       /   \ /   \ /   \
+    4(R) 11(R) 5(Y) 12(Y)    ← 4ème rangée
+    /  \ /  \ /  \ /  \
+13(Y) 6(R) 14(Y) 15(Y) 7(Y)  ← 5ème rangée (arrière)
+
+Comptage :
+- Rouges (R) : 1, 2, 4, 6, 11 = 5 billes (numéros impairs 1-7 sauf 3,5,7)
+- Jaunes (Y) : 3, 5, 7, 9, 10, 12, 13, 14, 15 = 9 billes
+- Noire (N)  : 8 = 1 bille
+
+Note : Les numéros correspondent aux billes standard (1-7 = groupe 1, 9-15 = groupe 2)
 ```
 
 ---
