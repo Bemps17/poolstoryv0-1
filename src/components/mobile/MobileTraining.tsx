@@ -16,7 +16,7 @@ interface UnifiedConfig {
   id: string;
   name: string;
   description: string;
-  type: 'basic' | 'advanced';
+  type: 'advanced';
   level?: string;
   category?: string;
   balls: Ball[];
@@ -34,7 +34,7 @@ export function MobileTraining() {
   const [isDisciplineOpen, setIsDisciplineOpen] = useState(false);
   
   // Filtres
-  const [selectedType, setSelectedType] = useState<'all' | 'basic' | 'advanced'>('all');
+  const [selectedType, setSelectedType] = useState<'all' | 'advanced'>('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState('all');
 
@@ -42,7 +42,7 @@ export function MobileTraining() {
   const allConfigs: UnifiedConfig[] = [
     ...TRAINING_CONFIGS.map(config => ({
       ...config,
-      type: 'basic' as const,
+      type: 'advanced' as const,
       level: config.difficulty,
       difficulty: config.difficulty === 'beginner' ? 1 : 
                  config.difficulty === 'intermediate' ? 2 : 3

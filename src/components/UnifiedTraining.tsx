@@ -16,7 +16,7 @@ interface UnifiedConfig {
   id: string;
   name: string;
   description: string;
-  type: 'basic' | 'advanced';
+  type: 'advanced';
   level?: 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro';
   category?: string;
   balls: Ball[];
@@ -34,7 +34,7 @@ export function UnifiedTraining() {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const { addToRecent } = useFavoritesStore();
-  const [selectedType, setSelectedType] = useState<'all' | 'basic' | 'advanced'>('all');
+  const [selectedType, setSelectedType] = useState<'all' | 'advanced'>('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState<'all' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro'>('all');
   const [showWeeklyProgram, setShowWeeklyProgram] = useState(false);
@@ -43,7 +43,7 @@ export function UnifiedTraining() {
   const allConfigs: UnifiedConfig[] = [
     ...TRAINING_CONFIGS.map(config => ({
       ...config,
-      type: 'basic' as const,
+      type: 'advanced' as const,
       level: config.difficulty as 'beginner' | 'intermediate' | 'advanced',
       difficulty: config.difficulty === 'beginner' ? 1 : 
                  config.difficulty === 'intermediate' ? 2 : 3
@@ -208,12 +208,11 @@ export function UnifiedTraining() {
           <div className="flex gap-2">
             {[
               { id: 'all', label: 'Tous les exercices', icon: <Target size={12} />, desc: 'Voir tout' },
-              { id: 'basic', label: 'Exercices fondamentaux', icon: <Dumbbell size={12} />, desc: 'Base' },
               { id: 'advanced', label: 'Exercices experts', icon: <Trophy size={12} />, desc: 'Expert' }
             ].map((type) => (
               <button
                 key={type.id}
-                onClick={() => setSelectedType(type.id as 'all' | 'basic' | 'advanced')}
+                onClick={() => setSelectedType(type.id as 'all' | 'advanced')}
                 title={type.desc}
                 className={`flex-1 flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg text-xs font-medium transition-colors min-h-[48px] ${
                   selectedType === type.id
@@ -229,7 +228,6 @@ export function UnifiedTraining() {
           </div>
           <p className="text-xs text-slate-500 mt-2">
             {selectedType === 'all' && '📚 Affiche tous les exercices disponibles'}
-            {selectedType === 'basic' && '🎯 Exercices pour maîtriser les bases du billard'}
             {selectedType === 'advanced' && '🏆 Exercices techniques pour joueurs expérimentés'}
           </p>
         </div>
@@ -398,7 +396,7 @@ export function UnifiedTraining() {
           <div className="flex justify-between">
             <span className="text-slate-500">Type actuel</span>
             <span className="text-slate-300">
-              {selectedType === 'all' ? 'Mixte' : selectedType === 'basic' ? 'Base' : 'Avancé'}
+              {selectedType === 'all' ? 'Mixte' : 'Avancé'}
             </span>
           </div>
         </div>

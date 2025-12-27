@@ -83,8 +83,8 @@ interface FilterSheetProps {
   onClose: () => void;
   onApply: () => void;
   onReset: () => void;
-  selectedType: 'all' | 'basic' | 'advanced';
-  setSelectedType: (type: 'all' | 'basic' | 'advanced') => void;
+  selectedType: 'all' | 'advanced';
+  setSelectedType: (type: 'all' | 'advanced') => void;
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
   selectedLevel: string;
@@ -107,7 +107,6 @@ export function FilterSheet({
 }: FilterSheetProps) {
   const exerciseTypes = [
     { id: 'all', label: 'Tous les types', icon: '📚' },
-    { id: 'basic', label: 'Exercices fondamentaux', icon: '🎯' },
     { id: 'advanced', label: 'Exercices experts', icon: '🏆' }
   ];
 
@@ -143,7 +142,7 @@ export function FilterSheet({
             {exerciseTypes.map((type) => (
               <button
                 key={type.id}
-                onClick={() => setSelectedType(type.id as 'all' | 'basic' | 'advanced')}
+                onClick={() => setSelectedType(type.id as 'all' | 'advanced')}
                 className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors ${
                   selectedType === type.id
                     ? 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
