@@ -178,28 +178,28 @@ export type CaromPresetKey = keyof typeof CAROM_PRESETS;
 
 export const THEMES = {
   standard: { 
-    cloth: 'rgb(0, 128, 128)', 
+    cloth: 'rgb(15, 23, 42)', // slate-900 pour s'harmoniser avec l'app
     rail: '#c4ccd3', 
     bg: '#0f172a', 
     primary: '#00a2ff', 
     pocketGlow: false 
   },
   tv: { 
-    cloth: '#1a1d20', 
+    cloth: '#1e293b', // slate-800
     rail: '#0f172a', 
     bg: '#020617', 
     primary: '#00a2ff', 
     pocketGlow: true 
   },
   classic: {
-    cloth: '#0d6b3f',
+    cloth: '#1e3a5f', // bleu slate foncé
     rail: '#5c3d2e',
     bg: '#1a1a1a',
     primary: '#d4af37',
     pocketGlow: false
   },
   neon: {
-    cloth: '#0a0a1a',
+    cloth: '#1a1f3a', // bleu nuit
     rail: '#1a0a2e',
     bg: '#050510',
     primary: '#ff00ff',

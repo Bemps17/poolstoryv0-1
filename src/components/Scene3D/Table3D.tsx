@@ -101,7 +101,7 @@ export function Table3D({ width, height, railHeight }: Table3DProps) {
         receiveShadow
       >
         <meshStandardMaterial
-          color="#2a2a2a"
+          color="#1e293b"
           roughness={0.7}
           metalness={0.2}
         />
@@ -118,7 +118,7 @@ export function Table3D({ width, height, railHeight }: Table3DProps) {
       ].map(([x, z], i) => (
         <mesh key={i} position={[x, 0, z]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[railWidth * 0.6, 32]} />
-          <meshStandardMaterial color="#050505" roughness={1} />
+          <meshStandardMaterial color="#0f172a" roughness={1} />
         </mesh>
       ))}
     </group>
