@@ -351,12 +351,36 @@
 
 ---
 
-## 🎯 Prochaines fonctionnalités (à développer)
+## 🎯 Prochaines fonctionnalités (Jeu Mobile)
 
 | Feature | Effort | Impact | Priorité |
 |---|---|---|---|
-| Timer pour exercices | 3h | ⭐⭐⭐ | 🔴 Haute |
-| Statistiques de progression | 4h | ⭐⭐⭐ | 🟡 Moyenne |
-| Mode défi avec contraintes | 5h | ⭐⭐ | 🟢 Basse |
-| Système de favoris | 6h | ⭐⭐⭐ | 🟡 Moyenne |
-| Mode sombre/clair | 4h | ⭐⭐ | 🟢 Basse |
+| Mode Challenge : "Bille à empocher" | 4h | ⭐⭐⭐ | 🔴 Haute |
+| Score & Points | 3h | ⭐⭐⭐ | � Haute |
+| Niveaux de difficulté | 3h | ⭐⭐ | � Moyenne |
+| Sons & vibrations | 2h | ⭐⭐ | 🟡 Moyenne |
+| Partage score | 2h | ⭐ | 🟢 Basse |
+
+---
+
+## 🎮 Idées de Gameplay (Jeu Mobile)
+
+### Mode Challenge
+
+- **Objectif** : Empocher les billes cibles avec un nombre limité de coups
+- **Mécanique** : Glisser-déposer pour viser et tirer
+- **Progression** : Niveaux de plus en plus difficiles
+- **Spécial** : Billes bonus, obstacles, zones multiplicatrices
+
+### Scénarios possibles
+
+1. **Mode Classique** : Empocher toutes les billes rouges puis la noire
+2. **Contre la montre** : Empocher un maximum de billes en 60s
+3. **Précision** : Frapper des zones spécifiques pour des points
+4. **Énigmes** : Résoudre des configurations complexes
+
+### Monétisation (future)
+
+- **Free-to-play** avec pub entre les niveaux
+- **Achats** : Pack de niveaux bonus, skins de billes
+- **Récompenses** : Vidéos pour des vies supplémentaires
