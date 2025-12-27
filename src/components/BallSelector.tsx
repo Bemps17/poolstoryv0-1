@@ -111,7 +111,7 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
     <div className="relative flex-1 max-w-xs sm:max-w-sm">
       {/* Swipe indicator */}
       <div className="absolute -top-1 left-0 right-0 flex justify-center gap-1 z-10">
-        {colors.map((_: any, i: number) => (
+        {colors.map((_unused: BallColor, i: number) => (
           <div
             key={i}
             className={`h-0.5 w-4 rounded-full transition-all ${

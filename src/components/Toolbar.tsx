@@ -3,6 +3,7 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { vibrate } from '../utils/helpers';
 import { BallSelector } from './BallSelector';
+import type { BallColor } from '../config/constants';
 
 interface ToolbarProps {
   onMenuOpen: () => void;
@@ -14,9 +15,9 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
   const { hapticEnabled, showGuides, toggleGuides } = useSettingsStore();
   const { addBall, clearBalls, undo, redo, canUndo, canRedo } = useBallsStore();
 
-  const handleAddBall = (color: string) => {
+  const handleAddBall = (color: BallColor) => {
     const { centerX, centerY } = getPosition();
-    addBall(color as any, centerX, centerY);
+    addBall(color, centerX, centerY);
   };
 
   const handleClear = () => {
