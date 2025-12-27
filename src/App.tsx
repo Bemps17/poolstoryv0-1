@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar } from './components';
+import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar, Loader, Home } from './components';
 import type { CanvasHandle } from './components/Canvas';
 import { useAutoSave, useKeyboardShortcuts, useFullscreen } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
@@ -7,6 +7,8 @@ import { THEMES } from './config/constants';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [showHome, setShowHome] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
   const { theme, isTV, is3D, discipline, setDiscipline, toggleGuides } = useSettingsStore();
   
@@ -19,6 +21,20 @@ function App() {
       setDiscipline('ultimatePool');
     }
   }, [discipline, setDiscipline]);
+
+  // Simulate loading time
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      setShowHome(true);
+    }, 2500); // 2.5 seconds loader
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleStartApp = useCallback(() => {
+    setShowHome(false);
+  }, []);
   
   // Enable keyboard shortcuts
   useKeyboardShortcuts();
@@ -42,6 +58,16 @@ function App() {
       centerY: 0.5,
     };
   }, []);
+
+  // Show loader
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  // Show home page
+  if (showHome) {
+    return <Home onStart={handleStartApp} />;
+  }
 
   return (
     <div

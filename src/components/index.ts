@@ -6,6 +6,8 @@ export { PresetSelector } from './PresetSelector';
 export { BallSelector } from './BallSelector';
 export { Canvas } from './Canvas';
 export { Canvas3D } from './Canvas3D';
+export { Loader } from './Loader';
+export { Home } from './Home';
 export { Accordion, AccordionItem } from './Accordion';
 export { BillardGuide } from './BillardGuide';
 export { BillardGuideModern } from './BillardGuideModern';
