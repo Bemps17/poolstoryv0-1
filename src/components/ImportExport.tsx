@@ -3,11 +3,12 @@ import { useState } from 'react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
+import type { Ball } from '../types';
 
 interface ExportData {
   version: string;
   timestamp: number;
-  balls: any[];
+  balls: Ball[];
   settings: {
     discipline: string;
     theme: string;
