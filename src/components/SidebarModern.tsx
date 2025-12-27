@@ -1,4 +1,4 @@
-import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Sun, Moon, Monitor } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Sun, Moon, Monitor, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -11,6 +11,7 @@ import { UnifiedTraining } from './UnifiedTraining';
 import { BillardGuideModern } from './BillardGuideModern';
 import { Accordion, AccordionItem } from './Accordion';
 import { RulesModal } from './RulesModal';
+import { FavoritesSection } from './FavoritesSection';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -39,7 +40,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
     toggleHaptic
   } = useSettingsStore();
   const { balls, clearBalls } = useBallsStore();
-  const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>('exercises');
+  const [activeSection, setActiveSection] = useState<'exercises' | 'favorites' | 'guides' | 'settings' | 'discipline'>('exercises');
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
 
   // Swipe gesture to close sidebar
@@ -197,7 +198,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         </div>
       </div>
 
-      {/* Navigation tabs - 3 onglets équilibrés avec standards d'accessibilité */}
+      {/* Navigation tabs - 4 onglets équilibrés avec standards d'accessibilité */}
       <div className="flex border-b border-slate-800 flex-shrink-0" role="tablist">
         <button
           onClick={() => setActiveSection('exercises')}
@@ -213,6 +214,21 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         >
           <Dumbbell size={24} aria-hidden="true" />
           <span className="text-sm font-semibold">Exercices</span>
+        </button>
+        <button
+          onClick={() => setActiveSection('favorites')}
+          role="tab"
+          aria-selected={activeSection === 'favorites'}
+          aria-controls="favorites-panel"
+          tabIndex={activeSection === 'favorites' ? 0 : -1}
+          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 px-4 min-h-[48px] transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-inset ${
+            activeSection === 'favorites'
+              ? 'text-yellow-400 bg-slate-800/50 border-b-2 border-yellow-400'
+              : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
+          }`}
+        >
+          <Star size={24} aria-hidden="true" />
+          <span className="text-sm font-semibold">Favoris</span>
         </button>
         <button
           onClick={() => setActiveSection('guides')}
@@ -272,6 +288,25 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
               className="p-4"
             >
               <UnifiedTraining />
+            </motion.div>
+          )}
+
+          {activeSection === 'favorites' && (
+            <motion.div
+              key="favorites"
+              id="favorites-panel"
+              role="tabpanel"
+              aria-labelledby="favorites-tab"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+              className="p-4"
+            >
+              <FavoritesSection onSelectExercise={(exerciseId) => {
+                // TODO: Charger l'exercice sélectionné
+                console.log('Charger exercice favori:', exerciseId);
+              }} />
             </motion.div>
           )}
 

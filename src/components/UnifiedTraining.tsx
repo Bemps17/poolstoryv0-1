@@ -1,12 +1,14 @@
-import { Download, Upload, Target, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell } from 'lucide-react';
 import { useState } from 'react';
+import { Download, Upload, Target, Trophy, Star, Clock, TrendingUp, Calendar, ChevronDown, Dumbbell } from 'lucide-react';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
+import { useFavoritesStore } from '../stores/useFavoritesStore';
 import { vibrate } from '../utils/helpers';
 import { TRAINING_CONFIGS } from '../data/trainingConfigs';
 import { ADVANCED_TRAINING_CONFIGS, WEEKLY_PROGRAM } from '../data/advancedTrainingConfigs';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AccordionItem } from './Accordion';
+import { FavoriteButton } from './FavoriteButton';
 
 import type { Ball } from '../types';
 
@@ -31,6 +33,7 @@ interface UnifiedConfig {
 export function UnifiedTraining() {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
+  const { addToRecent } = useFavoritesStore();
   const [selectedType, setSelectedType] = useState<'all' | 'basic' | 'advanced'>('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLevel, setSelectedLevel] = useState<'all' | 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'pro'>('all');
@@ -64,6 +67,12 @@ export function UnifiedTraining() {
   const loadConfig = (config: UnifiedConfig) => {
     if (hapticEnabled) vibrate(5);
     setBalls(config.balls);
+    // Ajouter aux exercices récents
+    addToRecent({
+      id: config.id,
+      name: config.name,
+      discipline: 'pool' // TODO: Récupérer la discipline actuelle
+    });
   };
 
   // Exporter une configuration
@@ -347,6 +356,13 @@ export function UnifiedTraining() {
                     </div>
                     
                     <div className="flex items-center gap-1">
+                      <FavoriteButton
+                        exerciseId={config.id}
+                        exerciseName={config.name}
+                        exerciseDescription={config.description}
+                        exerciseDiscipline="pool"
+                        size="sm"
+                      />
                       <button
                         onClick={() => loadConfig(config)}
                         className="p-1.5 rounded bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 transition-colors"
