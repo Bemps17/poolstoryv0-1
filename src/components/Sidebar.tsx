@@ -7,6 +7,7 @@ import { DISCIPLINES } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { PresetSelector } from './PresetSelector';
 import { ImportExport } from './ImportExport';
+import { GuideModeSelector } from './GuideModeSelector';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -242,6 +243,10 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
             </motion.section>
 
             <motion.section variants={itemVariants} custom={14}>
+              <GuideModeSelector />
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={15}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Raccourcis</h3>
               <div className="space-y-1 text-xs text-slate-400">
                 <div className="flex justify-between">

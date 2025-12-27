@@ -11,6 +11,7 @@ interface SettingsState {
   soundEnabled: boolean;
   hapticEnabled: boolean;
   snapToGrid: boolean;
+  guideMode: 'grid' | 'trajectory' | 'ghost' | 'angles' | 'system' | 'measure';
   
   setDiscipline: (discipline: DisciplineKey) => void;
   setTheme: (theme: ThemeKey) => void;
@@ -20,6 +21,7 @@ interface SettingsState {
   toggleSound: () => void;
   toggleHaptic: () => void;
   toggleSnapToGrid: () => void;
+  setGuideMode: (mode: 'grid' | 'trajectory' | 'ghost' | 'angles' | 'system' | 'measure') => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -33,6 +35,7 @@ export const useSettingsStore = create<SettingsState>()(
       soundEnabled: true,
       hapticEnabled: true,
       snapToGrid: false,
+      guideMode: 'grid',
 
       setDiscipline: (discipline) => set({ discipline }),
       setTheme: (theme) => set({ theme }),
@@ -42,6 +45,7 @@ export const useSettingsStore = create<SettingsState>()(
       toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
       toggleHaptic: () => set((state) => ({ hapticEnabled: !state.hapticEnabled })),
       toggleSnapToGrid: () => set((state) => ({ snapToGrid: !state.snapToGrid })),
+      setGuideMode: (mode) => set({ guideMode: mode }),
     }),
     {
       name: 'poolstory-settings',

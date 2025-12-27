@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, forwardRef, useImperativeHandle } from 're
 import { Trash2, Copy } from 'lucide-react';
 import { useCanvas, useDragBall, useBallDuplication } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
+import { TrainingGuides } from './TrainingGuides';
 
 export interface CanvasHandle {
   takeScreenshot: (share?: boolean) => Promise<void>;
@@ -10,7 +11,7 @@ export interface CanvasHandle {
 
 export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const { is3D } = useSettingsStore();
+  const { is3D, showGuides } = useSettingsStore();
   const { canvasRef, metricsRef } = useCanvas(wrapperRef);
   const {
     handlePointerDown,
@@ -227,6 +228,15 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
               </button>
             </div>
           </>
+        )}
+        
+        {/* Training Guides Overlay */}
+        {showGuides && (
+          <TrainingGuides 
+            canvas={canvasRef.current} 
+            ctx={canvasRef.current?.getContext('2d')} 
+            metrics={metricsRef.current} 
+          />
         )}
       </div>
     </main>
