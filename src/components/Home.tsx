@@ -6,51 +6,111 @@ interface HomeProps {
 
 export function Home({ onStart }: HomeProps) {
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center px-4">
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center px-4 relative overflow-hidden">
+      {/* Particules de fond */}
+      {[...Array(20)].map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{ 
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            opacity: 0
+          }}
+          animate={{
+            y: [null, -100],
+            opacity: [0, 0.5, 0]
+          }}
+          transition={{
+            duration: 3 + Math.random() * 2,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+            ease: "linear"
+          }}
+          className="absolute w-1 h-1 rounded-full bg-blue-400/30"
+        />
+      ))}
+      
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-center max-w-md mx-auto"
+        className="text-center max-w-md mx-auto relative z-10"
       >
-        {/* Logo */}
+        {/* Logo avec effet de flottement */}
         <motion.div
           initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-xl shadow-blue-500/25 mx-auto mb-8"
+          animate={{ scale: 1, y: [0, -10, 0] }}
+          transition={{ 
+            scale: { duration: 0.5, delay: 0.1 },
+            y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+          }}
+          className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-2xl shadow-blue-500/30 mx-auto mb-12"
         />
         
-        {/* Titre */}
-        <motion.h1
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-4xl font-bold mb-4"
-        >
-          PoolStory
-        </motion.h1>
+        {/* Titre avec espacement aéré */}
+        <motion.div className="space-y-6 mb-12">
+          <motion.h1
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-5xl font-thin tracking-[0.3em] text-blue-400"
+          >
+            POOL
+            <span className="text-white ml-2">STORY</span>
+          </motion.h1>
+          
+          {/* Ligne décorative */}
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: "100px" }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent mx-auto"
+          />
+          
+          {/* Description avec espacement */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-slate-400 text-lg tracking-wide leading-relaxed"
+          >
+            La précision rencontre l'élégance
+          </motion.p>
+        </motion.div>
         
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-slate-400 mb-8"
-        >
-          Entraînez-vous au billard comme un pro
-        </motion.p>
-        
-        {/* Bouton principal */}
+        {/* Bouton avec animation subtile */}
         <motion.button
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={onStart}
-          className="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 rounded-xl font-semibold text-lg transition-all"
+          className="w-full py-4 bg-gradient-to-r from-blue-500/10 to-blue-600/10 hover:from-blue-500/20 hover:to-blue-600/20 border border-blue-500/30 rounded-2xl font-light text-xl tracking-widest transition-all backdrop-blur-sm"
         >
-          Commencer
+          COMMENCER
         </motion.button>
+        
+        {/* Points indicateurs */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="flex justify-center gap-2 mt-8"
+        >
+          {[0, 1, 2].map((i) => (
+            <motion.div
+              key={i}
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                delay: i * 0.2
+              }}
+              className="w-2 h-2 rounded-full bg-blue-400/50"
+            />
+          ))}
+        </motion.div>
       </motion.div>
     </div>
   );
