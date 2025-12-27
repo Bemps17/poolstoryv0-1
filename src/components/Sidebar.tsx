@@ -1,4 +1,4 @@
-import { X, Monitor, Box, Trash2, Save, Share2, Layers, ChevronDown } from 'lucide-react';
+import { X, Monitor, Box, Trash2, Save, Share2, Layers, ChevronDown, Grid3X3 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -33,7 +33,9 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
     toggleTV, 
     is3D, 
     toggle3D,
-    hapticEnabled 
+    hapticEnabled,
+    snapToGrid,
+    toggleSnapToGrid
   } = useSettingsStore();
   const { clearBalls } = useBallsStore();
   const [showComingSoonDisciplines, setShowComingSoonDisciplines] = useState(false);
@@ -192,6 +194,19 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               
               {/* Presets for all disciplines */}
               <PresetSelector />
+              
+              {/* Snap to Grid Toggle */}
+              <motion.button
+                onClick={toggleSnapToGrid}
+                whileTap={{ scale: 0.98 }}
+                className={`w-full flex items-center gap-3 p-3 rounded-lg transition-colors border ${
+                  snapToGrid
+                    ? 'bg-purple-500/20 hover:bg-purple-500/30 border-purple-500/50 text-purple-400'
+                    : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-400'
+                }`}
+              >
+                <Grid3X3 size={18} /> Grille magnétique
+              </motion.button>
               
               <motion.button
                 onClick={handleClearTable}
