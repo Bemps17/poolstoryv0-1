@@ -95,11 +95,12 @@
 
 ### 2.1 Améliorations Canvas 2D
 
-- [ ] Texture drap (noise pattern subtil)
-- [ ] Ombres portées réalistes sur billes
-- [ ] Reflets sur billes (highlight dynamique)
-- [ ] Glow effect poches (mode TV)
-- [ ] Anti-aliasing optimisé
+- [x] Texture drap (noise pattern subtil)
+- [x] Ombres portées réalistes sur billes
+- [x] Reflets sur billes (highlight dynamique)
+- [x] Glow effect poches (mode TV)
+- [x] Anti-aliasing optimisé
+- [x] Rails métal style Rasson Apollo
 
 ### 2.2 Mode 3D (React Three Fiber)
 
@@ -112,9 +113,9 @@
 
 ### 2.3 Export & Capture
 
-- [ ] Export PNG HD (2x scale)
-- [ ] Screenshot bouton avec upload Storage optionnel
-- [ ] Partage via Web Share API
+- [x] Export PNG HD (2x scale)
+- [x] Screenshot bouton avec upload Storage optionnel
+- [x] Partage via Web Share API
 
 ---
 
