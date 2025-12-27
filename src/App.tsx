@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { Sidebar, Toolbar, Canvas } from './components';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave } from './hooks';
+import { useAutoSave, useKeyboardShortcuts } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { useBallsStore } from './stores/useBallsStore';
 import { THEMES, DISCIPLINES } from './config/constants';
@@ -12,6 +12,9 @@ function App() {
   const canvasRef = useRef<CanvasHandle>(null);
   const { theme, isTV, discipline, hapticEnabled } = useSettingsStore();
   const { setBalls } = useBallsStore();
+  
+  // Enable keyboard shortcuts
+  useKeyboardShortcuts();
 
   // Auto-save hook
   useAutoSave();

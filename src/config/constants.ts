@@ -64,6 +64,60 @@ export const DISCIPLINES = {
 export type DisciplineKey = keyof typeof DISCIPLINES;
 export type BallColor = typeof DISCIPLINES[DisciplineKey]['colors'][number];
 
+// Game presets for Pool discipline
+export const POOL_PRESETS = {
+  '8-ball': {
+    name: '8-Ball',
+    description: 'Pool américain classique',
+    rack: [
+      // Row 1 (apex)
+      { color: 'yellow', number: 1 },
+      // Row 2
+      { color: 'blue', number: 2 }, { color: 'red', number: 3 },
+      // Row 3
+      { color: 'purple', number: 4 }, { color: 'orange', number: 5 }, { color: 'green', number: 6 },
+      // Row 4
+      { color: 'brown', number: 7 }, { color: 'black', number: 8 }, { color: 'yellow', number: 9 }, { color: 'blue', number: 10 },
+      // Row 5
+      { color: 'red', number: 11 }, { color: 'purple', number: 12 }, { color: 'orange', number: 13 }, { color: 'green', number: 14 }, { color: 'brown', number: 15 }
+    ]
+  },
+  '9-ball': {
+    name: '9-Ball',
+    description: 'Rotation 1-9',
+    rack: [
+      // Row 1 (apex)
+      { color: 'yellow', number: 1 },
+      // Row 2
+      { color: 'white' }, { color: 'white' },
+      // Row 3
+      { color: 'white' }, { color: 'black', number: 9 }, { color: 'white' },
+      // Row 4
+      { color: 'white' }, { color: 'white' }, { color: 'white' }, { color: 'white' },
+      // Row 5
+      { color: 'white' }, { color: 'white' }, { color: 'white' }, { color: 'white' }, { color: 'white' }
+    ]
+  },
+  'english': {
+    name: 'Pool Anglais',
+    description: 'Rouges vs Jaunes',
+    rack: [
+      // Row 1 (apex)
+      { color: 'red' },
+      // Row 2
+      { color: 'yellow' }, { color: 'red' },
+      // Row 3
+      { color: 'red' }, { color: 'yellow' }, { color: 'red' },
+      // Row 4
+      { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'red' },
+      // Row 5
+      { color: 'red' }, { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'red' }
+    ]
+  }
+} as const;
+
+export type PoolPresetKey = keyof typeof POOL_PRESETS;
+
 export const THEMES = {
   standard: { 
     cloth: 'rgb(0, 128, 128)', 

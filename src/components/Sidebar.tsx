@@ -5,6 +5,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
 import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
+import { PresetSelector } from './PresetSelector';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -166,13 +167,21 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
 
             <motion.section variants={itemVariants} custom={9}>
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Jeu</h3>
-              <motion.button
-                onClick={onSetRack}
-                whileTap={{ scale: 0.98 }}
-                className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
-              >
-                <Triangle size={18} /> Rack Officiel (15)
-              </motion.button>
+              
+              {/* Pool presets */}
+              <PresetSelector onSelect={onClose} />
+              
+              {/* Default rack for other disciplines */}
+              {discipline !== 'pool' && (
+                <motion.button
+                  onClick={onSetRack}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 mb-2"
+                >
+                  <Triangle size={18} /> Rack Officiel
+                </motion.button>
+              )}
+              
               <motion.button
                 onClick={handleClearTable}
                 whileTap={{ scale: 0.98 }}
@@ -198,6 +207,36 @@ export function Sidebar({ isOpen, onClose, onSetRack, onScreenshot }: SidebarPro
               >
                 <Share2 size={18} /> Partager
               </motion.button>
+            </motion.section>
+
+            <motion.section variants={itemVariants} custom={12}>
+              <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Raccourcis</h3>
+              <div className="space-y-1 text-xs text-slate-400">
+                <div className="flex justify-between">
+                  <span>Annuler</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+Z</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Refaire</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+Y</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Vider</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+K</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>3D</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+3</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Mode TV</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+T</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Guides</span>
+                  <kbd className="px-2 py-0.5 bg-slate-700 rounded">Ctrl+G</kbd>
+                </div>
+              </div>
             </motion.section>
           </div>
         </motion.div>
