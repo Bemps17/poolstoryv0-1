@@ -10,6 +10,7 @@ import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { UnifiedTraining } from './UnifiedTraining';
 import { BillardGuideModern } from './BillardGuideModern';
 import { Accordion, AccordionItem } from './Accordion';
+import { RulesModal } from './RulesModal';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -39,6 +40,7 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
   } = useSettingsStore();
   const { balls, clearBalls } = useBallsStore();
   const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>('exercises');
+  const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
 
   // Swipe gesture to close sidebar
   useSwipeGesture({
@@ -306,6 +308,17 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                 <h3 className="text-base font-bold text-slate-200 mb-3">⚡ Actions rapides</h3>
                 <div className="space-y-3">
                   <button
+                    onClick={() => {
+                      setIsRulesModalOpen(true);
+                      if (hapticEnabled) vibrate(5);
+                    }}
+                    aria-label="Consulter les règles"
+                    className="w-full flex items-center justify-center gap-3 p-4 min-h-[48px] rounded-xl bg-purple-500/20 hover:bg-purple-500/30 transition-all border border-purple-500/50 text-purple-400 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  >
+                    <BookOpen size={20} className="flex-shrink-0" />
+                    <span>Règles Ultimate Pool</span>
+                  </button>
+                  <button
                     onClick={handleClear}
                     aria-label="Vider la table"
                     className="w-full flex items-center justify-center gap-3 p-4 min-h-[48px] rounded-xl bg-red-500/20 hover:bg-red-500/30 transition-all border border-red-500/50 text-red-400 font-medium focus:outline-none focus:ring-2 focus:ring-red-500/50"
@@ -553,6 +566,12 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Rules Modal */}
+      <RulesModal 
+        isOpen={isRulesModalOpen} 
+        onClose={() => setIsRulesModalOpen(false)} 
+      />
     </motion.aside>
   );
 }
