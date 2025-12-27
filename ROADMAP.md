@@ -1,80 +1,297 @@
-# PoolStory – Roadmap (PWA + Firebase)
+# 🎱 PoolStory – Roadmap PWA (Ultimate Pool Reconstructor Pro)
 
-## Phase 0 — Bootstrap & PWA (1-2 jours) ✅ EN COURS
+## 📋 Vue d'ensemble
 
-- [x] Init Vite React TS + Tailwind + ESlint/Prettier.
-- [x] Config Firebase SDK + env (.env).
-- [x] PWA: `vite-plugin-pwa`, manifest, SW (cache-first static, network-first API).
-- [x] Auto-save local (LocalStorage), restauration au démarrage.
-- [ ] Déploiement Hosting + domaines autorisés Auth.
-- [ ] Générer icônes PWA (192x192, 512x512).
+**Application** : Reconstructeur interactif de parties de billard (Pool US, Snooker, Carambole)  
+**Type** : Progressive Web App (PWA) mobile-first  
+**Stack** : React + Vite + TypeScript + TailwindCSS + Firebase  
+**Méthodologie** : Agile / Itérative
 
-## Phase 0.5 — Architecture & State (2-3 jours) ✅ FAIT
+---
 
-- [x] Stores Zustand: balls, settings (discipline, theme, guides, tv, is3D).
-- [x] Hooks: `useCanvas`, `useDragBall`, `useAutoSave`.
-- [x] Config Firebase (Firestore/Storage/Auth) avec typage.
-- [x] Séparation `services/`, `stores/`, `hooks/`, `utils/`, `components/`.
+## 🎯 Phase 0 — Bootstrap & PWA (1-2 jours) ✅ EN COURS
 
-## Phase 1 — UI/UX Mobile-first (2-3 jours)
+### 0.1 Initialisation projet
 
-- Refonte UI mobile (bottom sheet menu, toolbar).
-- Gestes: drag bille, haptics optionnels, toggles guides/TV/3D.
-- Responsif paysage/portrait, safe areas.
-- Animations douces (Framer Motion).
+- [x] Créer projet Vite + React + TypeScript
+- [x] Installer dépendances (Tailwind, Zustand, Firebase, Framer Motion, Lucide)
+- [x] Configuration TailwindCSS avec thèmes custom (primary, bg, cloth, cloth-tv)
+- [x] Structure projet organisée (`components/`, `hooks/`, `stores/`, `utils/`, `config/`, `types/`)
 
-## Phase 2 — Visual & 3D (3-5 jours)
+### 0.2 Configuration PWA
 
-- Améliorations 2D: textures drap, ombres, glow TV.
-- Mode 3D lazy (React Three Fiber + drei), fallback WebGL.
-- Thèmes multiples (Classic, TV, Neon, Wood, Minimal) + builder JSON.
-- Screenshot Storage (PNG) optionnel.
+- [x] `vite-plugin-pwa` avec manifest complet
+- [x] Service Worker Workbox (cache-first static, network-first API)
+- [x] Auto-save local (LocalStorage 30s + restauration au démarrage)
+- [ ] Générer icônes PWA (72, 96, 128, 144, 192, 512px)
+- [ ] Screenshots pour manifest (mobile + desktop)
 
-## Phase 3 — Physique & Training (4-6 jours)
+### 0.3 Firebase Setup
 
-- Collisions billes/bandes, friction, rebonds.
-- UI de coup: visée, puissance, trajectoire anticipée.
-- Modes training: drills, ghost ball, indicateurs d’angle.
-- Sauvegarde drills (Firestore) + stats utilisateur.
+- [x] Configuration SDK Firebase (.env)
+- [x] Règles Firestore (`firestore.rules`)
+- [x] Règles Storage (`storage.rules`)
+- [x] Index Firestore (`firestore.indexes.json`)
+- [ ] Déploiement Hosting + domaines autorisés Auth
 
-## Phase 4 — Social & Sync (3-5 jours)
+---
 
-- Auth: email/pwd, Google, Anonyme.
-- Sauvegarde/chargement tables Firestore + screenshots Storage.
-- Galerie publique (isPublic, likes/views, filtres discipline).
-- Share API (lien/table state) et export/import JSON.
+## 🏗️ Phase 0.5 — Architecture & State (2-3 jours) ✅ FAIT
 
-## Phase 4.5 — Temps réel & Leaderboard (3-5 jours)
+### 0.5.1 State Management (Zustand)
 
-- Sessions de jeu Firestore temps réel (player1/2, tours, positions).
-- Matchmaking simple, score sync, fin de partie.
-- Leaderboards par discipline (calcul via Cloud Functions).
+- [x] `useBallsStore` : balls, history, undo/redo, CRUD
+- [x] `useSettingsStore` : discipline, theme, isTV, is3D, showGuides, haptics
+- [x] `useAuthStore` : user, loading state
+- [x] Persistence localStorage via middleware
 
-## Phase 5 — Qualité & Perf (2-3 jours)
+### 0.5.2 Hooks Custom
 
-- Tests unitaires (Vitest), composants (RTL), E2E (Playwright).
-- Bundle analyse, code splitting, lazy 3D.
-- Sentry/Analytics (Firebase) pour erreurs et usage.
-- Accessibilité: ARIA, focus, contrastes, reduced motion.
+- [x] `useCanvas` : dimensions responsive, draw loop, metrics
+- [x] `useDragBall` : pointer events, hit detection, drag & drop
+- [x] `useAutoSave` : sauvegarde périodique + visibility change + beforeunload
 
-## Phase 6 — Lancement & Ops (1-2 jours)
+### 0.5.3 Types TypeScript
 
-- CI/CD: build + deploy Firebase Hosting.
-- Backups Firestore/Storage planifiés.
-- Documentation utilisateur + quickstart dev (README).
-- Checklist Lighthouse (95+ perf/accessibilité).
+- [x] `Ball`, `BallColor`, `DisciplineKey`, `ThemeKey`
+- [x] `UserSettings`, `UserProfile`, `UserStats`
+- [x] `SavedTable`, `TrainingStats`, `GameSession`
+- [x] `CanvasMetrics`
 
-## Invariants (toutes phases)
+---
 
-- Règles Firestore/Storage validées avant déploiement (`firebase firestore:rules:validate` + MCP).
-- Emulateurs pour dev local (`firebase emulators:start --import=./emulator-data --export-on-exit`).
-- Secrets uniquement en .env (jamais commit).
-- Commit convention: `feat|fix|chore(scope): message`.
-- Auto-save: local 30s + sync Firestore dès online.
+## 🎨 Phase 1 — UI/UX Mobile-first (2-3 jours)
 
-## Quick wins à prioriser
+### 1.1 Composants UI Premium
 
-- Screenshot bouton (Canvas to PNG + upload Storage).
-- Undo/Redo (pile locale).
-- Sauvegarde/chargement rapides (Firestore doc par user).
-- Raccourcis clavier (desktop) + haptics (mobile).
+- [ ] `TabBar` : barre d'outils bas avec palette billes + contrôles
+- [ ] `Sidebar` : menu latéral glass-effect avec animations slide
+- [ ] `BallPalette` : sélection rapide des couleurs de billes
+- [ ] `ControlButton` : boutons avec feedback tactile et visuel
+
+### 1.2 Interactions & Gestes
+
+- [ ] Drag & drop billes avec haptics optionnels
+- [ ] Long press pour menu contextuel (supprimer bille)
+- [ ] Pinch-to-zoom sur canvas (optionnel)
+- [ ] Double-tap pour centrer vue
+
+### 1.3 Responsive & Animations
+
+- [ ] Layout adaptatif portrait/paysage
+- [ ] Safe areas (notch, home indicator)
+- [ ] Animations Framer Motion (sidebar, transitions, micro-interactions)
+- [ ] Skeleton loaders pendant chargement
+
+### 1.4 Thèmes & Modes
+
+- [ ] Mode TV Black (cloth sombre, glow poches)
+- [ ] Mode 3D (perspective CSS transform)
+- [ ] Thèmes : Standard, TV, Classic, Neon, Wood
+
+---
+
+## 🖼️ Phase 2 — Visual & 3D (3-5 jours)
+
+### 2.1 Améliorations Canvas 2D
+
+- [ ] Texture drap (noise pattern subtil)
+- [ ] Ombres portées réalistes sur billes
+- [ ] Reflets sur billes (highlight dynamique)
+- [ ] Glow effect poches (mode TV)
+- [ ] Anti-aliasing optimisé
+
+### 2.2 Mode 3D (React Three Fiber)
+
+- [ ] Lazy loading R3F + drei
+- [ ] Modèle 3D table (géométrie simple)
+- [ ] Billes 3D avec matériaux PBR
+- [ ] Éclairage réaliste (spot + ambient)
+- [ ] OrbitControls pour rotation vue
+- [ ] Fallback si WebGL non supporté
+
+### 2.3 Export & Capture
+
+- [ ] Export PNG HD (2x scale)
+- [ ] Screenshot bouton avec upload Storage optionnel
+- [ ] Partage via Web Share API
+
+---
+
+## ⚡ Phase 3 — Features Avancées (4-6 jours)
+
+### 3.1 Presets & Structures
+
+- [ ] Triangle américain (8-ball, 9-ball)
+- [ ] Pool anglais (reds vs yellows)
+- [ ] Snooker (15 rouges + couleurs)
+- [ ] Carambole (3 billes)
+- [ ] Import/Export JSON des configurations
+
+### 3.2 Raccourcis & Productivité
+
+- [ ] Raccourcis clavier (Ctrl+K clear, Ctrl+Z undo, Ctrl+3 toggle 3D)
+- [ ] Undo/Redo (pile 50 états)
+- [ ] Duplication rapide de bille
+- [ ] Alignement magnétique (snap to grid optionnel)
+
+### 3.3 Physique & Training (optionnel)
+
+- [ ] Collisions billes/bandes basiques
+- [ ] Trajectoire anticipée (ligne pointillée)
+- [ ] Ghost ball visualization
+- [ ] Indicateurs d'angle
+
+---
+
+## 🔥 Phase 4 — Social & Firebase Sync (3-5 jours)
+
+### 4.1 Authentication
+
+- [ ] Email/Password signup/login
+- [ ] Google Sign-In
+- [ ] Anonymous auth (mode invité)
+- [ ] Profil utilisateur Firestore
+
+### 4.2 Cloud Save
+
+- [ ] Sauvegarde tables Firestore
+- [ ] Screenshots Storage (PNG)
+- [ ] Sync automatique online/offline
+- [ ] Historique des sauvegardes
+
+### 4.3 Galerie & Partage
+
+- [ ] Tables publiques (isPublic)
+- [ ] Likes/Views tracking
+- [ ] Filtres par discipline
+- [ ] Lien de partage direct
+
+---
+
+## 🎮 Phase 4.5 — Temps réel & Multiplayer (3-5 jours)
+
+- [ ] Sessions de jeu Firestore real-time
+- [ ] Matchmaking simple
+- [ ] Sync positions billes
+- [ ] Score et tours
+- [ ] Leaderboards par discipline (Cloud Functions)
+
+---
+
+## 🧪 Phase 5 — Qualité & Performance (2-3 jours)
+
+### 5.1 Tests
+
+- [ ] Tests unitaires Vitest (stores, utils)
+- [ ] Tests composants React Testing Library
+- [ ] Tests E2E Playwright (flows critiques)
+- [ ] Coverage > 80%
+
+### 5.2 Performance
+
+- [ ] Bundle analysis (vite-bundle-visualizer)
+- [ ] Code splitting (lazy 3D, routes)
+- [ ] Tree shaking optimisé
+- [ ] Bundle size < 200KB gzipped
+
+### 5.3 Monitoring
+
+- [ ] Firebase Analytics (events custom)
+- [ ] Sentry error tracking
+- [ ] Performance monitoring
+
+---
+
+## ♿ Phase 5.5 — Accessibilité & i18n (2-3 jours)
+
+### 5.5.1 Accessibilité
+
+- [ ] Contraste WCAG AA minimum
+- [ ] Navigation clavier complète
+- [ ] ARIA labels sur tous les boutons
+- [ ] Focus visible sur éléments interactifs
+- [ ] Support `prefers-reduced-motion`
+
+### 5.5.2 Internationalisation
+
+- [ ] i18next setup
+- [ ] Français (défaut), English
+- [ ] Détection langue navigateur
+
+---
+
+## 🚀 Phase 6 — Lancement & Ops (1-2 jours)
+
+### 6.1 Déploiement
+
+- [ ] Build production optimisé
+- [ ] Firebase Hosting deploy
+- [ ] CI/CD GitHub Actions
+- [ ] Domaine custom (optionnel)
+
+### 6.2 Documentation
+
+- [ ] README complet
+- [ ] Guide utilisateur
+- [ ] Contributing guidelines
+- [ ] Changelog
+
+### 6.3 Checklist Lighthouse
+
+- [ ] Performance > 90
+- [ ] Accessibility > 90
+- [ ] Best Practices > 90
+- [ ] SEO > 90
+- [ ] PWA installable ✓
+
+---
+
+## 📊 Checklist Finale
+
+### Performance
+
+- [ ] Lighthouse Score > 90 (toutes catégories)
+- [ ] Temps de chargement < 2s
+- [ ] First Contentful Paint < 1.5s
+- [ ] Time to Interactive < 3s
+- [ ] Bundle size < 200KB (gzipped)
+
+### PWA
+
+- [ ] Installable sur mobile/desktop
+- [ ] Fonctionne offline
+- [ ] Service Worker actif
+- [ ] Manifest valide
+- [ ] Icons toutes tailles présentes
+
+### Compatibilité
+
+- [ ] Chrome/Edge (dernières versions)
+- [ ] Firefox (dernière version)
+- [ ] Safari iOS 15+
+- [ ] Android Chrome
+
+---
+
+## 🔧 Invariants (toutes phases)
+
+- Règles Firestore/Storage validées avant déploiement (`firebase firestore:rules:validate` + MCP)
+- Emulateurs pour dev local (`firebase emulators:start --import=./emulator-data --export-on-exit`)
+- Secrets uniquement en `.env` (jamais commit)
+- Commit convention : `feat|fix|chore(scope): message`
+- Auto-save : local 30s + sync Firestore dès online
+- Tests avant merge sur main
+
+---
+
+## ⚡ Quick Wins à Prioriser
+
+| Feature | Effort | Impact |
+|---------|--------|--------|
+| Export PNG HD | 2h | ⭐⭐⭐ |
+| Undo/Redo | 1h | ⭐⭐⭐ |
+| Raccourcis clavier | 2h | ⭐⭐ |
+| Icônes PWA | 1h | ⭐⭐⭐ |
+| Presets (triangles) | 3h | ⭐⭐⭐ |
+| Mode TV toggle | 30min | ⭐⭐ |
