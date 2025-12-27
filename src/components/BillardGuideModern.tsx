@@ -158,14 +158,14 @@ const sections: GuideSection[] = [
                     <p className="text-sm text-slate-400 mb-2">
                       {item.description}
                     </p>
-                    {(item as any).tip && (
+                    {item.tip && (
                       <p className="text-xs text-blue-400 italic mb-2">
-                        💡 {(item as any).tip}
+                        💡 {item.tip}
                       </p>
                     )}
-                    {(item as any).visual && (
+                    {item.visual && (
                       <div className="mt-2">
-                        {renderVisual((item as any).visual)}
+                        {renderVisual(item.visual)}
                       </div>
                     )}
                   </div>
