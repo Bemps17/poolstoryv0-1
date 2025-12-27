@@ -1,8 +1,11 @@
-RÈGLES INTERNATIONALES DU BILLARD ANGLAIS (8-POOL)
-1. ESPRIT DU JEU
+# RÈGLES INTERNATIONALES DU BILLARD ANGLAIS (8-POOL)
+
+## 1. ESPRIT DU JEU
+
 Le jeu est connu sous le nom de "Billard Anglais International" (International Eightball Pool) avec des règles qui doivent être appliquées de manière sportive à tout moment.
 
-2. ÉQUIPEMENT & DISPOSITION DE LA TABLE
+## 2. ÉQUIPEMENT & DISPOSITION DE LA TABLE
+
 Tout équipement généralement accepté dans l'industrie est autorisé. Aucun autre équipement n'est permis à moins d'être ratifié par le Directeur du Tournoi.
 
 Cependant, l'utilisation de tout équipement d'une manière non habituelle n'est jamais autorisée et constitue une faute. Le billard anglais international se joue sur une table rectangulaire à six poches avec six bandes.
@@ -25,16 +28,14 @@ La surface doit être marquée d'une "ligne de rack" (ligne de formation). La li
 
 Le tapis est marqué d'une ligne de casse parallèle à la bande inférieure, située à 1/5ème de la longueur de la table depuis la bande de départ (baulk).
 
-3. BUT DU JEU
+## 3. BUT DU JEU
+
 Le billard anglais international se joue avec une bille blanche et quinze billes objets : sept rouges, sept jaunes et une noire (la 8).
 Un joueur doit empocher toutes les billes d'un groupe, tandis que l'autre joueur doit empocher les billes de la couleur opposée. Le joueur qui empoche tout son groupe et ENSUITE empoche légalement la bille noire gagne la partie. La noire doit être empochée lors d'un coup distinct.
 
-4. LA CASSE
-4a - Un "Tirage à la bande" (Lag) déterminera qui casse en premier, avec un format de casse alternée par la suite. Le vainqueur du tirage est le joueur dont la bille est la plus proche de la bande basse (baulk cushion). Le vainqueur a le choix de casser ou non.
 
-4b - Procédure du Tirage à la bande :
 
-Les billes doivent être de taille et de poids égaux.
+## 4. LA CASSE
 
 Pour commencer le tirage, l'arbitre effectuera un décompte de 3 à 1 (si un arbitre est présent).
 
