@@ -108,12 +108,12 @@
 
 ## 🌟 Prochaines améliorations suggérées
 
-### Mode Sombre/Clair (1-2 jours)
+### Mode Sombre/Clair (1-2 jours) ✅ FAIT
 
-- [ ] Toggle dark/light mode dans Paramètres
-- [ ] Thème sombre optimisé pour utilisation nocturne
-- [ ] Détection automatique `prefers-color-scheme`
-- [ ] Transitions fluides entre thèmes
+- [x] Toggle dark/light mode dans Paramètres
+- [x] Thème sombre optimisé pour utilisation nocturne
+- [x] Détection automatique `prefers-color-scheme`
+- [x] Transitions fluides entre thèmes
 
 ### Système de Favoris (2-3 jours)
 
