@@ -6,14 +6,37 @@ interface HomeProps {
 }
 
 export function Home({ onStart }: HomeProps) {
-  // Générer les particules avec des positions aléatoires une seule fois
+  // Utiliser des valeurs prédéfinies pour éviter Math.random
   const particles = useMemo(() => {
-    return [...Array(20)].map((_, i) => ({
+    const positions = [
+      { x: 0.1, y: 0.2, duration: 3.2, delay: 0.1 },
+      { x: 0.3, y: 0.8, duration: 4.5, delay: 0.8 },
+      { x: 0.5, y: 0.3, duration: 3.8, delay: 0.3 },
+      { x: 0.7, y: 0.6, duration: 4.2, delay: 0.6 },
+      { x: 0.9, y: 0.4, duration: 3.6, delay: 0.4 },
+      { x: 0.2, y: 0.7, duration: 4.8, delay: 0.7 },
+      { x: 0.4, y: 0.1, duration: 3.4, delay: 0.2 },
+      { x: 0.6, y: 0.9, duration: 4.1, delay: 0.9 },
+      { x: 0.8, y: 0.5, duration: 3.9, delay: 0.5 },
+      { x: 0.15, y: 0.35, duration: 4.3, delay: 0.15 },
+      { x: 0.35, y: 0.65, duration: 3.7, delay: 0.65 },
+      { x: 0.55, y: 0.25, duration: 4.6, delay: 0.25 },
+      { x: 0.75, y: 0.75, duration: 3.3, delay: 0.75 },
+      { x: 0.25, y: 0.45, duration: 4.4, delay: 0.45 },
+      { x: 0.45, y: 0.15, duration: 3.5, delay: 0.35 },
+      { x: 0.65, y: 0.85, duration: 4.7, delay: 0.85 },
+      { x: 0.85, y: 0.55, duration: 3.1, delay: 0.55 },
+      { x: 0.05, y: 0.95, duration: 4.0, delay: 0.95 },
+      { x: 0.95, y: 0.05, duration: 3.0, delay: 0.0 },
+      { x: 0.5, y: 0.5, duration: 4.9, delay: 1.0 }
+    ];
+    
+    return positions.map((pos, i) => ({
       id: i,
-      x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
-      y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1000),
-      duration: 3 + Math.random() * 2,
-      delay: Math.random() * 2
+      x: pos.x * (typeof window !== 'undefined' ? window.innerWidth : 1000),
+      y: pos.y * (typeof window !== 'undefined' ? window.innerHeight : 1000),
+      duration: pos.duration,
+      delay: pos.delay
     }));
   }, []);
   return (
