@@ -7,3 +7,4 @@ export { Canvas } from './Canvas';
 export { Canvas3D } from './Canvas3D';
 export { Accordion, AccordionItem } from './Accordion';
 export { BillardGuide } from './BillardGuide';
+export { AdvancedTraining } from './AdvancedTraining';

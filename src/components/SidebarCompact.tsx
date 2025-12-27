@@ -7,6 +7,7 @@ import { DISCIPLINES } from '../config/constants';
 import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { TrainingConfigs } from './TrainingConfigs';
+import { AdvancedTraining } from './AdvancedTraining';
 import { GuideModeSelector } from './GuideModeSelector';
 import { BillardGuide } from './BillardGuide';
 import { Accordion, AccordionItem } from './Accordion';
@@ -49,6 +50,7 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
 
   const sections = [
     { id: 'training', title: 'Entraînement', icon: <Dumbbell size={16} /> },
+    { id: 'advanced', title: 'Avancé', icon: <Dumbbell size={16} /> },
     { id: 'guides', title: 'Guides', icon: <BookOpen size={16} /> },
     { id: 'settings', title: 'Paramètres', icon: <Settings size={16} /> }
   ];
@@ -120,6 +122,18 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
                   <span className="text-sm font-medium">Partager</span>
                 </button>
               </div>
+            </motion.div>
+          )}
+
+          {activeSection === 'advanced' && (
+            <motion.div
+              key="advanced"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdvancedTraining />
             </motion.div>
           )}
 
