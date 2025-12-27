@@ -2,6 +2,7 @@ export { Sidebar } from './Sidebar';
 export { SidebarCompact } from './SidebarCompact';
 export { SidebarModern } from './SidebarModern';
 export { Toolbar } from './Toolbar';
+export { TabBar } from './TabBar';
 export { PresetSelector } from './PresetSelector';
 export { BallSelector } from './BallSelector';
 export { Canvas } from './Canvas';

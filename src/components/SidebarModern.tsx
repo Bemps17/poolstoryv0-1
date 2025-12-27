@@ -1,12 +1,12 @@
-import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell, ChevronDown, Trash2, RotateCcw, Play, Download, Smartphone, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
 import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
-import { useSwipeGesture } from '../hooks/useSwipeGesture';
+import { useSwipeGesture, useFullscreen } from '../hooks';
 import { UnifiedTraining } from './UnifiedTraining';
 import { BillardGuideModern } from './BillardGuideModern';
 import { Accordion, AccordionItem } from './Accordion';
@@ -15,6 +15,8 @@ interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
   onScreenshot?: (share?: boolean) => void;
+  activeTab?: 'home' | 'exercises' | 'guides' | 'settings';
+  onTabChange?: (tab: 'home' | 'exercises' | 'guides' | 'settings') => void;
 }
 
 const sidebarVariants = {
@@ -22,7 +24,7 @@ const sidebarVariants = {
   open: { x: 0, transition: { type: 'spring' as const, stiffness: 400, damping: 40 } },
 };
 
-export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
+export function SidebarModern({ isOpen, onClose, onScreenshot, activeTab = 'home', onTabChange }: SidebarProps) {
   const { 
     discipline, 
     setDiscipline, 
@@ -33,8 +35,18 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
     hapticEnabled,
     toggleHaptic
   } = useSettingsStore();
-  const { balls, clearBalls } = useBallsStore();
+  const { clearBalls, balls } = useBallsStore();
+  const { isFullscreen, toggleFullscreen, isSupported } = useFullscreen();
+  
+  // Use activeTab for navigation, fallback to 'exercises' for internal discipline state
   const [activeSection, setActiveSection] = useState<'exercises' | 'guides' | 'settings' | 'discipline'>('exercises');
+  
+  // Sync activeSection with activeTab when onTabChange is provided
+  useEffect(() => {
+    if (onTabChange && activeTab !== 'home') {
+      setActiveSection(activeTab as 'exercises' | 'guides' | 'settings');
+    }
+  }, [activeTab, onTabChange]);
 
   // Swipe gesture to close sidebar
   useSwipeGesture({
@@ -194,7 +206,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
       {/* Navigation tabs - 3 onglets équilibrés avec standards d'accessibilité */}
       <div className="flex border-b border-slate-800 flex-shrink-0" role="tablist">
         <button
-          onClick={() => setActiveSection('exercises')}
+          onClick={() => {
+            setActiveSection('exercises');
+            onTabChange?.('exercises');
+          }}
           role="tab"
           aria-selected={activeSection === 'exercises'}
           aria-controls="exercises-panel"
@@ -209,7 +224,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           <span className="text-sm font-semibold">Exercices</span>
         </button>
         <button
-          onClick={() => setActiveSection('guides')}
+          onClick={() => {
+            setActiveSection('guides');
+            onTabChange?.('guides');
+          }}
           role="tab"
           aria-selected={activeSection === 'guides'}
           aria-controls="guides-panel"
@@ -224,7 +242,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           <span className="text-sm font-semibold">Guides</span>
         </button>
         <button
-          onClick={() => setActiveSection('settings')}
+          onClick={() => {
+            setActiveSection('settings');
+            onTabChange?.('settings');
+          }}
           role="tab"
           aria-selected={activeSection === 'settings'}
           aria-controls="settings-panel"
@@ -352,6 +373,38 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                         />
                       </button>
                     </label>
+
+                    {isSupported && (
+                      <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-slate-800/50 transition-colors">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                            <Maximize2 size={20} className="text-orange-400" />
+                          </div>
+                          <div>
+                            <p className="text-base font-medium text-slate-200">Plein écran</p>
+                            <p className="text-sm text-slate-400">Mode immersif</p>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => {
+                            toggleFullscreen();
+                            if (hapticEnabled) vibrate(5);
+                          }}
+                          aria-label={isFullscreen ? "Quitter le plein écran" : "Activer le plein écran"}
+                          aria-checked={isFullscreen}
+                          role="switch"
+                          className={`w-14 h-8 min-h-[32px] rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500/50 ${
+                            isFullscreen ? 'bg-orange-500' : 'bg-slate-700'
+                          }`}
+                        >
+                          <div
+                            className={`w-6 h-6 bg-white rounded-full transition-transform shadow-md ${
+                              isFullscreen ? 'translate-x-7' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      </label>
+                    )}
 
                     <label className="flex items-center justify-between cursor-pointer p-2 rounded-lg hover:bg-slate-800/50 transition-colors">
                       <div className="flex items-center gap-3">

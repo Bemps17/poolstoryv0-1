@@ -1,12 +1,13 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar } from './components';
+import { SidebarModern, Toolbar, Canvas, Canvas3D, FullscreenToolbar, TabBar } from './components';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave, useKeyboardShortcuts, useFullscreen } from './hooks';
+import { useAutoSave, useKeyboardShortcuts, useFullscreen, useBackButton } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { THEMES } from './config/constants';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'home' | 'exercises' | 'guides' | 'settings'>('home');
   const canvasRef = useRef<CanvasHandle>(null);
   const { theme, isTV, is3D, discipline, setDiscipline, toggleGuides } = useSettingsStore();
   
@@ -25,6 +26,21 @@ function App() {
 
   // Auto-save hook
   useAutoSave();
+
+  // Handle back button - return to home instead of closing app
+  const handleBackButton = useCallback(() => {
+    if (activeTab !== 'home') {
+      setActiveTab('home');
+      return true; // Prevent default back action
+    }
+    if (menuOpen) {
+      setMenuOpen(false);
+      return true; // Prevent default back action
+    }
+    return false; // Allow default back action (close app)
+  }, [activeTab, menuOpen]);
+
+  useBackButton(handleBackButton);
 
   const currentTheme = isTV ? THEMES.tv : THEMES[theme];
 
@@ -87,6 +103,8 @@ function App() {
           isOpen={menuOpen}
           onClose={() => setMenuOpen(false)}
           onScreenshot={handleScreenshot}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
         />
       )}
 
@@ -95,13 +113,26 @@ function App() {
         {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
       </div>
 
-      {/* Toolbar - hidden in fullscreen */}
+      {/* Toolbar - hidden in fullscreen and on mobile (replaced by TabBar) */}
       {!isFullscreen && (
-        <Toolbar
-          onMenuOpen={() => setMenuOpen(true)}
-          getPosition={getAddBallPosition}
-          onToggleFullscreen={isSupported ? toggleFullscreen : undefined}
-        />
+        <div className="hidden sm:block">
+          <Toolbar
+            onMenuOpen={() => setMenuOpen(true)}
+            getPosition={getAddBallPosition}
+            onToggleFullscreen={isSupported ? toggleFullscreen : undefined}
+          />
+        </div>
+      )}
+
+      {/* TabBar - visible on mobile, hidden on desktop and fullscreen */}
+      {!isFullscreen && (
+        <div className="sm:hidden">
+          <TabBar
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onShare={() => handleScreenshot(true)}
+          />
+        </div>
       )}
     </div>
   );
