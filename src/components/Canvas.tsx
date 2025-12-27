@@ -78,7 +78,7 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     const interval = setInterval(updateState, 100);
     
     return () => clearInterval(interval);
-  }, []);
+  }, [canvasRef, metricsRef]);
 
   const clampScale = (v: number) => Math.min(1.6, Math.max(0.7, v));
 
