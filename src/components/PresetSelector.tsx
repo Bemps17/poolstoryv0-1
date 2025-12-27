@@ -1,65 +1,40 @@
 import { Triangle, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-import { useBallsStore } from '../stores/useBallsStore';
-import { useSettingsStore } from '../stores/useSettingsStore';
-import { vibrate } from '../utils/helpers';
-import { generateUltimateLayout, layoutToStoreBalls } from '../rules/ultimateEightBallLayout';
-import type { Ball } from '../types';
 
-interface PresetSelectorProps {
-  onSelect?: () => void;
-}
-
-export function PresetSelector({ onSelect }: PresetSelectorProps) {
-  const { setBalls } = useBallsStore();
-  const { hapticEnabled } = useSettingsStore();
+export function PresetSelector() {
   const [showComingSoon, setShowComingSoon] = useState(false);
 
-  // Ultimate Pool preset handler using new layout engine
-  const handleUltimatePoolPreset = () => {
-    if (hapticEnabled) vibrate(5);
-    
-    // Generate layout based on current screen orientation
-    const layout = generateUltimateLayout();
-    
-    // Convert to store format
-    const newBalls = layoutToStoreBalls(layout.rack) as Ball[];
-    
-    setBalls(newBalls);
-    onSelect?.();
-  };
-
-  // Render Ultimate Pool preset and coming soon accordion
+  // All presets are coming soon for now
   return (
     <div className="space-y-3 mb-2">
-      {/* Ultimate Pool Rack - Always visible */}
-      <button
-        onClick={handleUltimatePoolPreset}
-        className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
-      >
-        <Triangle size={18} />
-        <div className="text-left flex-1">
-          <div className="font-medium">Ultimate Pool</div>
-          <div className="text-xs text-slate-400">Rouges vs Jaunes</div>
-        </div>
-        <span className="text-xs bg-[#00a2ff]/20 text-[#00a2ff] px-2 py-1 rounded">ACTIF</span>
-      </button>
-
-      {/* Coming Soon Accordion */}
+      {/* Coming Soon Accordion - All presets */}
       <div className="border border-slate-700/50 rounded-lg overflow-hidden">
         <button
           onClick={() => setShowComingSoon(!showComingSoon)}
           className="w-full flex items-center justify-between p-3 bg-slate-800/50 hover:bg-slate-800/70 transition-colors"
         >
-          <span className="text-sm font-medium text-slate-300">Bientôt disponible</span>
-          <ChevronDown 
-            size={16} 
-            className={`text-slate-400 transition-transform ${showComingSoon ? 'rotate-180' : ''}`}
-          />
+          <span className="text-sm font-medium text-slate-300">Racks prédéfinis</span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs bg-slate-700/50 text-slate-400 px-2 py-1 rounded">Bientôt</span>
+            <ChevronDown 
+              size={16} 
+              className={`text-slate-400 transition-transform ${showComingSoon ? 'rotate-180' : ''}`}
+            />
+          </div>
         </button>
         
         {showComingSoon && (
           <div className="p-2 space-y-1 bg-slate-900/30 border-t border-slate-700/50">
+            <button
+              disabled
+              className="w-full flex items-center gap-3 p-2 rounded text-slate-500 cursor-not-allowed opacity-60"
+            >
+              <Triangle size={16} />
+              <div className="text-left text-sm">
+                <div>Ultimate Pool</div>
+                <div className="text-xs">Rouges vs Jaunes</div>
+              </div>
+            </button>
             <button
               disabled
               className="w-full flex items-center gap-3 p-2 rounded text-slate-500 cursor-not-allowed opacity-60"

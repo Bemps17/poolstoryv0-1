@@ -191,7 +191,7 @@ export function Sidebar({ isOpen, onClose, onScreenshot }: SidebarProps) {
               <h3 className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-3">Options de jeu</h3>
               
               {/* Presets for all disciplines */}
-              <PresetSelector onSelect={onClose} />
+              <PresetSelector />
               
               <motion.button
                 onClick={handleClearTable}
