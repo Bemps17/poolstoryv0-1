@@ -1,4 +1,4 @@
-import { X, Trash2, Share2, Settings, BookOpen, Dumbbell } from 'lucide-react';
+import { X, Share2, Settings, BookOpen, Dumbbell } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -7,8 +7,7 @@ import { DISCIPLINES } from '../config/constants';
 import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { useSwipeGesture } from '../hooks/useSwipeGesture';
-import { TrainingConfigs } from './TrainingConfigs';
-import { AdvancedTraining } from './AdvancedTraining';
+import { UnifiedTraining } from './UnifiedTraining';
 import { GuideModeSelector } from './GuideModeSelector';
 import { BillardGuide } from './BillardGuide';
 import { Accordion, AccordionItem } from './Accordion';
@@ -36,7 +35,7 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
     hapticEnabled,
     toggleHaptic
   } = useSettingsStore();
-  const { balls, clearBalls } = useBallsStore();
+  const { balls } = useBallsStore();
   const [activeSection, setActiveSection] = useState<string | null>('training');
 
   // Swipe gesture to close sidebar
@@ -51,11 +50,6 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
     allowedTime: 200
   });
 
-  const handleClear = () => {
-    if (hapticEnabled) vibrate(10);
-    clearBalls();
-  };
-
   const handleScreenshot = (share = false) => {
     if (hapticEnabled) vibrate(5);
     onScreenshot?.(share);
@@ -63,7 +57,6 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
 
   const sections = [
     { id: 'training', title: 'Entraînement', icon: <Dumbbell size={16} /> },
-    { id: 'advanced', title: 'Avancé', icon: <Dumbbell size={16} /> },
     { id: 'guides', title: 'Guides', icon: <BookOpen size={16} /> },
     { id: 'settings', title: 'Paramètres', icon: <Settings size={16} /> }
   ];
@@ -125,18 +118,10 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
             >
-              <TrainingConfigs />
+              <UnifiedTraining />
               
               {/* Actions rapides */}
               <div className="mt-4 space-y-2">
-                <button
-                  onClick={handleClear}
-                  className="w-full flex items-center gap-3 p-3 rounded-lg bg-red-500/20 hover:bg-red-500/30 transition-colors border border-red-500/50 text-red-400"
-                >
-                  <Trash2 size={18} />
-                  <span className="text-sm font-medium">Vider la table</span>
-                </button>
-                
                 <button
                   onClick={() => handleScreenshot(true)}
                   className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#00a2ff]/20 hover:bg-[#00a2ff]/30 transition-colors border border-[#00a2ff]/50 text-[#00a2ff]"
@@ -145,18 +130,6 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
                   <span className="text-sm font-medium">Partager</span>
                 </button>
               </div>
-            </motion.div>
-          )}
-
-          {activeSection === 'advanced' && (
-            <motion.div
-              key="advanced"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-            >
-              <AdvancedTraining />
             </motion.div>
           )}
 
