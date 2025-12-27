@@ -1,6 +1,11 @@
 export function vibrate(pattern: number | number[] = 10): void {
   if (typeof navigator !== 'undefined' && navigator.vibrate) {
-    navigator.vibrate(pattern);
+    try {
+      navigator.vibrate(pattern);
+    } catch (error) {
+      // Ignore vibration errors (e.g., Chrome intervention before user interaction)
+      console.debug('Vibration not available:', error);
+    }
   }
 }
 
