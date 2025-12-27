@@ -33,53 +33,111 @@
 | **Diamètre bille blanche** | 47.6mm (1⅞") | Plus petite pour séparateur |
 | **Tolérance** | ±0.05mm | Calibration professionnelle |
 
-### Couleurs des billes (Aramith Pro-Cup TV)
+### Couleurs des billes (Aramith Pro-Cup TV) - Spécifications Précises
 
-#### Billes ROUGES (7 billes)
-```
-Couleur principale : Rouge vif #DC2626
-Bande blanche     : Blanc pur #FFFFFF
-Largeur bande     : ~8mm (environ 15% du diamètre)
-Position bande    : Équateur de la bille (centre)
-Finition          : Brillante, polie
+#### 1️⃣ Billes JAUNES (7 billes - numéros 9 à 15)
+
+🎨 **Couleur principale** : Jaune doré vif, chaud (pas citron, pas moutarde)
+
+| Propriété | Valeur | Notes |
+|-----------|--------|-------|
+| **Base** | `#F4B400` | RGB: 244, 180, 0 / HSL: 45°, 100%, 48% |
+| **Highlight** | `#FFD54F` | Reflet spéculaire |
+| **Shadow** | `#C49000` | Ombre |
+| **Pastille fond** | `#F2F2F2` | Blanc cassé |
+| **Pastille contour** | `#000000` | Noir profond |
+| **Finition** | Glossy | Surface laquée, brillante |
+
+#### 2️⃣ Billes ROUGES (7 billes - numéros 1 à 7)
+
+🎨 **Couleur principale** : Rouge bordeaux/rubis, légèrement sombre
+
+| Propriété | Valeur | Notes |
+|-----------|--------|-------|
+| **Base** | `#8B1E1E` | RGB: 139, 30, 30 / HSL: 0°, 65%, 33% |
+| **Highlight** | `#B52A2A` | Reflet spéculaire |
+| **Shadow** | `#5C1414` | Ombre |
+| **Bande blanche** | `#F5F1E8` | Ivoire/crème (pas blanc pur) |
+| **Largeur bande** | 28% | ~14mm, centrée sur l'équateur |
+| **Pastille fond** | `#F2F2F2` | Blanc cassé |
+| **Finition** | Glossy | Surface laquée, brillante |
+
+⚠️ **Important** : La bande blanche est la caractéristique distinctive des billes rouges en billard anglais.
+
+#### 3️⃣ Bille NOIRE (8-ball)
+
+🎨 **Couleur principale** : Noir profond brillant (effet miroir)
+
+| Propriété | Valeur | Notes |
+|-----------|--------|-------|
+| **Base** | `#050505` | RGB: 5, 5, 5 (quasi-noir) |
+| **Highlight** | `#333333` | Reflet gris |
+| **Shadow** | `#000000` | Noir pur |
+| **Pastille fond** | `#F2F2F2` | Blanc cassé |
+| **Numéro "8"** | `#000000` | Noir |
+| **Finition** | Glossy | Surface miroir |
+
+#### 4️⃣ Bille BLANCHE (cue ball)
+
+🎨 **Couleur** : Blanc ivoire chaud (pas clinique)
+
+| Propriété | Valeur | Notes |
+|-----------|--------|-------|
+| **Base** | `#FAF7F0` | RGB: 250, 247, 240 |
+| **Highlight** | `#FFFFFF` | Blanc pur |
+| **Shadow** | `#E8E4DC` | Ivoire ombré |
+| **Marquage** | `#000000` | Petit symbole noir (repère rotation) |
+| **Diamètre** | 47.6mm | Plus petite pour séparateur |
+| **Finition** | Glossy | Surface laquée |
+
+---
+
+### 🧠 Modèle JSON Exploitable
+
+```json
+{
+  "yellow": {
+    "base": "#F4B400",
+    "highlight": "#FFD54F",
+    "shadow": "#C49000",
+    "band": null,
+    "finish": "glossy"
+  },
+  "red": {
+    "base": "#8B1E1E",
+    "highlight": "#B52A2A",
+    "shadow": "#5C1414",
+    "band": {
+      "color": "#F5F1E8",
+      "widthRatio": 0.28
+    },
+    "finish": "glossy"
+  },
+  "black": {
+    "base": "#050505",
+    "highlight": "#333333",
+    "shadow": "#000000",
+    "finish": "glossy"
+  },
+  "white": {
+    "base": "#FAF7F0",
+    "highlight": "#FFFFFF",
+    "shadow": "#E8E4DC",
+    "marking": "#000000"
+  }
+}
 ```
 
-**Code couleur précis :**
-- Rouge : `#DC2626` (Tailwind red-600) ou `#EF4444` (red-500 pour plus vif)
-- Bande : `#FFFFFF` avec léger reflet
+### 5️⃣ Règles Visuelles Globales
 
-#### Billes JAUNES (7 billes)
-```
-Couleur principale : Jaune vif #FACC15
-Bande blanche     : Blanc pur #FFFFFF
-Largeur bande     : ~8mm (environ 15% du diamètre)
-Position bande    : Équateur de la bille (centre)
-Finition          : Brillante, polie
-```
-
-**Code couleur précis :**
-- Jaune : `#FACC15` (Tailwind yellow-400) ou `#EAB308` (yellow-500)
-- Bande : `#FFFFFF`
-
-#### Bille NOIRE (1 bille - 8-ball)
-```
-Couleur principale : Noir profond #1E1E1E
-Bande blanche     : Blanc pur #FFFFFF
-Numéro "8"        : Blanc dans un cercle blanc
-Finition          : Brillante, polie
-```
-
-**Code couleur précis :**
-- Noir : `#1E1E1E` ou `#0F0F0F` (quasi-noir avec léger reflet)
-- Cercle 8 : `#FFFFFF`
-
-#### Bille BLANCHE (cue ball)
-```
-Couleur           : Blanc pur #FFFFFF
-Finition          : Brillante, polie
-Particularité     : Légèrement plus petite (47.6mm vs 50.8mm)
-                    pour fonctionner avec le séparateur
-```
+- ✨ Toutes les billes sont **brillantes** (specular élevé)
+- 🚫 Pas de texture, pas de bruit
+- ⚪ Reflet blanc circulaire toujours visible
+- 🔢 Numéros toujours lisibles, centrés
+- 🎨 Contraste fort entre couleur principale et pastille
+- 🔴 Rouge = bordeaux (pas vif)
+- 🟡 Jaune = doré (pas citron)
+- ⚪ Blancs jamais purs (ivoire)
 
 ---
 

@@ -97,15 +97,81 @@ export const THEMES = {
 
 export type ThemeKey = keyof typeof THEMES;
 
+// Ball color specifications for English Pool (Ultimate Pool)
+// Format: [highlight, base, shadow] for gradient rendering
+export interface BallColorSpec {
+  base: string;       // Main color
+  highlight: string;  // Specular highlight
+  shadow: string;     // Shadow color
+  band?: {            // White band (for red balls in English pool)
+    color: string;
+    widthRatio: number; // 0.28 = 28% of diameter
+  };
+  pastille?: {        // Number circle
+    bg: string;
+    border: string;
+    text: string;
+  };
+}
+
+export const ENGLISH_POOL_BALLS: Record<string, BallColorSpec> = {
+  // Bille blanche (cue ball) - Blanc ivoire chaud
+  white: {
+    base: '#FAF7F0',
+    highlight: '#FFFFFF',
+    shadow: '#E8E4DC',
+  },
+  // Billes rouges (1-7) - Rouge bordeaux/rubis avec bande blanche
+  red: {
+    base: '#8B1E1E',
+    highlight: '#B52A2A',
+    shadow: '#5C1414',
+    band: {
+      color: '#F5F1E8',  // Blanc ivoire/crème
+      widthRatio: 0.28,  // 28% du diamètre
+    },
+    pastille: {
+      bg: '#F2F2F2',
+      border: '#000000',
+      text: '#000000',
+    },
+  },
+  // Billes jaunes (9-15) - Jaune doré vif
+  yellow: {
+    base: '#F4B400',
+    highlight: '#FFD54F',
+    shadow: '#C49000',
+    pastille: {
+      bg: '#F2F2F2',
+      border: '#000000',
+      text: '#000000',
+    },
+  },
+  // Bille noire (8) - Noir profond brillant
+  black: {
+    base: '#050505',
+    highlight: '#333333',
+    shadow: '#000000',
+    pastille: {
+      bg: '#F2F2F2',
+      border: '#000000',
+      text: '#000000',
+    },
+  },
+};
+
+// Legacy format for backward compatibility [highlight, shadow]
 export const BALL_COLORS: Record<string, [string, string]> = {
-  white: ['#ffffff', '#e2e8f0'],
-  red: ['#ef4444', '#7f1d1d'],
-  yellow: ['#facc15', '#854d0e'],
-  black: ['#475569', '#000000'],
+  white: ['#FAF7F0', '#E8E4DC'],      // Blanc ivoire
+  red: ['#B52A2A', '#5C1414'],        // Rouge bordeaux
+  yellow: ['#FFD54F', '#C49000'],     // Jaune doré
+  black: ['#333333', '#000000'],      // Noir profond
   blue: ['#3b82f6', '#1e3a8a'],
   pink: ['#ec4899', '#831843'],
   green: ['#22c55e', '#064e3b'],
-  brown: ['#92400e', '#451a03']
+  brown: ['#92400e', '#451a03'],
+  purple: ['#a855f7', '#581c87'],
+  orange: ['#f97316', '#9a3412'],
 };
 
 export const AUTO_SAVE_INTERVAL = 30000; // 30 seconds

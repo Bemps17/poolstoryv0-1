@@ -64,7 +64,10 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     metricsRef.current = metrics;
 
     drawTable(ctx, metrics, discipline, theme, showGuides);
-    drawAllBalls(ctx, balls, metrics.rColor);
+    
+    // Use English Pool ball rendering for ultimatePool discipline
+    const isEnglishPool = discipline === 'ultimatePool';
+    drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool);
   }, [discipline, theme, showGuides, balls]);
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { DISCIPLINES, BALL_COLORS, THEMES } from '../config/constants';
+import { DISCIPLINES, BALL_COLORS, THEMES, ENGLISH_POOL_BALLS } from '../config/constants';
 import type { DisciplineKey, ThemeKey } from '../config/constants';
 import type { Ball, CanvasMetrics } from '../types';
 
@@ -187,48 +187,105 @@ export function drawTable(
 export function drawBall(
   ctx: CanvasRenderingContext2D,
   ball: Ball,
-  radius: number
+  radius: number,
+  isEnglishPool: boolean = false
 ): void {
   const { x, y, type } = ball;
+  const spec = ENGLISH_POOL_BALLS[type];
   const colors = BALL_COLORS[type] || BALL_COLORS.white;
 
   // Shadow
   ctx.shadowColor = 'rgba(0,0,0,0.5)';
-  ctx.shadowBlur = 6;
-  ctx.shadowOffsetY = 3;
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 4;
 
-  // Gradient
-  const g = ctx.createRadialGradient(
-    x - radius * 0.3,
-    y - radius * 0.3,
-    radius * 0.1,
-    x,
-    y,
-    radius
+  // Use detailed spec for English Pool, fallback to legacy colors
+  if (isEnglishPool && spec) {
+    // Main ball gradient
+    const g = ctx.createRadialGradient(
+      x - radius * 0.3,
+      y - radius * 0.3,
+      radius * 0.1,
+      x,
+      y,
+      radius
+    );
+    g.addColorStop(0, spec.highlight);
+    g.addColorStop(0.5, spec.base);
+    g.addColorStop(1, spec.shadow);
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Reset shadow before drawing band
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    // Draw white band for red balls (English pool characteristic)
+    if (spec.band && type === 'red') {
+      const bandWidth = radius * spec.band.widthRatio * 2;
+      const bandY = y;
+      
+      // Create clipping path for the ball
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.clip();
+      
+      // Draw the band as a horizontal stripe
+      ctx.fillStyle = spec.band.color;
+      ctx.fillRect(x - radius, bandY - bandWidth / 2, radius * 2, bandWidth);
+      
+      ctx.restore();
+    }
+  } else {
+    // Legacy gradient rendering
+    const g = ctx.createRadialGradient(
+      x - radius * 0.3,
+      y - radius * 0.3,
+      radius * 0.1,
+      x,
+      y,
+      radius
+    );
+    g.addColorStop(0, colors[0]);
+    g.addColorStop(1, colors[1]);
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Reset shadow
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+  }
+
+  // Specular highlight (glossy finish)
+  const highlightGradient = ctx.createRadialGradient(
+    x - radius * 0.4,
+    y - radius * 0.4,
+    0,
+    x - radius * 0.4,
+    y - radius * 0.4,
+    radius * 0.7
   );
-  g.addColorStop(0, colors[0]);
-  g.addColorStop(1, colors[1]);
-
-  ctx.fillStyle = g;
+  highlightGradient.addColorStop(0, 'rgba(255,255,255,0.35)');
+  highlightGradient.addColorStop(1, 'rgba(255,255,255,0)');
+  
+  ctx.fillStyle = highlightGradient;
   ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Reset shadow
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-
-  // Highlight
-  ctx.fillStyle = 'rgba(255,255,255,0.15)';
-  ctx.beginPath();
-  ctx.arc(x - radius * 0.3, y - radius * 0.3, radius * 0.4, 0, Math.PI * 2);
+  ctx.arc(x - radius * 0.4, y - radius * 0.4, radius * 0.7, 0, Math.PI * 2);
   ctx.fill();
 }
 
 export function drawAllBalls(
   ctx: CanvasRenderingContext2D,
   balls: Ball[],
-  radius: number
+  radius: number,
+  isEnglishPool: boolean = false
 ): void {
-  balls.forEach((ball) => drawBall(ctx, ball, radius));
+  balls.forEach((ball) => drawBall(ctx, ball, radius, isEnglishPool));
 }
