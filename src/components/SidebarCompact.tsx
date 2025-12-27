@@ -6,6 +6,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
 import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
+import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { TrainingConfigs } from './TrainingConfigs';
 import { AdvancedTraining } from './AdvancedTraining';
 import { GuideModeSelector } from './GuideModeSelector';
@@ -38,6 +39,18 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
   const { balls, clearBalls } = useBallsStore();
   const [activeSection, setActiveSection] = useState<string | null>('training');
 
+  // Swipe gesture to close sidebar
+  useSwipeGesture({
+    onSwipeLeft: () => {
+      if (isOpen) {
+        onClose();
+        if (hapticEnabled) vibrate(5);
+      }
+    },
+    threshold: 30,
+    allowedTime: 200
+  });
+
   const handleClear = () => {
     if (hapticEnabled) vibrate(10);
     clearBalls();
@@ -60,39 +73,49 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
       variants={sidebarVariants}
       initial="closed"
       animate={isOpen ? 'open' : 'closed'}
-      className="fixed left-0 top-0 h-full w-80 bg-slate-900 border-r border-slate-800 z-50 overflow-hidden flex flex-col"
+      className="fixed left-0 top-0 h-full w-80 max-w-[85vw] sm:w-80 bg-slate-900 border-r border-slate-800 z-50 overflow-hidden flex flex-col"
     >
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-slate-800">
-        <h2 className="text-lg font-bold text-white">PoolStory</h2>
+      <div className="flex items-center justify-between p-3 sm:p-4 border-b border-slate-800 flex-shrink-0">
+        <h2 className="text-base sm:text-lg font-bold text-white truncate">PoolStory</h2>
         <button
           onClick={onClose}
-          className="p-2 rounded-lg hover:bg-slate-800 transition-colors"
+          className="p-2 rounded-lg hover:bg-slate-800 transition-colors flex-shrink-0"
         >
           <X size={20} className="text-slate-400" />
         </button>
       </div>
 
       {/* Navigation tabs */}
-      <div className="flex border-b border-slate-800">
+      <div className="flex border-b border-slate-800 flex-shrink-0">
         {sections.map((section) => (
           <button
             key={section.id}
             onClick={() => setActiveSection(activeSection === section.id ? null : section.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 text-xs font-medium transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-3 text-xs font-medium transition-colors ${
               activeSection === section.id
                 ? 'text-blue-400 bg-slate-800/50'
                 : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
             }`}
           >
             {section.icon}
-            <span className="hidden sm:inline">{section.title}</span>
+            <span className="hidden xs:inline sm:inline">{section.title}</span>
           </button>
         ))}
       </div>
 
+      {/* Swipe indicator for mobile */}
+      <div className="flex justify-end p-2 sm:hidden">
+        <div className="flex items-center gap-1 text-xs text-slate-500">
+          <span>Swipe</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </div>
+      </div>
+
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
         <AnimatePresence mode="wait">
           {activeSection === 'training' && (
             <motion.div

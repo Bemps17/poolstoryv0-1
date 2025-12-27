@@ -18,6 +18,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Custom breakpoint for very small screens */
+@media (max-width: 320px) {
+  .hidden\:xs\:inline {
+    display: none !important;
+  }
+}
+
+@media (min-width: 321px) {
+  .hidden\:xs\:inline {
+    display: inline !important;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
