@@ -1,4 +1,5 @@
-import { Triangle } from 'lucide-react';
+import { Triangle, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { 
   POOL_PRESETS,
   type PoolPresetKey
@@ -15,6 +16,7 @@ interface PresetSelectorProps {
 export function PresetSelector({ onSelect }: PresetSelectorProps) {
   const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   // Pool preset handler
   const handlePoolPreset = (presetKey: PoolPresetKey) => {
@@ -58,23 +60,60 @@ export function PresetSelector({ onSelect }: PresetSelectorProps) {
     onSelect?.();
   };
 
-  // Render based on discipline
-  // Always show Ultimate Pool presets
+  // Render Ultimate Pool preset and coming soon accordion
   return (
-    <div className="space-y-2 mb-2">
-      {(Object.keys(POOL_PRESETS) as PoolPresetKey[]).map((key) => (
+    <div className="space-y-3 mb-2">
+      {/* Ultimate Pool Rack - Always visible */}
+      <button
+        onClick={() => handlePoolPreset('english')}
+        className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+      >
+        <Triangle size={18} />
+        <div className="text-left flex-1">
+          <div className="font-medium">Ultimate Pool</div>
+          <div className="text-xs text-slate-400">Rouges vs Jaunes</div>
+        </div>
+        <span className="text-xs bg-[#00a2ff]/20 text-[#00a2ff] px-2 py-1 rounded">ACTIF</span>
+      </button>
+
+      {/* Coming Soon Accordion */}
+      <div className="border border-slate-700/50 rounded-lg overflow-hidden">
         <button
-          key={key}
-          onClick={() => handlePoolPreset(key)}
-          className="w-full flex items-center gap-3 p-3 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+          onClick={() => setShowComingSoon(!showComingSoon)}
+          className="w-full flex items-center justify-between p-3 bg-slate-800/50 hover:bg-slate-800/70 transition-colors"
         >
-          <Triangle size={18} />
-          <div className="text-left">
-            <div className="font-medium">{POOL_PRESETS[key].name}</div>
-            <div className="text-xs text-slate-400">{POOL_PRESETS[key].description}</div>
-          </div>
+          <span className="text-sm font-medium text-slate-300">Bientôt disponible</span>
+          <ChevronDown 
+            size={16} 
+            className={`text-slate-400 transition-transform ${showComingSoon ? 'rotate-180' : ''}`}
+          />
         </button>
-      ))}
+        
+        {showComingSoon && (
+          <div className="p-2 space-y-1 bg-slate-900/30 border-t border-slate-700/50">
+            <button
+              disabled
+              className="w-full flex items-center gap-3 p-2 rounded text-slate-500 cursor-not-allowed opacity-60"
+            >
+              <Triangle size={16} />
+              <div className="text-left text-sm">
+                <div>8-Ball Américain</div>
+                <div className="text-xs">Pool américain classique</div>
+              </div>
+            </button>
+            <button
+              disabled
+              className="w-full flex items-center gap-3 p-2 rounded text-slate-500 cursor-not-allowed opacity-60"
+            >
+              <Triangle size={16} />
+              <div className="text-left text-sm">
+                <div>9-Ball</div>
+                <div className="text-xs">Rotation 1-9</div>
+              </div>
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
