@@ -11,8 +11,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
+      strategies: 'generateSW',
       manifest: {
-        name: 'PoolStory',
+        name: 'PoolStory - Billard Pool, Snooker, Carambole',
         short_name: 'PoolStory',
         description: 'Application PWA de billard - Pool, Snooker, Carambole',
         theme_color: '#0f172a',
@@ -20,6 +21,8 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'any',
         start_url: '/',
+        scope: '/',
+        prefer_related_applications: false,
         icons: [
           {
             src: 'icons/icon-72x72.png',

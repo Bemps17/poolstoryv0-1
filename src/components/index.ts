@@ -8,6 +8,7 @@ export { Canvas } from './Canvas';
 export { Canvas3D } from './Canvas3D';
 export { Loader } from './Loader';
 export { Home } from './Home';
+export { PWAInstallPrompt } from './PWAInstallPrompt';
 export { Accordion, AccordionItem } from './Accordion';
 export { BillardGuide } from './BillardGuide';
 export { BillardGuideModern } from './BillardGuideModern';
