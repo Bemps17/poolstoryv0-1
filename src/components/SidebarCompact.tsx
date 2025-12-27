@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
+import type { DisciplineKey } from '../config/constants';
 import { vibrate } from '../utils/helpers';
 import { TrainingConfigs } from './TrainingConfigs';
 import { GuideModeSelector } from './GuideModeSelector';
@@ -152,7 +153,7 @@ export function SidebarCompact({ isOpen, onClose, onScreenshot }: SidebarProps) 
                       <button
                         key={key}
                         onClick={() => {
-                          setDiscipline(key as any);
+                          setDiscipline(key as DisciplineKey);
                           if (hapticEnabled) vibrate(5);
                         }}
                         className={`w-full flex items-center justify-between p-3 rounded-lg transition-all ${
