@@ -141,12 +141,13 @@ export function BallSelector({ onAddBall, hapticEnabled }: BallSelectorProps) {
               itemRefs.current[index] = el;
             }}
             onClick={() => handleBallClick(color, index)}
-            className={`flex-shrink-0 w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 rounded-full shadow-lg ring-2 transition-all mx-0.5 xs:mx-1 first:ml-0.5 xs:first:ml-1 sm:first:ml-2 last:mr-0.5 xs:last:mr-1 sm:last:mr-2 ball-selector-button ${
+            className={`flex-shrink-0 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12 min-w-[32px] min-h-[32px] xs:min-w-[36px] xs:min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] rounded-full shadow-lg ring-2 transition-all mx-0.5 xs:mx-1 first:ml-0.5 xs:first:ml-1 sm:first:ml-2 last:mr-0.5 xs:last:mr-1 sm:last:mr-2 ball-selector-button focus:outline-none focus:ring-4 focus:ring-blue-400/50 ${
               index === selectedIndex
                 ? 'ring-[#00a2ff] scale-110'
                 : 'ring-white/20 hover:ring-white/40'
             } ${BALL_GRADIENTS[color] || 'bg-slate-400'}`}
             aria-label={`Ajouter bille ${color}`}
+            aria-pressed={index === selectedIndex}
             style={{ touchAction: 'pan-y' }}
           >
             <span className="sr-only">{color}</span>

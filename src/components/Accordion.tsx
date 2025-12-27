@@ -11,20 +11,26 @@ interface AccordionItemProps {
 
 export function AccordionItem({ title, children, defaultOpen = false, icon }: AccordionItemProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const buttonId = `accordion-button-${Math.random().toString(36).substr(2, 9)}`;
+  const panelId = `accordion-panel-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
     <div className="border border-slate-700/50 rounded-lg overflow-hidden">
       <button
+        id={buttonId}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-3 bg-slate-800/50 hover:bg-slate-800 transition-colors"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="w-full flex items-center justify-between p-3 min-h-[48px] bg-slate-800/50 hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50"
       >
-        <div className="flex items-center gap-2">
-          {icon}
+        <div className="flex items-center gap-3">
+          {icon && <span aria-hidden="true">{icon}</span>}
           <span className="text-sm font-medium text-slate-200">{title}</span>
         </div>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
+          aria-hidden="true"
         >
           <ChevronDown size={16} className="text-slate-400" />
         </motion.div>
@@ -33,6 +39,9 @@ export function AccordionItem({ title, children, defaultOpen = false, icon }: Ac
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={buttonId}
             initial={{ height: 0 }}
             animate={{ height: 'auto' }}
             exit={{ height: 0 }}

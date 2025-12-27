@@ -36,24 +36,24 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
         {/* Menu Button */}
         <button
           onClick={onMenuOpen}
-          className="flex-shrink-0 w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 active:scale-90 transition-transform"
-          aria-label="Menu"
+          className="flex-shrink-0 w-11 h-11 xs:w-12 xs:h-12 sm:w-12 sm:h-12 md:w-12 md:h-12 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+          aria-label="Ouvrir le menu"
         >
-          <Menu size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-5 md:h-5" />
+          <Menu size={20} className="xs:w-5 xs:h-5 sm:w-5 sm:h-5 md:w-5 md:h-5" />
         </button>
 
         {/* Undo Button */}
         <button
           onClick={handleUndo}
           disabled={!canUndo()}
-          className={`flex-shrink-0 w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
+          aria-label="Annuler"
+          className={`flex-shrink-0 w-11 h-11 xs:w-12 xs:h-12 sm:w-12 sm:h-12 md:w-12 md:h-12 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
             canUndo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
-          aria-label="Annuler"
-        >
-          <Undo2 size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-5 md:h-5" />
+          >
+          <Undo2 size={20} className="xs:w-5 xs:h-5 sm:w-5 sm:h-5 md:w-5 md:h-5" />
         </button>
 
         {/* Ball Selector with swipe */}
@@ -63,14 +63,14 @@ export function Toolbar({ onMenuOpen, getPosition }: ToolbarProps) {
         <button
           onClick={handleRedo}
           disabled={!canRedo()}
-          className={`flex-shrink-0 w-9 h-9 xs:w-10 xs:h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center rounded-lg border active:scale-90 transition-all ${
+          aria-label="Refaire"
+          className={`flex-shrink-0 w-11 h-11 xs:w-12 xs:h-12 sm:w-12 sm:h-12 md:w-12 md:h-12 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
             canRedo()
               ? 'bg-slate-800 border-slate-700 text-slate-200'
               : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
           }`}
-          aria-label="Refaire"
         >
-          <Redo2 size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-5 md:h-5" />
+          <Redo2 size={20} className="xs:w-5 xs:h-5 sm:w-5 sm:h-5 md:w-5 md:h-5" />
         </button>
       </div>
     </footer>

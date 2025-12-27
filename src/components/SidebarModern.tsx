@@ -191,39 +191,51 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
         </div>
       </div>
 
-      {/* Navigation tabs - 3 onglets équilibrés */}
-      <div className="flex border-b border-slate-800 flex-shrink-0">
+      {/* Navigation tabs - 3 onglets équilibrés avec standards d'accessibilité */}
+      <div className="flex border-b border-slate-800 flex-shrink-0" role="tablist">
         <button
           onClick={() => setActiveSection('exercises')}
-          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 transition-all ${
+          role="tab"
+          aria-selected={activeSection === 'exercises'}
+          aria-controls="exercises-panel"
+          tabIndex={activeSection === 'exercises' ? 0 : -1}
+          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 px-4 min-h-[48px] transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-inset ${
             activeSection === 'exercises'
               ? 'text-blue-400 bg-slate-800/50 border-b-2 border-blue-400'
               : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
           }`}
         >
-          <Dumbbell size={24} />
+          <Dumbbell size={24} aria-hidden="true" />
           <span className="text-sm font-semibold">Exercices</span>
         </button>
         <button
           onClick={() => setActiveSection('guides')}
-          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 transition-all ${
+          role="tab"
+          aria-selected={activeSection === 'guides'}
+          aria-controls="guides-panel"
+          tabIndex={activeSection === 'guides' ? 0 : -1}
+          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 px-4 min-h-[48px] transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-inset ${
             activeSection === 'guides'
               ? 'text-blue-400 bg-slate-800/50 border-b-2 border-blue-400'
               : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
           }`}
         >
-          <BookOpen size={24} />
+          <BookOpen size={24} aria-hidden="true" />
           <span className="text-sm font-semibold">Guides</span>
         </button>
         <button
           onClick={() => setActiveSection('settings')}
-          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 transition-all ${
+          role="tab"
+          aria-selected={activeSection === 'settings'}
+          aria-controls="settings-panel"
+          tabIndex={activeSection === 'settings' ? 0 : -1}
+          className={`flex-1 flex flex-col items-center justify-center gap-2 py-4 px-4 min-h-[48px] transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-inset ${
             activeSection === 'settings'
               ? 'text-blue-400 bg-slate-800/50 border-b-2 border-blue-400'
               : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/30'
           }`}
         >
-          <Settings size={24} />
+          <Settings size={24} aria-hidden="true" />
           <span className="text-sm font-semibold">Paramètres</span>
         </button>
       </div>
@@ -244,6 +256,9 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           {activeSection === 'exercises' && (
             <motion.div
               key="exercises"
+              id="exercises-panel"
+              role="tabpanel"
+              aria-labelledby="exercises-tab"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -257,6 +272,9 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           {activeSection === 'guides' && (
             <motion.div
               key="guides"
+              id="guides-panel"
+              role="tabpanel"
+              aria-labelledby="guides-tab"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -270,6 +288,9 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
           {activeSection === 'settings' && (
             <motion.div
               key="settings"
+              id="settings-panel"
+              role="tabpanel"
+              aria-labelledby="settings-tab"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -279,19 +300,21 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
               {/* Actions rapides */}
               <div className="mb-4">
                 <h3 className="text-base font-bold text-slate-200 mb-3">⚡ Actions rapides</h3>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <button
                     onClick={handleClear}
-                    className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 transition-all border border-red-500/50 text-red-400 font-medium"
+                    aria-label="Vider la table"
+                    className="w-full flex items-center justify-center gap-3 p-4 min-h-[48px] rounded-xl bg-red-500/20 hover:bg-red-500/30 transition-all border border-red-500/50 text-red-400 font-medium focus:outline-none focus:ring-2 focus:ring-red-500/50"
                   >
-                    <Trash2 size={18} />
+                    <Trash2 size={20} className="flex-shrink-0" />
                     <span>Vider la table</span>
                   </button>
                   <button
                     onClick={() => handleScreenshot(true)}
-                    className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 transition-all border border-blue-500/50 text-blue-400 font-medium"
+                    aria-label="Partager la table"
+                    className="w-full flex items-center justify-center gap-3 p-4 min-h-[48px] rounded-xl bg-blue-500/20 hover:bg-blue-500/30 transition-all border border-blue-500/50 text-blue-400 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                   >
-                    <Share2 size={18} />
+                    <Share2 size={20} className="flex-shrink-0" />
                     <span>Partager</span>
                   </button>
                 </div>
@@ -315,7 +338,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                           toggle3D();
                           if (hapticEnabled) vibrate(5);
                         }}
-                        className={`w-14 h-8 rounded-full transition-colors ${
+                        aria-label={is3D ? "Désactiver le mode 3D" : "Activer le mode 3D"}
+                        aria-checked={is3D}
+                        role="switch"
+                        className={`w-14 h-8 min-h-[32px] rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
                           is3D ? 'bg-blue-500' : 'bg-slate-700'
                         }`}
                       >
@@ -342,7 +368,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                           toggleGuides();
                           if (hapticEnabled) vibrate(5);
                         }}
-                        className={`w-14 h-8 rounded-full transition-colors ${
+                        aria-label={showGuides ? "Désactiver les guides" : "Activer les guides"}
+                        aria-checked={showGuides}
+                        role="switch"
+                        className={`w-14 h-8 min-h-[32px] rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-green-500/50 ${
                           showGuides ? 'bg-green-500' : 'bg-slate-700'
                         }`}
                       >
@@ -369,7 +398,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                           toggleHaptic();
                           if (hapticEnabled) vibrate(5);
                         }}
-                        className={`w-14 h-8 rounded-full transition-colors ${
+                        aria-label={hapticEnabled ? "Désactiver les vibrations" : "Activer les vibrations"}
+                        aria-checked={hapticEnabled}
+                        role="switch"
+                        className={`w-14 h-8 min-h-[32px] rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500/50 ${
                           hapticEnabled ? 'bg-purple-500' : 'bg-slate-700'
                         }`}
                       >
@@ -429,9 +461,10 @@ export function SidebarModern({ isOpen, onClose, onScreenshot }: SidebarProps) {
                       </p>
                       <button
                         onClick={handleInstallPWA}
-                        className="w-full flex items-center justify-center gap-2 p-3 rounded-lg bg-green-500/20 hover:bg-green-500/30 transition-all border border-green-500/50 text-green-400 font-medium"
+                        aria-label="Installer l'application PoolStory"
+                        className="w-full flex items-center justify-center gap-3 p-4 min-h-[48px] rounded-lg bg-green-500/20 hover:bg-green-500/30 transition-all border border-green-500/50 text-green-400 font-medium focus:outline-none focus:ring-2 focus:ring-green-500/50"
                       >
-                        <Download size={18} />
+                        <Download size={20} className="flex-shrink-0" />
                         <span>Télécharger l'app</span>
                       </button>
                     </div>
