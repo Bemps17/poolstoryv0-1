@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download, Upload, Target, Trophy, Star, Clock, ChevronDown } from 'lucide-react';
-import { useBallsStore } from '../stores/useBallsStore';
+import { usePositionsStore } from '../stores/usePositionsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useFavoritesStore } from '../stores/useFavoritesStore';
 import { vibrate } from '../utils/helpers';
@@ -31,7 +31,6 @@ interface UnifiedConfig {
 }
 
 export function UnifiedTraining() {
-  const { setBalls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const { addToRecent } = useFavoritesStore();
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -63,7 +62,8 @@ export function UnifiedTraining() {
   // Charger une configuration
   const loadConfig = (config: UnifiedConfig) => {
     if (hapticEnabled) vibrate(5);
-    setBalls(config.balls);
+    // Detach from any saved position so "Enregistrer" can't overwrite it
+    usePositionsStore.getState().openExercise(config.balls);
     // Ajouter aux exercices récents
     addToRecent({
       id: config.id,

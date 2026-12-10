@@ -1,14 +1,20 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as NativeApp } from '@capacitor/app';
 import { SidebarModern, FullscreenToolbar } from './components';
 import { TableScreen } from './components/table/TableScreen';
+import { LibraryScreen } from './components/library/LibraryScreen';
 import type { CanvasHandle } from './components/Canvas';
 import { useTheme } from './hooks';
+import { useBackHandler, handleBack } from './hooks/useBackHandler';
 import { useSettingsStore } from './stores/useSettingsStore';
+import { useNavStore } from './stores/useNavStore';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
   const { discipline, setDiscipline } = useSettingsStore();
+  const screen = useNavStore((s) => s.screen);
 
   // Automatic theme detection (only when enabled in settings)
   useTheme();
@@ -22,15 +28,41 @@ function App() {
     }
   }, [discipline, setDiscipline]);
 
+  // Android back button: close the topmost sheet/menu, else go back, else leave the app
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const sub = NativeApp.addListener('backButton', () => {
+      if (!handleBack()) void NativeApp.exitApp();
+    });
+    return () => {
+      void sub.then((s) => s.remove());
+    };
+  }, []);
+
+  // Close the side menu when switching screens
+  const [prevScreen, setPrevScreen] = useState(screen);
+  if (prevScreen !== screen) {
+    setPrevScreen(screen);
+    setMenuOpen(false);
+  }
+
+  useBackHandler(menuOpen, () => setMenuOpen(false));
+
   const handleScreenshot = useCallback((share?: boolean) => {
     void canvasRef.current?.takeScreenshot(share);
   }, []);
 
+  const openSettings = () => setMenuOpen(true);
+
   return (
     <>
-      <TableScreen canvasRef={canvasRef} onMenuOpen={() => setMenuOpen(true)} />
+      {screen === 'library' ? (
+        <LibraryScreen onOpenSettings={openSettings} />
+      ) : (
+        <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />
+      )}
 
-      {/* Side menu: exercises, favourites, guides, settings */}
+      {/* Side menu: settings, guides, legacy exercise lists */}
       {menuOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
@@ -41,11 +73,13 @@ function App() {
       <SidebarModern isOpen={menuOpen} onClose={() => setMenuOpen(false)} onScreenshot={handleScreenshot} />
 
       {/* Floating toolbar shown in browser fullscreen mode */}
-      <FullscreenToolbar
-        onScreenshot={handleScreenshot}
-        onToggleSidebar={() => setMenuOpen(!menuOpen)}
-        showSidebar={menuOpen}
-      />
+      {screen === 'table' && (
+        <FullscreenToolbar
+          onScreenshot={handleScreenshot}
+          onToggleSidebar={() => setMenuOpen(!menuOpen)}
+          showSidebar={menuOpen}
+        />
+      )}
     </>
   );
 }

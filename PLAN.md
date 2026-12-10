@@ -16,9 +16,9 @@ Chaque jalon se termine par : lint et build verts, APK compilé par la CI, test 
 - [x] Premier APK compilé et installé sur téléphone : l'app démarre, la table s'affiche, on place des billes
 - [ ] Icône et écran de démarrage PoolStory à la place de ceux de Capacitor, avec `@capacitor/assets` depuis `public/icon.svg` (developpeur)
 - [x] Supprimer le code mort : anciennes sidebars, `Toolbar`, `BallSelector`, `AdvancedTraining`, dossier `mobile/`
-- [ ] Bouton retour Android : ferme la feuille ou la modale ouverte avant de quitter l'app (`@capacitor/app`) (developpeur)
+- [x] Bouton retour Android : ferme la feuille ou la modale ouverte avant de quitter l'app (`@capacitor/app`) (developpeur)
 - [ ] Charger la vue 3D à la demande (`React.lazy`) pour alléger le démarrage (developpeur)
-- [ ] Installer Vitest, avec un premier test sur `useBallsStore` (undo/redo) et sur les conversions de coordonnées (developpeur)
+- [x] Installer Vitest, avec un premier test sur `useBallsStore` (undo/redo) et sur les conversions de coordonnées (developpeur)
 
 ## R — Refonte graphique
 
@@ -28,20 +28,20 @@ Maquettes : https://claude.ai/artifact/WuA4VSj9NLakAsuGSnyxxB
 - [x] Écran Table : table sur toute la hauteur en portrait, colonne d'outils en paysage, bac de billes avec compteurs
 - [x] Bug : table invisible en paysage (la barre d'outils prenait toute la ligne)
 - [x] Bug : aucun padding Tailwind ne s'appliquait (`* { padding: 0 }` hors layer)
-- [ ] Bibliothèque en écran d'accueil, à la place du menu latéral (avec J1)
-- [ ] Mode Dessin (avec J1), écran Débrief (avec J2), écran Exercice (avec J3), chacun d'après sa maquette
+- [x] Bibliothèque en écran d'accueil, à la place du menu latéral (avec J1)
+- [~] Mode Dessin (fait avec J1), écran Débrief (avec J2), écran Exercice (avec J3), chacun d'après sa maquette
 - [ ] Relecture visuelle sur téléphone (testeur-mobile)
 
 ## J1 — Positions et annotations
 
 But : enregistrer une position de jeu et l'annoter comme on le ferait au tableau.
 
-- [ ] Concevoir le modèle de données : `Position`, `Annotation`, store `usePositionsStore` versionné (architecte)
-- [ ] Bibliothèque de positions : enregistrer la table courante sous un nom, la recharger, la renommer, la dupliquer, la supprimer (developpeur)
-- [ ] Calque d'annotations au-dessus de la table : flèche (trajectoire de la blanche ou de la bille jouée), ligne, cercle (zone de placement), bille fantôme, texte court. Coordonnées normalisées, annuler/refaire (developpeur)
-- [ ] Mode « dessin » ou « billes » clairement séparé sur mobile, pour qu'un geste ne déplace pas une bille par erreur (developpeur)
-- [ ] Note de texte libre attachée à la position (developpeur)
-- [ ] Relecture du jalon (relecteur), parcours mobile (testeur-mobile)
+- [x] Concevoir le modèle de données : `Position`, `Annotation`, store `usePositionsStore` versionné (architecte)
+- [x] Bibliothèque de positions : enregistrer la table courante sous un nom, la recharger, la renommer, la dupliquer, la supprimer (developpeur)
+- [x] Calque d'annotations au-dessus de la table : flèche (trajectoire de la blanche ou de la bille jouée), ligne, cercle (zone de placement), bille fantôme, texte court. Coordonnées normalisées, annuler/refaire (developpeur)
+- [x] Mode « dessin » ou « billes » clairement séparé sur mobile, pour qu'un geste ne déplace pas une bille par erreur (developpeur)
+- [x] Note de texte libre attachée à la position (developpeur)
+- [~] Relecture du jalon (relecteur), parcours mobile (testeur-mobile) : parcours Playwright fait, relecture sur téléphone à faire
 
 Fait quand : je recrée une position vue en match en moins d'une minute, je l'annote et je la retrouve après avoir relancé l'app.
 

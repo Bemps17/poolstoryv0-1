@@ -46,14 +46,17 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # TableScreen + menu latéral (SidebarModern) + barre plein écran
-  components/table/    # écran Table : TableScreen (portrait/paysage), BallTray
+  App.tsx              # bascule Bibliothèque / Table (useNavStore), menu réglages, bouton retour Android
+  components/table/    # écran Table : TableScreen (portrait/paysage), BallTray, DrawTools
+  components/library/  # écran d'accueil : LibraryScreen, MiniTable, feuilles de position
+  components/ui/       # Sheet (feuille du bas, gère Échap et le bouton retour)
   components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D, SidebarModern = menu
   config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES, presets
   data/                # exercices intégrés (trainingConfigs, advancedTrainingConfigs)
-  hooks/               # useCanvas, useDragBall, useAutoSave, useSwipeGesture…
+  hooks/               # useCanvas, useDragBall, useAnnotationInput, useBackHandler…
   rules/               # règles et rack de l'Ultimate Pool
-  stores/              # Zustand : useBallsStore (billes + undo/redo), useSettingsStore, useFavoritesStore
+  stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),
+                       #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore
   types/index.ts       # types partagés (Ball, SavedTable…)
   utils/               # canvas.ts (dessin), physics.ts, helpers.ts
 ```
@@ -75,7 +78,8 @@ Maquettes de référence : https://claude.ai/artifact/WuA4VSj9NLakAsuGSnyxxB (6 
 - Polices embarquées via `@fontsource-variable` (l'app doit marcher hors ligne) : pas de Google Fonts.
 - Portrait et paysage avec les variantes Tailwind `portrait:` / `landscape:`, pas avec les breakpoints `sm:` (un téléphone en paysage dépasse 640 px).
 - Ne jamais redéclarer `* { margin: 0; padding: 0 }` hors d'un `@layer` : la règle écrase toutes les classes `p-*` de Tailwind 4.
-- `SidebarModern` garde l'ancien style : il sera remplacé par la bibliothèque (J1).
+- `SidebarModern` garde l'ancien style : il ne sert plus qu'aux réglages et aux guides, ouvert depuis le bouton réglages.
+- Bouton retour Android : tout ce qui s'ouvre (feuille, menu, écran) s'enregistre avec `useBackHandler` ; `App.tsx` relie le bouton natif à `handleBack()`.
 
 ## Conventions
 

@@ -1,22 +1,25 @@
-import type { RefObject } from 'react';
-import { Menu, Undo2, Redo2, Share2, Maximize2, Minimize2, Circle, PenLine } from 'lucide-react';
+import { useEffect, useState, type RefObject } from 'react';
+import { ChevronLeft, Undo2, Redo2, Share2, Circle, PenLine, SlidersHorizontal, Check } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { BallTray } from './BallTray';
 import { DrawTools, TextAnnotationSheet } from './DrawTools';
+import { PositionDetailsSheet } from '../library/PositionSheets';
 import { useEditorStore } from '../../stores/useEditorStore';
+import { useNavStore } from '../../stores/useNavStore';
+import { usePositionsStore, useIsDirty } from '../../stores/usePositionsStore';
 import { DISCIPLINES, type BallColor } from '../../config/constants';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useBallsStore } from '../../stores/useBallsStore';
-import { useFullscreen } from '../../hooks/useFullscreen';
+import { useBackHandler } from '../../hooks/useBackHandler';
 import { vibrate } from '../../utils/helpers';
 
 interface TableScreenProps {
   canvasRef: RefObject<CanvasHandle | null>;
-  onMenuOpen: () => void;
+  onOpenSettings: () => void;
 }
 
-/** Nearest free spot to the centre (normalized 0-1 coords), so new balls don't stack. */
+/** Nearest free spot to the centre (table frame), so new balls don't stack. */
 function findFreeSpot(balls: { x: number; y: number }[]): { x: number; y: number } {
   const minGap = 0.07;
   for (let ring = 0; ring < 8; ring++) {
@@ -42,13 +45,27 @@ const landscapeIconButton = `hidden landscape:flex ${iconButtonBase}`;
  * Table editor. Portrait: header, table, controls at the bottom.
  * Landscape: table on the left, controls in a column on the right.
  */
-export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
+export function TableScreen({ canvasRef, onOpenSettings }: TableScreenProps) {
   const { discipline, is3D, hapticEnabled } = useSettingsStore();
   const balls = useBallsStore((s) => s.balls);
   const { addBall, undo, redo, canUndo, canRedo } = useBallsStore();
-  const { isFullscreen, isSupported: fullscreenSupported, toggle: toggleFullscreen } = useFullscreen();
   const mode = useEditorStore((s) => s.mode);
   const setMode = useEditorStore((s) => s.setMode);
+  const go = useNavStore((s) => s.go);
+  const current = usePositionsStore((s) => s.positions.find((p) => p.id === s.currentId));
+  const saveCurrent = usePositionsStore((s) => s.saveCurrent);
+  const dirty = useIsDirty();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+
+  const back = () => go('library');
+  useBackHandler(true, back);
+
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = setTimeout(() => setJustSaved(false), 1600);
+    return () => clearTimeout(t);
+  }, [justSaved]);
 
   const buzz = (ms: number) => {
     if (hapticEnabled) vibrate(ms);
@@ -65,20 +82,54 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
     void canvasRef.current?.takeScreenshot(true);
   };
 
+  const handleSave = () => {
+    buzz(8);
+    if (current) {
+      saveCurrent();
+      setJustSaved(true);
+    } else {
+      setDetailsOpen(true);
+    }
+  };
+
   const ballCount = balls.length;
-  const subtitle = `${DISCIPLINES[discipline].name} · ${ballCount} bille${ballCount > 1 ? 's' : ''}`;
+  const title = current?.name ?? 'Nouvelle position';
+  const subtitle = `${DISCIPLINES[discipline].name} · ${ballCount} bille${ballCount > 1 ? 's' : ''}${
+    current && dirty ? ' · modifiée' : ''
+  }`;
+  const saveLabel = justSaved ? 'Enregistré' : 'Enregistrer';
+
+  const saveButton = (extra: string) => (
+    <button
+      type="button"
+      onClick={handleSave}
+      disabled={(!dirty && !!current) || (!current && ballCount === 0 && !dirty)}
+      className={`h-11 items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-accent-ink transition-transform active:scale-95 disabled:opacity-40 ${extra}`}
+    >
+      {justSaved && <Check size={18} aria-hidden="true" />}
+      {saveLabel}
+    </button>
+  );
 
   return (
     <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] font-sans text-ink landscape:flex-row landscape:pl-[env(safe-area-inset-left)] landscape:pr-[env(safe-area-inset-right)]">
       {/* Header (portrait only; in landscape it moves into the side column) */}
       <header className="flex h-14 shrink-0 items-center gap-2 px-4 pt-3 landscape:hidden">
-        <button type="button" onClick={onMenuOpen} aria-label="Ouvrir le menu" className={iconButton}>
-          <Menu size={22} />
+        <button type="button" onClick={back} aria-label="Retour à la bibliothèque" className={iconButton}>
+          <ChevronLeft size={24} />
         </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-[17px] font-semibold leading-tight">Table libre</h1>
-          <p className="text-xs text-muted">{subtitle}</p>
-        </div>
+        <button
+          type="button"
+          onClick={() => setDetailsOpen(true)}
+          className="min-w-0 flex-1 rounded-xl px-1 text-left"
+          aria-label={`${title} : modifier le nom et la note`}
+        >
+          <h1 className="truncate font-display text-[17px] font-semibold leading-tight">{title}</h1>
+          <p className="truncate text-xs text-muted">{subtitle}</p>
+        </button>
+        <button type="button" onClick={onOpenSettings} aria-label="Réglages de la table" className={iconButton}>
+          <SlidersHorizontal size={20} />
+        </button>
       </header>
 
       {/* Table */}
@@ -123,13 +174,8 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
         {mode === 'draw' ? <DrawTools /> : <BallTray onAddBall={handleAddBall} />}
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onMenuOpen}
-            aria-label="Ouvrir le menu"
-            className={landscapeIconButton}
-          >
-            <Menu size={20} />
+          <button type="button" onClick={back} aria-label="Retour à la bibliothèque" className={landscapeIconButton}>
+            <ChevronLeft size={22} />
           </button>
           <button
             type="button"
@@ -155,41 +201,34 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
           >
             <Redo2 size={22} />
           </button>
-          {fullscreenSupported && (
-            <button
-              type="button"
-              onClick={() => {
-                buzz(5);
-                void toggleFullscreen();
-              }}
-              aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
-              className={`${iconButton} landscape:hidden`}
-            >
-              {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
-            </button>
-          )}
           <button
             type="button"
             onClick={handleShare}
             disabled={is3D || ballCount === 0}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-accent-ink transition-transform active:scale-95 disabled:opacity-40 landscape:hidden"
+            aria-label="Partager l'image de la table"
+            className={`${iconButton} landscape:hidden`}
           >
-            <Share2 size={18} aria-hidden="true" />
-            Partager
+            <Share2 size={20} />
           </button>
+          {saveButton('flex flex-1 landscape:hidden')}
         </div>
 
-        <button
-          type="button"
-          onClick={handleShare}
-          disabled={is3D || ballCount === 0}
-          className="hidden h-11 items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-accent-ink transition-transform active:scale-95 disabled:opacity-40 landscape:flex"
-        >
-          <Share2 size={18} aria-hidden="true" />
-          Partager
-        </button>
+        <div className="hidden gap-2 landscape:flex">
+          <button
+            type="button"
+            onClick={handleShare}
+            disabled={is3D || ballCount === 0}
+            aria-label="Partager l'image de la table"
+            className={iconButton}
+          >
+            <Share2 size={18} />
+          </button>
+          {saveButton('flex flex-[2]')}
+        </div>
       </section>
+
       <TextAnnotationSheet />
+      <PositionDetailsSheet open={detailsOpen} onClose={() => setDetailsOpen(false)} onSaved={() => setJustSaved(true)} />
     </div>
   );
 }

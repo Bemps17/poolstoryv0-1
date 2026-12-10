@@ -1,13 +1,14 @@
 import { Download, Upload, Target, Zap, Trophy, Activity, Grid3X3, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { useBallsStore } from '../stores/useBallsStore';
+import { usePositionsStore } from '../stores/usePositionsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
 import { TRAINING_CONFIGS, CONFIG_CATEGORIES, DIFFICULTY_COLORS, type TrainingConfig } from '../data/trainingConfigs';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function TrainingConfigs() {
-  const { balls, setBalls } = useBallsStore();
+  const { balls } = useBallsStore();
   const { hapticEnabled } = useSettingsStore();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [savedConfigs, setSavedConfigs] = useState<TrainingConfig[]>([]);
@@ -37,7 +38,8 @@ export function TrainingConfigs() {
   // Charger une configuration
   const loadConfig = (config: TrainingConfig) => {
     if (hapticEnabled) vibrate(5);
-    setBalls(config.balls);
+    // Detach from any saved position so "Enregistrer" can't overwrite it
+    usePositionsStore.getState().openExercise(config.balls);
   };
 
   // Sauvegarder la configuration actuelle

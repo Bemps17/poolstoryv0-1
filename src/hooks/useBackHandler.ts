@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Android back button. Components register a handler while they are "open"
  * (a sheet, a screen); the most recent one handles the press. When none is
- * registered, the app exits. Wired to Capacitor in initBackButton().
+ * registered, the app exits. Wired to the Capacitor backButton event in App.tsx.
  */
 const stack: { current: () => void }[] = [];
 
