@@ -22,6 +22,8 @@ Android : **Capacitor** (`capacitor.config.ts`, dossier `android/`, appId `com.p
 
 ## Commandes
 
+**Node 24 obligatoire** (exigé par le CLI Capacitor 9). Dans les sessions cloud : `export PATH=/opt/node24/bin:$PATH`.
+
 ```bash
 npm ci
 npm run dev            # serveur de dev
