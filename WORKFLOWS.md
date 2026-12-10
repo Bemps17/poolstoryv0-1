@@ -1,3 +1,5 @@
+> **Archive** : ce document décrit l'ancienne vision (Firebase, multijoueur). Le plan actuel est dans `PLAN.md`, les consignes dans `CLAUDE.md`.
+
 # PoolStory – Workflows (Windsurf + Firebase CLI + MCP)
 
 ## 1) Setup & Tooling

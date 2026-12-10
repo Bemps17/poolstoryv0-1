@@ -1,3 +1,5 @@
+> **Archive** : ce document décrit l'ancienne vision (Firebase, multijoueur). Le plan actuel est dans `PLAN.md`, les consignes dans `CLAUDE.md`.
+
 # 🎱 PoolStory – Roadmap PWA (Ultimate Pool Reconstructor Pro)
 
 <!-- markdownlint-disable MD060 -->

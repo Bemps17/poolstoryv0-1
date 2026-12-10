@@ -1,0 +1,94 @@
+# PoolStory — instructions pour Claude
+
+## Le produit
+
+Application Android (APK) pour **montrer des positions de billard afin de débriefer un match**, et **créer des exercices** à partir de ces positions.
+
+- Utilisateur : un joueur (et ses proches) qui installe l'APK à la main. Pas de Play Store.
+- Discipline principale : **Ultimate Pool** (8-ball anglais, table Rasson Apollo). `App.tsx` force cette discipline au démarrage.
+- Tout fonctionne **hors ligne, en local**. Pas de compte, pas de serveur.
+
+Le plan de travail est dans **`PLAN.md`**. C'est la source de vérité pour savoir quoi faire ensuite.
+
+### Hors périmètre (ne pas développer sans demande explicite)
+
+Firebase (auth, Firestore, Storage), multijoueur, leaderboards, Play Store, réécriture native.
+`ROADMAP.md`, `RULES.md`, `WORKFLOWS.md` et `.windsurf/` décrivent l'ancienne vision centrée sur Firebase : ce sont des archives, pas des consignes. En cas de conflit, ce fichier et `PLAN.md` l'emportent.
+
+## Stack
+
+React 19, TypeScript strict, Vite (rolldown-vite), Tailwind 4, Zustand 5 (persisté en localStorage), Three.js (`@react-three/fiber`) pour la vue 3D, Framer Motion, Lucide.
+Android : **Capacitor** (`capacitor.config.ts`, dossier `android/`, appId `com.poolstory.app`). Plugins : `@capacitor/share`, `@capacitor/filesystem`.
+
+## Commandes
+
+```bash
+npm ci
+npm run dev            # serveur de dev
+npm run lint           # doit finir à 0 erreur (des warnings existent)
+npx tsc -b             # typage
+npm run build          # tsc + vite build -> dist/
+npm run android:sync   # build + copie dans android/
+```
+
+Avant tout commit : `npm run lint && npm run build` doivent passer.
+
+### APK
+
+Le SDK Android **n'est pas disponible** dans les sessions cloud (`dl.google.com` bloqué). Ne pas essayer de lancer `gradlew` ici.
+L'APK est compilé par GitHub Actions (`.github/workflows/android-apk.yml`) à chaque push sur `master` ou `claude/**`. Artefact : `poolstory-debug-apk`.
+Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-apk.yml/runs?per_page=1`.
+
+## Architecture
+
+```
+src/
+  App.tsx              # layout : mobile (< 640px) vs desktop, Canvas 2D ou 3D
+  components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D
+  components/mobile/   # vue mobile (MobileTraining, BottomSheet, DisciplineSheet…)
+  config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES, presets
+  data/                # exercices intégrés (trainingConfigs, advancedTrainingConfigs)
+  hooks/               # useCanvas, useDragBall, useAutoSave, useSwipeGesture…
+  rules/               # règles et rack de l'Ultimate Pool
+  stores/              # Zustand : useBallsStore (billes + undo/redo), useSettingsStore, useFavoritesStore
+  types/index.ts       # types partagés (Ball, SavedTable…)
+  utils/               # canvas.ts (dessin), physics.ts, helpers.ts
+```
+
+### Invariants
+
+- **Coordonnées des billes normalisées (0–1)** sur la surface de jeu. Toujours convertir via les helpers de `utils/canvas.ts` / `useCanvas`, jamais en pixels dans les stores. Une donnée sauvegardée doit s'afficher pareil sur tous les écrans.
+- Les dimensions physiques viennent de `DISCIPLINES` dans `config/constants.ts` : ne pas les dupliquer.
+- Tout état durable passe par un store Zustand avec `persist`, avec un `name` unique préfixé `poolstory-`. Si un format persisté change, ajouter `version` + `migrate` : les données des utilisateurs ne doivent jamais être perdues.
+- Mobile d'abord : cibles tactiles ≥ 44px, `100dvh`, zones sûres (`env(safe-area-inset-*)`), pas de hover obligatoire.
+- Le contexte canvas est mutable par nature : la règle `react-hooks/immutability` est désactivée ligne par ligne dans `TrainingGuides.tsx`, avec justification. Ne pas généraliser la désactivation.
+- Pas de secrets dans le dépôt : **le dépôt est public**.
+
+### Code mort connu
+
+Non importés nulle part : `Sidebar.tsx`, `SidebarCompact.tsx`, `AdvancedTraining.tsx`, `mobile/MobileLayout.tsx`, `mobile/MobileToolbar.tsx`. Leur suppression est planifiée (PLAN.md, J0). Ne pas les modifier.
+
+## Conventions
+
+- Textes de l'interface en **français** ; code, noms de variables et commits en anglais.
+- Commits : Conventional Commits avec portée (`feat(debrief): …`, `fix(canvas): …`, `chore(android): …`).
+- Branche de travail : `claude/charming-maxwell-asw39x` (ou celle indiquée par la session). Pas de push sur `master` sans accord.
+- Un jalon = une suite de petits commits qui compilent chacun.
+
+## Organisation des modèles et des agents
+
+La session principale **orchestre** : elle lit `PLAN.md`, découpe, délègue, intègre et parle à l'utilisateur. Les agents sont dans `.claude/agents/`.
+
+| Agent | Modèle | Rôle | Quand l'appeler |
+|---|---|---|---|
+| `architecte` | opus | Conçoit un jalon : modèle de données, fichiers touchés, découpage en tâches. Lecture seule. | Au début de chaque jalon, ou avant une décision structurante. |
+| `developpeur` | sonnet | Implémente **une** tâche bien définie, lint et build compris. | Pour chaque tâche du plan. Plusieurs en parallèle si les fichiers ne se chevauchent pas. |
+| `verificateur` | haiku | Lance lint, typage, build, `cap sync`, et résume les erreurs. Ne corrige rien. | Après chaque implémentation, et avant chaque commit. |
+| `relecteur` | opus | Relit le diff : bugs, coordonnées, persistance, régressions mobiles. Lecture seule. | Avant de clore une tâche non triviale ou un jalon. |
+| `testeur-mobile` | sonnet | Lance l'app dans Playwright en viewport téléphone, exécute les parcours, capture des écrans. | À la fin d'un jalon qui touche l'interface. |
+
+Principes :
+- **Opus pour décider et relire, Sonnet pour produire, Haiku pour exécuter et résumer.** On ne paie pas Opus pour lancer `npm run build`.
+- Chaque délégation précise : la tâche du plan, les fichiers concernés, le critère de fin. Un agent ne reçoit jamais « continue le plan ».
+- Les agents ne committent pas, ne poussent pas : c'est la session principale qui intègre.
+- Ne lancer des agents que si la tâche le justifie ; une modification de quelques lignes se fait directement.

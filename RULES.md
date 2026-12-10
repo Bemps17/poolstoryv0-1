@@ -1,3 +1,5 @@
+> **Archive** : ce document décrit l'ancienne vision (Firebase, multijoueur). Le plan actuel est dans `PLAN.md`, les consignes dans `CLAUDE.md`.
+
 # PoolStory – Règles projet
 
 ## Principes généraux

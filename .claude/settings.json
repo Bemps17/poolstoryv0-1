@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(npm run dev)",
+      "Bash(npm run android:sync)",
+      "Bash(npm ci)",
+      "Bash(npx tsc -b)",
+      "Bash(npx cap sync android)",
+      "Bash(npx vite preview:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(firebase deploy:*)"
+    ]
+  }
+}
