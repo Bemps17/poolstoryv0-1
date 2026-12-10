@@ -63,6 +63,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
     
     const context = ctx;
     context.save();
+    // eslint-disable-next-line react-hooks/immutability -- le contexte canvas est un objet impératif, mutable par conception
     context.strokeStyle = '#00a2ff';
     context.lineWidth = 2;
     context.setLineDash([10, 5]);
@@ -105,6 +106,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
     
     const context = ctx;
     context.save();
+    // eslint-disable-next-line react-hooks/immutability -- le contexte canvas est un objet impératif, mutable par conception
     context.globalAlpha = 0.5;
     context.strokeStyle = '#00a2ff';
     context.lineWidth = 2;
@@ -166,6 +168,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
 
     const context = ctx;
     context.save();
+    // eslint-disable-next-line react-hooks/immutability -- le contexte canvas est un objet impératif, mutable par conception
     context.strokeStyle = '#64748b';
     context.lineWidth = 1;
     context.font = '10px monospace';
@@ -212,6 +215,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
 
     const context = ctx;
     context.save();
+    // eslint-disable-next-line react-hooks/immutability -- le contexte canvas est un objet impératif, mutable par conception
     context.strokeStyle = '#10b981';
     context.lineWidth = 1;
     context.font = '10px monospace';

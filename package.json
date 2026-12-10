@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "android:sync": "npm run build && cap sync android",
     "generate:icons": "node scripts/generate-icons.js",
     "firebase:emulators": "firebase emulators:start --import=./emulator-data --export-on-exit",
     "firebase:deploy": "npm run build && firebase deploy",
@@ -17,6 +18,9 @@
     "validate:rules": "firebase firestore:rules:validate"
   },
   "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.2",
     "firebase": "^12.7.0",
@@ -28,6 +32,8 @@
     "zustand": "^5.0.9"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^9.39.1",
     "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^24.10.1",

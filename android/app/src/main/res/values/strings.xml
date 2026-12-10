@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PoolStory</string>
+    <string name="title_activity_main">PoolStory</string>
+    <string name="package_name">com.poolstory.app</string>
+    <string name="custom_url_scheme">com.poolstory.app</string>
+</resources>
