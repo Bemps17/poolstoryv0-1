@@ -1,5 +1,7 @@
 import { useRef, useEffect, useCallback } from 'react';
 import { getMetrics, drawTable, drawAllBalls } from '../utils/canvas';
+import { drawAnnotations } from '../utils/annotations';
+import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { DISCIPLINES } from '../config/constants';
@@ -8,9 +10,13 @@ import type { CanvasMetrics } from '../types';
 export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const metricsRef = useRef<CanvasMetrics | null>(null);
+  // The table (felt texture, rails, pockets) only changes with size/theme/discipline:
+  // render it once into an offscreen canvas instead of on every pointer move.
+  const backgroundRef = useRef<{ key: string; canvas: HTMLCanvasElement } | null>(null);
 
   const { discipline, theme, showGuides } = useSettingsStore();
-  const { balls } = useBallsStore();
+  const { balls, annotations } = useBallsStore();
+  const draft = useEditorStore((s) => s.draft);
 
   const calculateDimensions = useCallback(() => {
     if (!wrapperRef.current || !canvasRef.current) return;
@@ -57,18 +63,31 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const metrics = getMetrics(canvas, discipline);
     metricsRef.current = metrics;
 
-    drawTable(ctx, metrics, discipline, theme, showGuides);
-    
+    const key = `${canvas.width}x${canvas.height}|${discipline}|${theme}|${showGuides}`;
+    if (backgroundRef.current?.key !== key) {
+      const bg = document.createElement('canvas');
+      bg.width = canvas.width;
+      bg.height = canvas.height;
+      const bgCtx = bg.getContext('2d', { willReadFrequently: true });
+      if (!bgCtx) return;
+      drawTable(bgCtx, metrics, discipline, theme, showGuides);
+      backgroundRef.current = { key, canvas: bg };
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(backgroundRef.current.canvas, 0, 0);
+
     // Use English Pool ball rendering for ultimatePool discipline
     const isEnglishPool = discipline === 'ultimatePool';
     drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool, metrics);
-  }, [discipline, theme, showGuides, balls]);
+    drawAnnotations(ctx, annotations, draft, metrics);
+  }, [discipline, theme, showGuides, balls, annotations, draft]);
 
   useEffect(() => {
     calculateDimensions();

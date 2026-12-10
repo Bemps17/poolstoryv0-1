@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect, forwardRef, useImperativeHandle } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useCanvas, useDragBall } from '../hooks';
+import { useAnnotationInput } from '../hooks/useAnnotationInput';
+import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { TrainingGuides } from './TrainingGuides';
 
@@ -31,6 +33,8 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     handleDeleteBall,
     handleCloseContextMenu,
   } = useDragBall(canvasRef, metricsRef);
+  const drawInput = useAnnotationInput(canvasRef, metricsRef);
+  const isDrawMode = useEditorStore((s) => s.mode === 'draw');
   
   // Zoom state (pinch or wheel)
   const [scale, setScale] = useState(1);
@@ -188,11 +192,13 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
       >
         <canvas
           ref={canvasRef}
-          className="rounded-lg shadow-2xl touch-none cursor-move bg-black"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
+          aria-label={isDrawMode ? 'Table : mode dessin' : 'Table : mode billes'}
+          className={`rounded-lg shadow-2xl touch-none bg-black ${isDrawMode ? 'cursor-crosshair' : 'cursor-move'}`}
+          onPointerDown={isDrawMode ? drawInput.handlePointerDown : handlePointerDown}
+          onPointerMove={isDrawMode ? drawInput.handlePointerMove : handlePointerMove}
+          onPointerUp={isDrawMode ? drawInput.handlePointerUp : handlePointerUp}
+          onPointerCancel={isDrawMode ? drawInput.handlePointerCancel : handlePointerUp}
+          onPointerLeave={isDrawMode ? undefined : handlePointerUp}
         />
 
         {/* Skeleton loader */}

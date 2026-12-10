@@ -3,6 +3,8 @@ import { Menu, Undo2, Redo2, Share2, Maximize2, Minimize2, Circle, PenLine } fro
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { BallTray } from './BallTray';
+import { DrawTools, TextAnnotationSheet } from './DrawTools';
+import { useEditorStore } from '../../stores/useEditorStore';
 import { DISCIPLINES, type BallColor } from '../../config/constants';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useBallsStore } from '../../stores/useBallsStore';
@@ -45,6 +47,8 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
   const balls = useBallsStore((s) => s.balls);
   const { addBall, undo, redo, canUndo, canRedo } = useBallsStore();
   const { isFullscreen, isSupported: fullscreenSupported, toggle: toggleFullscreen } = useFullscreen();
+  const mode = useEditorStore((s) => s.mode);
+  const setMode = useEditorStore((s) => s.setMode);
 
   const buzz = (ms: number) => {
     if (hapticEnabled) vibrate(ms);
@@ -92,27 +96,31 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
           aria-label="Mode d'édition"
           className="grid grid-cols-2 gap-1 rounded-2xl bg-surface p-1 landscape:grid-cols-1"
         >
-          <button
-            type="button"
-            aria-pressed="true"
-            className="flex h-10 items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-semibold text-accent-ink landscape:h-9 landscape:text-sm"
-          >
-            <Circle size={16} aria-hidden="true" />
-            Billes
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            disabled
-            title="Les annotations arrivent bientôt"
-            className="flex h-10 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold text-faint landscape:h-9 landscape:text-sm"
-          >
-            <PenLine size={16} aria-hidden="true" />
-            Dessin
-          </button>
+          {(
+            [
+              { id: 'balls', label: 'Billes', Icon: Circle },
+              { id: 'draw', label: 'Dessin', Icon: PenLine },
+            ] as const
+          ).map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={mode === id}
+              onClick={() => {
+                buzz(3);
+                setMode(id);
+              }}
+              className={`flex h-10 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-colors landscape:h-9 landscape:text-sm ${
+                mode === id ? 'bg-accent text-accent-ink' : 'text-ink-soft'
+              }`}
+            >
+              <Icon size={16} aria-hidden="true" />
+              {label}
+            </button>
+          ))}
         </div>
 
-        <BallTray onAddBall={handleAddBall} />
+        {mode === 'draw' ? <DrawTools /> : <BallTray onAddBall={handleAddBall} />}
 
         <div className="flex items-center gap-2">
           <button
@@ -181,6 +189,7 @@ export function TableScreen({ canvasRef, onMenuOpen }: TableScreenProps) {
           Partager
         </button>
       </section>
+      <TextAnnotationSheet />
     </div>
   );
 }
