@@ -179,12 +179,13 @@ export const CAROM_PRESETS = {
 export type CaromPresetKey = keyof typeof CAROM_PRESETS;
 
 export const THEMES = {
-  standard: { 
-    cloth: 'rgb(0, 128, 128)', 
-    rail: '#c4ccd3', 
-    bg: '#0f172a', 
-    primary: '#00a2ff', 
-    pocketGlow: false 
+  // Default theme, aligned with the redesign tokens (src/index.css @theme)
+  standard: {
+    cloth: '#1B6F7A',
+    rail: '#121719',
+    bg: '#0F1416',
+    primary: '#6FC3FF',
+    pocketGlow: false
   },
   tv: { 
     cloth: '#1a1d20', 
