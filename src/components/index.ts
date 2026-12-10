@@ -1,18 +1,12 @@
-export { Sidebar } from './Sidebar';
-export { SidebarCompact } from './SidebarCompact';
 export { SidebarModern } from './SidebarModern';
-export { Toolbar } from './Toolbar';
 export { PresetSelector } from './PresetSelector';
-export { BallSelector } from './BallSelector';
 export { Canvas } from './Canvas';
 export { Canvas3D } from './Canvas3D';
 export { RulesModal } from './RulesModal';
 export { FavoritesSection } from './FavoritesSection';
 export { UnifiedTraining } from './UnifiedTraining';
-export { MobileTraining } from './mobile/MobileTraining';
 export { Accordion, AccordionItem } from './Accordion';
 export { BillardGuide } from './BillardGuide';
 export { BillardGuideModern } from './BillardGuideModern';
-export { AdvancedTraining } from './AdvancedTraining';
 export { FavoriteButton } from './FavoriteButton';
 export { FullscreenToolbar } from './FullscreenToolbar';

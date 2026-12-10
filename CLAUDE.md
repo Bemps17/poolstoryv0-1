@@ -45,9 +45,9 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # layout : mobile (< 640px) vs desktop, Canvas 2D ou 3D
-  components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D
-  components/mobile/   # vue mobile (MobileTraining, BottomSheet, DisciplineSheet…)
+  App.tsx              # TableScreen + menu latéral (SidebarModern) + barre plein écran
+  components/table/    # écran Table : TableScreen (portrait/paysage), BallTray
+  components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D, SidebarModern = menu
   config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES, presets
   data/                # exercices intégrés (trainingConfigs, advancedTrainingConfigs)
   hooks/               # useCanvas, useDragBall, useAutoSave, useSwipeGesture…
@@ -66,9 +66,15 @@ src/
 - Le contexte canvas est mutable par nature : la règle `react-hooks/immutability` est désactivée ligne par ligne dans `TrainingGuides.tsx`, avec justification. Ne pas généraliser la désactivation.
 - Pas de secrets dans le dépôt : **le dépôt est public**.
 
-### Code mort connu
+### Design
 
-Non importés nulle part : `Sidebar.tsx`, `SidebarCompact.tsx`, `AdvancedTraining.tsx`, `mobile/MobileLayout.tsx`, `mobile/MobileToolbar.tsx`. Leur suppression est planifiée (PLAN.md, J0). Ne pas les modifier.
+Maquettes de référence : https://claude.ai/artifact/WuA4VSj9NLakAsuGSnyxxB (6 écrans : table billes, table dessin, bibliothèque, débrief, exercice, paysage).
+
+- Couleurs et polices : tokens Tailwind dans `src/index.css` (`@theme`). Utiliser `bg-ground`, `bg-surface`, `border-line`, `text-ink`, `text-muted`, `bg-accent`/`text-accent-ink`, `font-display`… Pas de couleur `slate-*` en dur dans le nouveau code.
+- Polices embarquées via `@fontsource-variable` (l'app doit marcher hors ligne) : pas de Google Fonts.
+- Portrait et paysage avec les variantes Tailwind `portrait:` / `landscape:`, pas avec les breakpoints `sm:` (un téléphone en paysage dépasse 640 px).
+- Ne jamais redéclarer `* { margin: 0; padding: 0 }` hors d'un `@layer` : la règle écrase toutes les classes `p-*` de Tailwind 4.
+- `SidebarModern` garde l'ancien style : il sera remplacé par la bibliothèque (J1).
 
 ## Conventions
 

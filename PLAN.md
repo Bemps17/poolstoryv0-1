@@ -13,12 +13,24 @@ Chaque jalon se termine par : lint et build verts, APK compilé par la CI, test 
 - [x] Workflow GitHub Actions qui produit l'APK de debug
 - [x] Lint à 0 erreur
 - [x] README et CLAUDE.md
-- [ ] Premier APK compilé et installé sur téléphone : l'app démarre, la table s'affiche, on place des billes
+- [x] Premier APK compilé et installé sur téléphone : l'app démarre, la table s'affiche, on place des billes
 - [ ] Icône et écran de démarrage PoolStory à la place de ceux de Capacitor, avec `@capacitor/assets` depuis `public/icon.svg` (developpeur)
-- [ ] Supprimer le code mort : `Sidebar`, `SidebarCompact`, `AdvancedTraining`, `MobileLayout`, `MobileToolbar` (developpeur → verificateur)
+- [x] Supprimer le code mort : anciennes sidebars, `Toolbar`, `BallSelector`, `AdvancedTraining`, dossier `mobile/`
 - [ ] Bouton retour Android : ferme la feuille ou la modale ouverte avant de quitter l'app (`@capacitor/app`) (developpeur)
 - [ ] Charger la vue 3D à la demande (`React.lazy`) pour alléger le démarrage (developpeur)
 - [ ] Installer Vitest, avec un premier test sur `useBallsStore` (undo/redo) et sur les conversions de coordonnées (developpeur)
+
+## R — Refonte graphique
+
+Maquettes : https://claude.ai/artifact/WuA4VSj9NLakAsuGSnyxxB
+
+- [x] Tokens de design (couleurs, polices embarquées) dans `src/index.css`
+- [x] Écran Table : table sur toute la hauteur en portrait, colonne d'outils en paysage, bac de billes avec compteurs
+- [x] Bug : table invisible en paysage (la barre d'outils prenait toute la ligne)
+- [x] Bug : aucun padding Tailwind ne s'appliquait (`* { padding: 0 }` hors layer)
+- [ ] Bibliothèque en écran d'accueil, à la place du menu latéral (avec J1)
+- [ ] Mode Dessin (avec J1), écran Débrief (avec J2), écran Exercice (avec J3), chacun d'après sa maquette
+- [ ] Relecture visuelle sur téléphone (testeur-mobile)
 
 ## J1 — Positions et annotations
 
@@ -80,3 +92,4 @@ Firebase, comptes, multijoueur, classements, Play Store. À rediscuter seulement
 | 2026-12-10 | Android via Capacitor, APK de debug compilé par GitHub Actions, pas de Play Store |
 | 2026-12-10 | Dépôt public : aucun secret dans le code ni dans la CI |
 | 2026-12-10 | Données 100 % locales (Zustand persisté), partage par fichier |
+| 2026-12-10 | Refonte : fond bleu-nuit, tapis teal Rasson, accent bleu craie, Space Grotesk + Inter. La bibliothèque devient l'accueil |
