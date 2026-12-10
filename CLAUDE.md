@@ -29,11 +29,12 @@ npm ci
 npm run dev            # serveur de dev
 npm run lint           # doit finir à 0 erreur (des warnings existent)
 npx tsc -b             # typage
+npm test               # Vitest (src/__tests__)
 npm run build          # tsc + vite build -> dist/
 npm run android:sync   # build + copie dans android/
 ```
 
-Avant tout commit : `npm run lint && npm run build` doivent passer.
+Avant tout commit : `npm run lint && npm test && npm run build` doivent passer.
 
 ### APK
 
@@ -59,7 +60,7 @@ src/
 
 ### Invariants
 
-- **Coordonnées des billes normalisées (0–1)** sur la surface de jeu. Toujours convertir via les helpers de `utils/canvas.ts` / `useCanvas`, jamais en pixels dans les stores. Une donnée sauvegardée doit s'afficher pareil sur tous les écrans.
+- **Repère de la table** (`src/utils/coords.ts`) : toute position stockée (billes, annotations) est en coordonnées de table normalisées 0–1, **x le long de la table** (0 = côté baulk), y dans la largeur, indépendamment de l'écran. En portrait, la table est dessinée tournée de 90°. Toujours passer par `tableToCanvas` / `canvasToTable`, jamais `x * fieldW` à la main. Une position doit s'afficher pareil en portrait, en paysage et sur un autre téléphone.
 - Les dimensions physiques viennent de `DISCIPLINES` dans `config/constants.ts` : ne pas les dupliquer.
 - Tout état durable passe par un store Zustand avec `persist`, avec un `name` unique préfixé `poolstory-`. Si un format persisté change, ajouter `version` + `migrate` : les données des utilisateurs ne doivent jamais être perdues.
 - Mobile d'abord : cibles tactiles ≥ 44px, `100dvh`, zones sûres (`env(safe-area-inset-*)`), pas de hover obligatoire.

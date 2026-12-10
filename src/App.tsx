@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { SidebarModern, FullscreenToolbar } from './components';
 import { TableScreen } from './components/table/TableScreen';
 import type { CanvasHandle } from './components/Canvas';
-import { useAutoSave, useTheme } from './hooks';
+import { useTheme } from './hooks';
 import { useSettingsStore } from './stores/useSettingsStore';
 
 function App() {
@@ -15,12 +15,12 @@ function App() {
 
   // Ultimate Pool is the product's discipline: force it on load
   useEffect(() => {
+    // Leftover from the removed auto-save hook (zustand persist already saves the board)
+    localStorage.removeItem('poolstory_autosave');
     if (discipline !== 'ultimatePool') {
       setDiscipline('ultimatePool');
     }
   }, [discipline, setDiscipline]);
-
-  useAutoSave();
 
   const handleScreenshot = useCallback((share?: boolean) => {
     void canvasRef.current?.takeScreenshot(share);

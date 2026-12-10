@@ -3,6 +3,7 @@ import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
 import type { CanvasMetrics } from '../types';
+import { canvasToTable, tableToCanvas } from '../utils/coords';
 import { useSnapToGrid } from './index';
 
 interface DragState {
@@ -48,11 +49,8 @@ export function useDragBall(
       const metrics = metricsRef.current;
       if (!metrics) return { x: 0, y: 0 };
 
-      // Convert from canvas pixels to field-relative coordinates (0-1)
-      const fieldX = (canvasX - metrics.fieldX) / metrics.fieldW;
-      const fieldY = (canvasY - metrics.fieldY) / metrics.fieldH;
-
-      return { x: fieldX, y: fieldY };
+      // Canvas pixels -> table frame (0-1), independent of the screen orientation
+      return canvasToTable({ x: canvasX, y: canvasY }, metrics);
     },
     [metricsRef]
   );
@@ -63,11 +61,7 @@ export function useDragBall(
       const metrics = metricsRef.current;
       if (!metrics) return { x: 0, y: 0 };
 
-      // Convert from field-relative (0-1) to canvas pixels
-      const canvasX = fieldX * metrics.fieldW + metrics.fieldX;
-      const canvasY = fieldY * metrics.fieldH + metrics.fieldY;
-
-      return { x: canvasX, y: canvasY };
+      return tableToCanvas({ x: fieldX, y: fieldY }, metrics);
     },
     [metricsRef]
   );

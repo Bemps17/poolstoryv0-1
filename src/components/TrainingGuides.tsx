@@ -3,6 +3,7 @@ import { calculateTrajectory, calculateGhostBall, calculateAngle, calculateDista
 import { useBallsStore } from '../stores/useBallsStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Ball } from '../types';
+import { canvasToTable, tableToCanvas } from '../utils/coords';
 
 interface CanvasMetrics {
   w: number;
@@ -34,8 +35,9 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
     
-    const normalizedX = (canvasX * scaleX - metrics.fieldX) / metrics.fieldW;
-    const normalizedY = (canvasY * scaleY - metrics.fieldY) / metrics.fieldH;
+    const table = canvasToTable({ x: canvasX * scaleX, y: canvasY * scaleY }, metrics);
+    const normalizedX = table.x;
+    const normalizedY = table.y;
     
     return { x: normalizedX, y: normalizedY };
   };
@@ -44,10 +46,7 @@ export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
   const normalizedToCanvas = (normalizedX: number, normalizedY: number) => {
     if (!canvas || !metrics) return { x: 0, y: 0 };
     
-    const canvasX = metrics.fieldX + normalizedX * metrics.fieldW;
-    const canvasY = metrics.fieldY + normalizedY * metrics.fieldH;
-    
-    return { x: canvasX, y: canvasY };
+    return tableToCanvas({ x: normalizedX, y: normalizedY }, metrics);
   };
 
   // Trouver la bille blanche

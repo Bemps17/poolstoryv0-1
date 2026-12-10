@@ -1,6 +1,7 @@
 import { DISCIPLINES, BALL_COLORS, THEMES, ENGLISH_POOL_BALLS } from '../config/constants';
 import type { DisciplineKey, ThemeKey } from '../config/constants';
 import type { Ball, CanvasMetrics } from '../types';
+import { tableToCanvas } from './coords';
 
 export function getMetrics(
   canvas: HTMLCanvasElement,
@@ -367,13 +368,7 @@ export function drawAllBalls(
 ): void {
   balls.forEach((ball) => {
     // Convert normalized coordinates to canvas coordinates if metrics provided
-    const ballToDraw = metrics 
-      ? {
-          ...ball,
-          x: ball.x * metrics.fieldW + metrics.fieldX,
-          y: ball.y * metrics.fieldH + metrics.fieldY,
-        }
-      : ball;
+    const ballToDraw = metrics ? { ...ball, ...tableToCanvas(ball, metrics) } : ball;
     
     drawBall(ctx, ballToDraw, radius, isEnglishPool);
   });

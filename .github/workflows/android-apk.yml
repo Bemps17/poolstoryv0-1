@@ -26,6 +26,7 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - run: npx cap sync android
 

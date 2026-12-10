@@ -10,6 +10,38 @@ export interface Ball {
   col?: number;     // Column position in row
 }
 
+/** A point in the table frame (see utils/coords.ts). */
+export interface TablePoint {
+  x: number;
+  y: number;
+}
+
+export type AnnotationTool = 'arrow' | 'line' | 'zone' | 'ghost' | 'text';
+
+/** A drawing on top of the table. All points are in the table frame (0–1). */
+export type Annotation =
+  | { id: string; kind: 'arrow' | 'line'; from: TablePoint; to: TablePoint; color: string }
+  /** radius: fraction of the table's length */
+  | { id: string; kind: 'zone'; center: TablePoint; radius: number; color: string }
+  | { id: string; kind: 'ghost'; at: TablePoint; color: string }
+  | { id: string; kind: 'text'; at: TablePoint; text: string; color: string };
+
+/** What is on the table: balls and drawings. */
+export interface Board {
+  balls: Ball[];
+  annotations: Annotation[];
+}
+
+/** A position saved in the library. */
+export interface SavedPosition extends Board {
+  id: string;
+  name: string;
+  note: string;
+  discipline: DisciplineKey;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface UserSettings {
   discipline: DisciplineKey;
   theme: ThemeKey;

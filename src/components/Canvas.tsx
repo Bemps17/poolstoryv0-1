@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { Trash2, Copy } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { useCanvas, useDragBall } from '../hooks';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { TrainingGuides } from './TrainingGuides';
@@ -32,19 +32,6 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
     handleCloseContextMenu,
   } = useDragBall(canvasRef, metricsRef);
   
-  // TODO: Implement ball duplication functionality
-  const handleDuplicate = () => {
-    console.log('Duplicate ball - not implemented yet');
-  };
-  
-  const quickDuplicatePattern = () => {
-    console.log('Quick duplicate - not implemented yet');
-  };
-  
-  const duplicateInCircle = () => {
-    console.log('Duplicate in circle - not implemented yet');
-  };
-
   // Zoom state (pinch or wheel)
   const [scale, setScale] = useState(1);
   const scaleRef = useRef(1);
@@ -230,40 +217,6 @@ export const Canvas = forwardRef<CanvasHandle>(function Canvas(_, ref) {
                 transform: 'translate(-50%, -100%) translateY(-8px)',
               }}
             >
-              <button
-                onClick={() => {
-                  handleDuplicate();
-                  handleCloseContextMenu();
-                }}
-                className="flex items-center gap-3 px-4 py-3 text-blue-400 hover:bg-blue-500/20 transition-colors w-full border-b border-slate-700"
-              >
-                <Copy size={18} />
-                <span className="text-sm font-medium">Dupliquer</span>
-                <span className="ml-auto text-xs text-slate-400">Ctrl+D</span>
-              </button>
-              
-              <button
-                onClick={() => {
-                  quickDuplicatePattern();
-                  handleCloseContextMenu();
-                }}
-                className="flex items-center gap-3 px-4 py-3 text-purple-400 hover:bg-purple-500/20 transition-colors w-full border-b border-slate-700"
-              >
-                <Copy size={18} />
-                <span className="text-sm font-medium">Ligne (3)</span>
-              </button>
-              
-              <button
-                onClick={() => {
-                  duplicateInCircle();
-                  handleCloseContextMenu();
-                }}
-                className="flex items-center gap-3 px-4 py-3 text-green-400 hover:bg-green-500/20 transition-colors w-full border-b border-slate-700"
-              >
-                <Copy size={18} />
-                <span className="text-sm font-medium">Cercle (6)</span>
-              </button>
-              
               <button
                 onClick={handleDeleteBall}
                 className="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/20 transition-colors w-full"
