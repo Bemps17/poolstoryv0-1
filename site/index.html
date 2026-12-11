@@ -7,6 +7,7 @@
   <meta name="description" content="App Android gratuite pour placer les billes d'une position de billard anglais en quelques secondes, en 2D ou en 3D, débriefer un match et s'entraîner avec des exercices." />
   <meta name="theme-color" content="#0B1112" />
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PoolStory · l'app pour débriefer tes parties de billard anglais" />
   <meta property="og:description" content="Place les billes en quelques secondes, en 2D ou en 3D. Enregistre tes positions et entraîne-toi. Gratuit, Android, hors ligne." />
@@ -40,6 +41,10 @@
     header { padding: max(18px, env(safe-area-inset-top)) 0 0; }
     .brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); text-decoration: none; letter-spacing: -0.01em; }
     .brand img { width: 34px; height: 34px; }
+
+    header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav { color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; padding: 10px 4px; }
+    .nav:hover { color: var(--ink); }
 
     /* Hero */
     .hero {
@@ -113,6 +118,17 @@
     #notes li { margin: 4px 0; }
     #notes li::marker { color: var(--brass); }
 
+    .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .app { position: relative; display: flex; flex-direction: column; gap: 14px; background: var(--surface); border-radius: 22px; padding: 22px; text-decoration: none; color: inherit; border: 1px solid transparent; transition: border-color .15s ease, transform .15s ease; }
+    a.app:hover { border-color: var(--line); transform: translateY(-2px); }
+    .app.current { border-color: rgba(76, 194, 181, .45); }
+    .app img { width: 64px; height: 64px; border-radius: 16px; }
+    .app h3 { font: 600 19px/1.2 var(--display); margin: 0; }
+    .app p { margin: 0; color: var(--ink-soft); font-size: 15px; flex: 1; }
+    .app .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 5px 10px; }
+    .app .go { color: var(--accent); font-weight: 600; font-size: 15px; }
+    .app.current .go { color: var(--muted); }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0 max(28px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
     footer a { color: var(--muted); }
 
@@ -123,7 +139,7 @@
       .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: left; }
       .phone { transform: none; }
       .features { grid-template-columns: 1fr 1fr; }
-      .steps, .faq { grid-template-columns: 1fr; }
+      .steps, .faq, .apps { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .features { grid-template-columns: 1fr; }
@@ -137,6 +153,7 @@
 <body>
   <header class="wrap">
     <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34" />PoolStory</a>
+    <a class="nav" href="#applis">Mes applis de billard</a>
   </header>
 
   <main>
@@ -178,6 +195,36 @@
             <div class="shot"><img src="/assets/fiche.webp" alt="" loading="lazy" width="393" height="852" /></div>
             <div class="txt"><h3>13 exercices</h3><p>Des exercices de billard anglais avec consignes, critère de réussite et compteur réussi / raté.</p></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="applis">
+      <div class="wrap">
+        <h2>Mes applis de billard</h2>
+        <p class="sub">PoolStory fait partie d'une petite famille d'applis pour les joueurs de billard anglais, toutes gratuites.</p>
+        <div class="apps">
+          <div class="app current">
+            <img src="/assets/icon.svg" alt="" width="64" height="64" />
+            <span class="tag">Android</span>
+            <h3>PoolStory</h3>
+            <p>Placer les billes, débriefer une partie, s'entraîner avec des exercices. 2D et 3D, hors ligne.</p>
+            <span class="go">Tu es ici</span>
+          </div>
+          <a class="app" href="https://pool-master-one.vercel.app/" target="_blank" rel="noopener">
+            <img src="/assets/apps/pool-master-one.svg" alt="" width="64" height="64" />
+            <span class="tag">Web · tous les appareils</span>
+            <h3>Pool Master One</h3>
+            <p>Scoreur, chronomètre et tournois de billard, réunis dans une seule appli.</p>
+            <span class="go">Ouvrir l'appli →</span>
+          </a>
+          <a class="app" href="https://pooltimer.vercel.app/" target="_blank" rel="noopener">
+            <img src="/assets/apps/h8timer.svg" alt="" width="64" height="64" />
+            <span class="tag">Web · tous les appareils</span>
+            <h3>H8timer</h3>
+            <p>Chronomètre de tir avec télécommande sur téléphone et écran miroir pour le public. Préréglages FFB Blackball et Ultimate.</p>
+            <span class="go">Ouvrir l'appli →</span>
+          </a>
         </div>
       </div>
     </section>
