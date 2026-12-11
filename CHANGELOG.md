@@ -3,6 +3,11 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.13.1 — 11 décembre 2026
+- Bouton œil pour masquer ou afficher les lignes : trajectoires prévues pendant la visée et traces pendant la lecture.
+- Quand tu joues un coup, les réglages se replient en une ligne : après le coup, la table reste visible. Le bouton ⌃ les déplie.
+- Simulateur : le compte des billes tient sur une ligne, même sur un petit écran.
+
 ## 0.13.0 — 11 décembre 2026
 - Nouvelle barre d'onglets en bas (à gauche en paysage) : Tutos & exos, Table libre, Simulateur.
 - Simulateur : une partie jouée coup après coup avec la blanche virtuelle, sur sa propre table (ta table libre n'est pas touchée). Après chaque coup, les billes restent où elles se sont arrêtées et les billes empochées sortent. Si la blanche est empochée, elle revient dans la zone D pour que tu la places.
