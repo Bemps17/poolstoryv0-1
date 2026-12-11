@@ -48,6 +48,7 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 - **Versions** : `versionCode` = numéro du run GitHub (toujours croissant), `versionName` = `version` de `package.json`.
 - **Mise à jour dans l'app** : `src/services/updater.ts` lit la dernière Release, télécharge l'APK et l'ouvre avec le plugin natif `ApkInstallerPlugin.java`.
 - **Changelog** : toute modification visible par le joueur ajoute une puce en français dans `CHANGELOG.md` (section la plus haute). Nouvelle version : nouvelle section `## x.y.z — date` **et** même numéro dans `package.json` (un test le vérifie). Cette section devient les notes de la Release et l'écran « Nouveautés ».
+- **Page de téléchargement** : `site/` (HTML statique, sans build) publiée sur Vercel, projet `poolstory-android` → https://poolstory-android.vercel.app. Le bouton pointe vers l'APK de la dernière Release GitHub ; tant qu'aucune Release n'existe, il affiche « Bientôt disponible ». Le projet Vercel est relié au dépôt : un push sur `master` redéploie la page.
 - **Journal d'erreurs** : `src/services/errorReporting.ts` enregistre erreurs, promesses rejetées, `console.error` et plantages React (`ErrorBoundary`) dans `useErrorLogStore`. Pour diagnostiquer un bug signalé, demander à l'utilisateur de partager le journal (Réglages › Journal d'erreurs).
 
 ## Architecture
