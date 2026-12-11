@@ -3,6 +3,9 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.13.2 — 11 décembre 2026
+- La table libre reste la tienne : un exercice ou un schéma de tuto s'affiche par-dessus, et quand tu reviens sur « Table libre » (ou touches ✕), tu retrouves ta table telle que tu l'avais laissée, sans les flèches de l'exercice.
+
 ## 0.13.1 — 11 décembre 2026
 - Bouton œil pour masquer ou afficher les lignes : trajectoires prévues pendant la visée et traces pendant la lecture.
 - Quand tu joues un coup, les réglages se replient en une ligne : après le coup, la table reste visible. Le bouton ⌃ les déplie.
