@@ -3,6 +3,9 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.8.1 — 11 décembre 2026
+- Mise à jour depuis l'app : corrige l'échec du téléchargement (« open failed: ENOENT »).
+
 ## 0.8.0 — 11 décembre 2026
 - Nouveau logo : la blanche, la noire et sa trajectoire vers la poche, sur le tapis de l'app.
 - Nouvel écran de démarrage, sombre, aux couleurs de l'app.

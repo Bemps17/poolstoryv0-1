@@ -61,12 +61,14 @@ export async function ensureInstallAllowed(): Promise<boolean> {
 
 /** Downloads the APK into the app cache, then opens Android's installer. */
 export async function downloadAndInstall(update: AvailableUpdate, onProgress: (fraction: number) => void): Promise<void> {
-  const path = `updates/poolstory-${update.build}.apk`;
+  // Straight in the cache root: since Filesystem 9, downloadFile ignores `recursive` and never creates
+  // missing folders ("open failed: ENOENT" on cache/updates/...).
+  const path = `poolstory-${update.build}.apk`;
   const listener = await Filesystem.addListener('progress', (p) => {
     if (p.contentLength > 0) onProgress(p.bytes / p.contentLength);
   });
   try {
-    await Filesystem.downloadFile({ url: update.apkUrl, path, directory: Directory.Cache, recursive: true, progress: true });
+    await Filesystem.downloadFile({ url: update.apkUrl, path, directory: Directory.Cache, progress: true });
   } finally {
     await listener.remove();
   }
