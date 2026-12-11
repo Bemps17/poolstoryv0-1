@@ -20,6 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       # The Android SDK is preinstalled on GitHub's Ubuntu runners: just accept its licenses.
       - name: Accept Android SDK licenses
