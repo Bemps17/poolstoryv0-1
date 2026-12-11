@@ -240,7 +240,9 @@ export function drawBall(
   ctx: CanvasRenderingContext2D,
   ball: Ball,
   radius: number,
-  isEnglishPool: boolean = false
+  isEnglishPool: boolean = false,
+  /** Leave out the red ball's painted band (a replay draws turning marks instead). */
+  noBand = false
 ): void {
   const { x, y, type } = ball;
   const spec = ENGLISH_POOL_BALLS[type];
@@ -276,7 +278,7 @@ export function drawBall(
     ctx.shadowOffsetY = 0;
 
     // Draw white band for red balls (English pool characteristic)
-    if (spec.band && type === 'red') {
+    if (spec.band && type === 'red' && !noBand) {
       const bandWidth = radius * spec.band.widthRatio * 2;
       const bandY = y;
       
@@ -361,12 +363,13 @@ export function drawAllBalls(
   balls: Ball[],
   radius: number,
   isEnglishPool: boolean = false,
-  metrics?: CanvasMetrics
+  metrics?: CanvasMetrics,
+  noBand = false
 ): void {
   balls.forEach((ball) => {
     // Convert normalized coordinates to canvas coordinates if metrics provided
     const ballToDraw = metrics ? { ...ball, ...tableToCanvas(ball, metrics) } : ball;
     
-    drawBall(ctx, ballToDraw, radius, isEnglishPool);
+    drawBall(ctx, ballToDraw, radius, isEnglishPool, noBand);
   });
 }

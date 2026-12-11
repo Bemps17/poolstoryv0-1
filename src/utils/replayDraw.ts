@@ -1,6 +1,7 @@
 import type { Ball, CanvasMetrics, TablePoint } from '../types';
 import { framesAt, STRIDE, type ShotRecord } from '../physics';
 import { tableToCanvas } from './coords';
+import { drawRollMarks } from './rollMarks';
 
 const TRAIL: Partial<Record<Ball['type'], string>> = {
   white: 'rgba(255, 255, 255, 0.75)',
@@ -122,4 +123,14 @@ export function drawPrediction(ctx: CanvasRenderingContext2D, record: ShotRecord
     ctx.stroke();
   }
   ctx.restore();
+}
+
+/** The turning marks of every ball still on the table at time t (drawn over the balls). */
+export function drawReplayMarks(ctx: CanvasRenderingContext2D, record: ShotRecord, t: number, m: CanvasMetrics) {
+  const frame = replayFrame(record, t);
+  record.balls.forEach((b, i) => {
+    const o = i * STRIDE;
+    if (frame[o + 6] >= 0.5) return;
+    drawRollMarks(ctx, { id: b.id, type: b.type, x: frame[o], y: frame[o + 1] }, frame.subarray(o + 2, o + 6), m.rColor, m);
+  });
 }

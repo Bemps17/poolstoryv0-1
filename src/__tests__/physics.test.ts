@@ -168,3 +168,31 @@ describe('cushions', () => {
     expect(along(bank(0.5, 70).out)).toBeGreaterThan(along(bank(0, 70).out));
   });
 });
+
+describe('ball rotation (for the rolling display)', () => {
+  it('a rolling ball turns by distance / radius, about the axis across its path', () => {
+    const r = simulateShot([ball('w', 'white', 0.4, W / 2)], strike({ force: 3, height: 0.4 }), { params: EQUAL });
+    const roll = r.events.find((e) => e.kind === 'roll')!;
+    const f1 = frameOf(r, roll.t + 0.05);
+    const f2 = f1 + 6;
+    const q = (f: number) => Array.from(r.frames[f].slice(2, 6));
+    const [a, b] = [q(f1), q(f2)];
+    const n = (v: number[]) => Math.hypot(...v);
+    const qa = a.map((v) => v / n(a));
+    const qb = b.map((v) => v / n(b));
+    // Relative rotation qb · qa⁻¹: its angle and axis
+    const [w1, x1, y1, z1] = qb;
+    const [w2, x2, y2, z2] = [qa[0], -qa[1], -qa[2], -qa[3]];
+    const rel = [
+      w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
+      w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+      w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+      w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
+    ];
+    const angle = 2 * Math.acos(Math.min(1, Math.abs(rel[0])));
+    const d = Math.hypot(pos(r, f2, 0).X - pos(r, f1, 0).X, pos(r, f2, 0).Y - pos(r, f1, 0).Y);
+    expect(angle).toBeCloseTo(d / P.ballRadius, 2);
+    // Moving along +X, a rolling ball turns about +Y
+    expect(Math.abs(rel[2]) / Math.hypot(rel[1], rel[2], rel[3])).toBeGreaterThan(0.99);
+  });
+});

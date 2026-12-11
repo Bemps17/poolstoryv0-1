@@ -5,7 +5,7 @@ import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useReplayStore, replayStarted } from '../stores/useReplayStore';
-import { drawPrediction, drawTrails, replayBalls } from '../utils/replayDraw';
+import { drawPrediction, drawReplayMarks, drawTrails, replayBalls } from '../utils/replayDraw';
 import { useAimStore } from '../stores/useAimStore';
 import { DISCIPLINES } from '../config/constants';
 import type { CanvasMetrics } from '../types';
@@ -93,7 +93,8 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
       // A shot is playing: annotations stay as the plan, the balls follow the recording
       drawAnnotations(ctx, annotations, draft, metrics);
       drawTrails(ctx, replay.record, replay.t, metrics);
-      drawAllBalls(ctx, replayBalls(replay.record, replay.t), metrics.rColor, isEnglishPool, metrics);
+      drawAllBalls(ctx, replayBalls(replay.record, replay.t), metrics.rColor, isEnglishPool, metrics, true);
+      drawReplayMarks(ctx, replay.record, replay.t, metrics);
       return;
     }
     drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool, metrics);

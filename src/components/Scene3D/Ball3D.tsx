@@ -6,6 +6,7 @@ import { useBallsStore } from '../../stores/useBallsStore';
 import { useReplayStore, replayStarted } from '../../stores/useReplayStore';
 import { STRIDE } from '../../physics';
 import { replayFrame } from '../../utils/replayDraw';
+import { ROLL_MARKS } from '../../utils/rollMarks';
 
 const BALL_COLORS: Record<string, string> = {
   white: '#f4f1e8',
@@ -20,18 +21,17 @@ const BALL_COLORS: Record<string, string> = {
   pink: '#ec4899',
 };
 
-/** Six spots on the cue ball, on the axes. */
-const SPOTS: [number, number, number][] = [
-  [1, 0, 0],
-  [-1, 0, 0],
-  [0, 1, 0],
-  [0, -1, 0],
-  [0, 0, 1],
-  [0, 0, -1],
-];
 const UP = new THREE.Vector3(0, 1, 0);
-/** Turns a spherical cap (built around +Y) so that it faces outwards along d. */
-const SPOT_TURNS = SPOTS.map((d) => new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(...d)));
+/**
+ * Turning marks (utils/rollMarks), from the physics frame (X along, Y across, Z up) to the scene
+ * (X along, Y up, Z = −physics Y): each mark is a cap facing its direction.
+ */
+const MARK_TURNS = Object.fromEntries(
+  Object.entries(ROLL_MARKS).map(([type, set]) => [
+    type,
+    set.dirs.map(([x, y, z]) => new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(x, z, -y))),
+  ]),
+) as Partial<Record<Ball['type'], THREE.Quaternion[]>>;
 
 interface Ball3DProps {
   ball: Ball;
@@ -53,6 +53,7 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
 
   const group = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
+  const marks = useRef<THREE.Group>(null);
 
   const x = (ball.x - 0.5) * tableWidth;
   const z = (ball.y - 0.5) * tableHeight;
@@ -68,12 +69,15 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
       g.position.set(x, ballRadius, z);
       g.visible = true;
       s.quaternion.identity();
+      // At rest only the cue ball shows its spots; the object balls look as usual
+      if (marks.current) marks.current.visible = ball.type === 'white';
       return;
     }
     const f = replayFrame(replay.record, replay.t);
     const o = i * STRIDE;
     g.position.set((f[o] - 0.5) * tableWidth, ballRadius, (f[o + 1] - 0.5) * tableHeight);
     g.visible = f[o + 6] < 0.5;
+    if (marks.current) marks.current.visible = true;
     // Physics frame (X along, Y = width·(1 − y), Z up) → scene (X along, Y up, Z = y): a −90° turn about X
     s.quaternion.set(f[o + 3], f[o + 5], -f[o + 4], f[o + 2]);
   });
@@ -107,6 +111,15 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
   };
 
   const color = BALL_COLORS[ball.type] || '#ffffff';
+  const markSet = ROLL_MARKS[ball.type];
+  const { markColor, markOpacity } = useMemo(() => {
+    const c = new THREE.Color();
+    const m = markSet?.color.match(/rgba?\(([^)]+)\)/);
+    if (!markSet) return { markColor: c, markOpacity: 1 };
+    if (!m) return { markColor: c.set(markSet.color), markOpacity: 1 };
+    const [r, g, b, a = '1'] = m[1].split(',').map((v) => v.trim());
+    return { markColor: c.setRGB(+r / 255, +g / 255, +b / 255, THREE.SRGBColorSpace), markOpacity: +a };
+  }, [markSet]);
 
   return (
     <group
@@ -122,15 +135,18 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
           <sphereGeometry args={[ballRadius, 48, 48]} />
           <meshPhysicalMaterial color={color} roughness={0.12} metalness={0} clearcoat={1} clearcoatRoughness={0.05} />
         </mesh>
-        {/* Spots on the cue ball, like a training ball, so its spin can be seen during a replay */}
-        {ball.type === 'white' &&
-          SPOT_TURNS.map((q, k) => (
-            <mesh key={k} quaternion={q}>
-              {/* A thin cap of a sphere just larger than the ball: a painted spot */}
-              <sphereGeometry args={[ballRadius * 1.004, 20, 3, 0, Math.PI * 2, 0, 0.21]} />
-              <meshStandardMaterial color="#c8322b" roughness={0.3} />
-            </mesh>
-          ))}
+        {/* Marks that turn with the ball, so rolling and sliding can be told apart during a replay */}
+        {markSet && (
+          <group ref={marks} visible={ball.type === 'white'}>
+            {(MARK_TURNS[ball.type] ?? []).map((q, k) => (
+              <mesh key={k} quaternion={q}>
+                {/* A thin cap of a sphere just larger than the ball: a painted spot */}
+                <sphereGeometry args={[ballRadius * 1.004, 20, 3, 0, Math.PI * 2, 0, markSet.size]} />
+                <meshStandardMaterial color={markColor} transparent={markOpacity < 1} opacity={markOpacity} roughness={0.3} />
+              </mesh>
+            ))}
+          </group>
+        )}
       </group>
       {/* Larger invisible target: a ball is small under a finger */}
       <mesh visible={false}>
