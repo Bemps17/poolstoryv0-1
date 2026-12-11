@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download } from 'lucide-react';
+import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download, GraduationCap } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { Sheet } from '../ui/Sheet';
@@ -225,6 +225,9 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           </button>
           <button type="button" className={menuRow} onClick={closeMenuThen(() => go('exercises'))}>
             <Target size={20} aria-hidden="true" /> Exercices
+          </button>
+          <button type="button" className={menuRow} onClick={closeMenuThen(() => go('learn'))}>
+            <GraduationCap size={20} aria-hidden="true" /> Tutoriels
           </button>
           <button
             type="button"

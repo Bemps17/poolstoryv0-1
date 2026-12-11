@@ -2,9 +2,9 @@ import { create } from 'zustand';
 
 /**
  * quick = the table in full screen (home); table = the full editor (drawing, all balls);
- * library = saved positions; exercises; settings.
+ * library = saved positions; exercises; learn = lessons; settings.
  */
-export type Screen = 'quick' | 'table' | 'library' | 'exercises' | 'settings';
+export type Screen = 'quick' | 'table' | 'library' | 'exercises' | 'learn' | 'settings';
 
 /** Which screen is shown. The app always starts on the quick table. */
 interface NavState {

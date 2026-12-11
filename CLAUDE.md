@@ -61,11 +61,12 @@ src/
   components/table/    # QuickScreen = écran d'accueil (table plein écran, 4 billes, 3D) ; TableScreen = éditeur complet (dessin)
   components/library/  # « Mes positions » : LibraryScreen, MiniTable, feuilles de position
   components/exercises/ # écran Exercices et fiche d'exercice (réussi / raté)
+  components/learn/    # écran Tutoriels (physique, effets, rejet, bandes), schéma du point de frappe
   components/settings/ # écran Réglages (tapis, 3D, règles, données)
   components/ui/       # Sheet (feuille du bas, Échap et bouton retour), ScreenHeader
   components/          # Canvas.tsx = table 2D, Scene3D/ = table 3D
   config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES (tapis : Apollo, Bleu tournoi, Vert club)
-  data/                # exercises.ts (exercices de billard anglais, testés), rules.ts (règles en français)
+  data/                # exercises.ts (exercices de billard anglais, testés), tutorials.ts (tutoriels, schémas testés), rules.ts (règles en français)
   hooks/               # useCanvas, useDragBall, useAnnotationInput, useBackHandler…
   rules/               # règles et rack de l'Ultimate Pool
   stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),

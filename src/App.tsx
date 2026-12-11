@@ -5,6 +5,7 @@ import { TableScreen } from './components/table/TableScreen';
 import { QuickScreen } from './components/table/QuickScreen';
 import { LibraryScreen } from './components/library/LibraryScreen';
 import { ExercisesScreen } from './components/exercises/ExercisesScreen';
+import { LearnScreen } from './components/learn/LearnScreen';
 import { SettingsScreen } from './components/settings/SettingsScreen';
 import type { CanvasHandle } from './components/Canvas';
 import { handleBack } from './hooks/useBackHandler';
@@ -65,6 +66,7 @@ function App() {
     table: <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />,
     library: <LibraryScreen />,
     exercises: <ExercisesScreen />,
+    learn: <LearnScreen />,
     settings: <SettingsScreen />,
   };
 

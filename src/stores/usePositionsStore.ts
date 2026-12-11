@@ -29,6 +29,8 @@ interface PositionsState {
   startNew: () => void;
   /** Loads an exercise layout (balls and drawings) on the table as an unsaved position. */
   openExercise: (exerciseId: string, board: Board) => void;
+  /** Puts a board (a lesson diagram) on the quick table, outside any saved position or exercise. */
+  openBoard: (board: Board) => void;
 }
 
 const boardOf = (): Board => {
@@ -120,6 +122,11 @@ export const usePositionsStore = create<PositionsState>()(
       startNew: () => {
         set({ currentId: null });
         showTable({ balls: [], annotations: [] });
+      },
+
+      openBoard: (board) => {
+        set({ currentId: null });
+        showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
       },
 
       openExercise: (exerciseId, board) => {

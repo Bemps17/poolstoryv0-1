@@ -3,6 +3,10 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.9.0 — 11 décembre 2026
+- Nouveaux tutoriels (menu › Tutoriels) : la physique du choc, les effets, le rejet de la blanche et les bandes, avec des schémas sur la table.
+- Chaque schéma peut être posé sur la table pour le reproduire, et chaque tutoriel propose les exercices qui vont avec.
+
 ## 0.8.1 — 11 décembre 2026
 - Mise à jour depuis l'app : corrige l'échec du téléchargement (« open failed: ENOENT »).
 
