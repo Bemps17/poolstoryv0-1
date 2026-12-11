@@ -32,6 +32,13 @@ interface PositionsState {
   openExercise: (exerciseId: string, board: Board) => void;
   /** Puts a board (a lesson diagram) on the quick table, outside any saved position or exercise. */
   openBoard: (board: Board, shots?: ShotVariant[]) => void;
+
+  /** True while the table shows an exercise or a tutorial diagram instead of the player's own board. */
+  lesson: boolean;
+  /** The player's own board, kept aside while a lesson is shown. */
+  stash: { board: Board; currentId: string | null } | null;
+  /** Ends the lesson and puts the player's own board back. Does nothing outside a lesson. */
+  leaveLesson: () => void;
 }
 
 const boardOf = (): Board => {
@@ -49,100 +56,121 @@ const showTable = (board: Board) => {
 
 export const usePositionsStore = create<PositionsState>()(
   persist(
-    (set, get) => ({
-      positions: [],
-      currentId: null,
+    (set, get) => {
+      /** Before a lesson replaces the player's board, set it aside (only once: lessons can follow each other). */
+      const keepOwnBoard = () => {
+        if (!get().lesson) set({ stash: { board: boardOf(), currentId: get().currentId } });
+      };
+      return {
+        positions: [],
+        currentId: null,
+        lesson: false,
+        stash: null,
 
-      createFromBoard: (name, note) => {
-        const now = Date.now();
-        const position: SavedPosition = {
-          id: generateId(),
-          name: name.trim() || 'Position sans titre',
-          note: note.trim(),
-          discipline: useSettingsStore.getState().discipline,
-          ...boardOf(),
-          createdAt: now,
-          updatedAt: now,
-        };
-        set((s) => ({ positions: [position, ...s.positions], currentId: position.id }));
-        return position.id;
-      },
+        leaveLesson: () => {
+          const { lesson, stash, positions } = get();
+          if (!lesson) return;
+          useReplayStore.getState().close();
+          usePracticeStore.getState().setActive(null);
+          useBallsStore.getState().loadBoard(stash?.board ?? { balls: [], annotations: [] });
+          const currentId = stash?.currentId && positions.some((p) => p.id === stash.currentId) ? stash.currentId : null;
+          set({ lesson: false, stash: null, currentId });
+        },
 
-      saveCurrent: () => {
-        const { currentId } = get();
-        if (!currentId) return;
-        const board = boardOf();
-        set((s) => ({
-          positions: s.positions.map((p) => (p.id === currentId ? { ...p, ...board, updatedAt: Date.now() } : p)),
-        }));
-      },
+        createFromBoard: (name, note) => {
+          const now = Date.now();
+          const position: SavedPosition = {
+            id: generateId(),
+            name: name.trim() || 'Position sans titre',
+            note: note.trim(),
+            discipline: useSettingsStore.getState().discipline,
+            ...boardOf(),
+            createdAt: now,
+            updatedAt: now,
+          };
+          // Saving a lesson board makes it the player's own: the stashed board is let go
+          set((s) => ({ positions: [position, ...s.positions], currentId: position.id, lesson: false, stash: null }));
+          return position.id;
+        },
 
-      update: (id, patch) => {
-        set((s) => ({
-          positions: s.positions.map((p) =>
-            p.id === id
-              ? {
-                  ...p,
-                  ...patch,
-                  name: patch.name !== undefined ? patch.name.trim() || p.name : p.name,
-                  updatedAt: Date.now(),
-                }
-              : p
-          ),
-        }));
-      },
+        saveCurrent: () => {
+          const { currentId } = get();
+          if (!currentId) return;
+          const board = boardOf();
+          set((s) => ({
+            positions: s.positions.map((p) => (p.id === currentId ? { ...p, ...board, updatedAt: Date.now() } : p)),
+          }));
+        },
 
-      duplicate: (id) => {
-        const source = get().positions.find((p) => p.id === id);
-        if (!source) return;
-        const now = Date.now();
-        const copy: SavedPosition = {
-          ...source,
-          id: generateId(),
-          name: `${source.name} (copie)`,
-          createdAt: now,
-          updatedAt: now,
-        };
-        set((s) => ({ positions: [copy, ...s.positions] }));
-      },
+        update: (id, patch) => {
+          set((s) => ({
+            positions: s.positions.map((p) =>
+              p.id === id
+                ? {
+                    ...p,
+                    ...patch,
+                    name: patch.name !== undefined ? patch.name.trim() || p.name : p.name,
+                    updatedAt: Date.now(),
+                  }
+                : p,
+            ),
+          }));
+        },
 
-      remove: (id) => {
-        set((s) => ({
-          positions: s.positions.filter((p) => p.id !== id),
-          currentId: s.currentId === id ? null : s.currentId,
-        }));
-      },
+        duplicate: (id) => {
+          const source = get().positions.find((p) => p.id === id);
+          if (!source) return;
+          const now = Date.now();
+          const copy: SavedPosition = {
+            ...source,
+            id: generateId(),
+            name: `${source.name} (copie)`,
+            createdAt: now,
+            updatedAt: now,
+          };
+          set((s) => ({ positions: [copy, ...s.positions] }));
+        },
 
-      open: (id) => {
-        const position = get().positions.find((p) => p.id === id);
-        if (!position) return;
-        set({ currentId: id });
-        showTable({ balls: position.balls, annotations: position.annotations });
-      },
+        remove: (id) => {
+          set((s) => ({
+            positions: s.positions.filter((p) => p.id !== id),
+            currentId: s.currentId === id ? null : s.currentId,
+          }));
+        },
 
-      startNew: () => {
-        set({ currentId: null });
-        showTable({ balls: [], annotations: [] });
-      },
+        open: (id) => {
+          const position = get().positions.find((p) => p.id === id);
+          if (!position) return;
+          set({ currentId: id, lesson: false, stash: null });
+          showTable({ balls: position.balls, annotations: position.annotations });
+        },
 
-      openBoard: (board, shots) => {
-        set({ currentId: null });
-        showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
-        if (shots?.length) useReplayStore.getState().prepare(useBallsStore.getState().balls, shots);
-      },
+        startNew: () => {
+          set({ currentId: null, lesson: false, stash: null });
+          showTable({ balls: [], annotations: [] });
+        },
 
-      openExercise: (exerciseId, board) => {
-        set({ currentId: null });
-        showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
-        usePracticeStore.getState().setActive(exerciseId);
-      },
-    }),
+        openBoard: (board, shots) => {
+          keepOwnBoard();
+          set({ currentId: null, lesson: true });
+          showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
+          if (shots?.length) useReplayStore.getState().prepare(useBallsStore.getState().balls, shots);
+        },
+
+        openExercise: (exerciseId, board) => {
+          keepOwnBoard();
+          set({ currentId: null, lesson: true });
+          showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
+          usePracticeStore.getState().setActive(exerciseId);
+        },
+      };
+    },
     {
       name: 'poolstory-positions',
       version: 1,
-      partialize: (s) => ({ positions: s.positions, currentId: s.currentId }),
-    }
-  )
+      partialize: (s) => ({ positions: s.positions, currentId: s.currentId, lesson: s.lesson, stash: s.stash }),
+    },
+  ),
 );
 
 /** True when the board differs from the saved position (or is not saved and not empty). */
@@ -151,8 +179,5 @@ export function useIsDirty(): boolean {
   const annotations = useBallsStore((s) => s.annotations);
   const current = usePositionsStore((s) => s.positions.find((p) => p.id === s.currentId));
   if (!current) return balls.length > 0 || annotations.length > 0;
-  return (
-    JSON.stringify(balls) !== JSON.stringify(current.balls) ||
-    JSON.stringify(annotations) !== JSON.stringify(current.annotations)
-  );
+  return JSON.stringify(balls) !== JSON.stringify(current.balls) || JSON.stringify(annotations) !== JSON.stringify(current.annotations);
 }

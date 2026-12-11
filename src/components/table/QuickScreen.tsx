@@ -47,6 +47,8 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const lesson = usePositionsStore((s) => s.lesson);
+  const leaveLesson = usePositionsStore((s) => s.leaveLesson);
   const activeExercise = usePracticeStore((s) => EXERCISES.find((e) => e.id === s.activeId) ?? null);
   const setActiveExercise = usePracticeStore((s) => s.setActive);
   const [exerciseOpen, setExerciseOpen] = useState(false);
@@ -139,13 +141,23 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
             </button>
             <button
               type="button"
-              onClick={() => setActiveExercise(null)}
-              aria-label="Terminer l'exercice"
+              onClick={leaveLesson}
+              aria-label="Terminer l'exercice et retrouver ma table"
               className="flex size-11 shrink-0 items-center justify-center text-muted"
             >
               <X size={18} />
             </button>
           </div>
+        )}
+        {lesson && !activeExercise && (
+          <button
+            type="button"
+            onClick={leaveLesson}
+            className="absolute top-3 left-3 flex h-11 items-center gap-2 rounded-xl bg-ground/75 pr-2 pl-3 text-sm font-semibold backdrop-blur-sm"
+          >
+            Schéma du tuto
+            <X size={18} className="text-muted" aria-label="Fermer et retrouver ma table" />
+          </button>
         )}
         <AimPanel />
         <ShotPlayer />
@@ -269,7 +281,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
             className={menuRow}
             onClick={closeMenuThen(() => {
               // Undoable, unlike opening a new position
-              usePositionsStore.setState({ currentId: null });
+              usePositionsStore.setState({ currentId: null, lesson: false, stash: null });
               setActiveExercise(null);
               useBallsStore.setState({ balls: [], annotations: [] });
               useBallsStore.getState().saveToHistory();

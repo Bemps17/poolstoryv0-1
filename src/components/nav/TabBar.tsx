@@ -1,5 +1,6 @@
 import { Atom, GraduationCap, LayoutGrid, type LucideIcon } from 'lucide-react';
 import { useNavStore, type TabScreen } from '../../stores/useNavStore';
+import { usePositionsStore } from '../../stores/usePositionsStore';
 
 const TABS: { id: TabScreen; label: string; icon: LucideIcon }[] = [
   { id: 'train', label: 'Tutos & exos', icon: GraduationCap },
@@ -21,7 +22,11 @@ export function TabBar({ current }: { current: TabScreen }) {
           <button
             key={id}
             type="button"
-            onClick={() => go(id)}
+            onClick={() => {
+              // Coming back to the free table shows the player's own board, not the last exercise or tutorial
+              if (id === 'quick' && current !== 'quick') usePositionsStore.getState().leaveLesson();
+              go(id);
+            }}
             aria-current={active ? 'page' : undefined}
             className={`flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors landscape:h-auto landscape:w-[4.5rem] landscape:flex-none landscape:py-3 ${
               active ? 'text-accent' : 'text-muted'
