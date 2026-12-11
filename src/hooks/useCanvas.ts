@@ -4,6 +4,8 @@ import { drawAnnotations } from '../utils/annotations';
 import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
+import { useReplayStore, replayStarted } from '../stores/useReplayStore';
+import { drawTrails, replayBalls } from '../utils/replayDraw';
 import { DISCIPLINES } from '../config/constants';
 import type { CanvasMetrics } from '../types';
 
@@ -85,9 +87,20 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
 
     // Use English Pool ball rendering for ultimatePool discipline
     const isEnglishPool = discipline === 'ultimatePool';
+    const replay = useReplayStore.getState();
+    if (replay.record && replay.origin === balls && replayStarted(replay)) {
+      // A shot is playing: annotations stay as the plan, the balls follow the recording
+      drawAnnotations(ctx, annotations, draft, metrics);
+      drawTrails(ctx, replay.record, replay.t, metrics);
+      drawAllBalls(ctx, replayBalls(replay.record, replay.t), metrics.rColor, isEnglishPool, metrics);
+      return;
+    }
     drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool, metrics);
     drawAnnotations(ctx, annotations, draft, metrics);
   }, [discipline, theme, showGuides, balls, annotations, draft]);
+
+  // Playback redraws without re-rendering React
+  useEffect(() => useReplayStore.subscribe(() => draw()), [draw]);
 
   useEffect(() => {
     calculateDimensions();

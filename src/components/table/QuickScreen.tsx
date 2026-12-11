@@ -18,6 +18,7 @@ import { EXERCISES } from '../../data/exercises';
 import { ExerciseSheet } from '../exercises/ExerciseSheet';
 import { useUpdateStore } from '../../stores/useUpdateStore';
 import { UpdateSheet } from '../settings/UpdateSheet';
+import { ShotPlayer } from './ShotPlayer';
 
 const QUICK_BALLS: BallColor[] = ['white', 'red', 'yellow', 'black'];
 
@@ -132,6 +133,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
             </button>
           </div>
         )}
+        <ShotPlayer />
         {toast && (
           <div
             role="status"

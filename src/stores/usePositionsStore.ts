@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useReplayStore, type ShotVariant } from './useReplayStore';
 import { persist } from 'zustand/middleware';
 import type { Board, SavedPosition } from '../types';
 import { useBallsStore, generateId } from './useBallsStore';
@@ -30,7 +31,7 @@ interface PositionsState {
   /** Loads an exercise layout (balls and drawings) on the table as an unsaved position. */
   openExercise: (exerciseId: string, board: Board) => void;
   /** Puts a board (a lesson diagram) on the quick table, outside any saved position or exercise. */
-  openBoard: (board: Board) => void;
+  openBoard: (board: Board, shots?: ShotVariant[]) => void;
 }
 
 const boardOf = (): Board => {
@@ -124,9 +125,10 @@ export const usePositionsStore = create<PositionsState>()(
         showTable({ balls: [], annotations: [] });
       },
 
-      openBoard: (board) => {
+      openBoard: (board, shots) => {
         set({ currentId: null });
         showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
+        if (shots?.length) useReplayStore.getState().prepare(useBallsStore.getState().balls, shots);
       },
 
       openExercise: (exerciseId, board) => {
