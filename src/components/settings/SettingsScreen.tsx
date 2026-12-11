@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { BookOpen, ChevronRight, Box, Vibrate, Ruler, Trash2, Check } from 'lucide-react';
+import { BookOpen, ChevronRight, Box, Vibrate, Ruler, Trash2, Check, Download, Sparkles, Bug } from 'lucide-react';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Sheet } from '../ui/Sheet';
 import { THEMES, type ThemeKey } from '../../config/constants';
@@ -9,6 +9,12 @@ import { useNavStore } from '../../stores/useNavStore';
 import { usePositionsStore } from '../../stores/usePositionsStore';
 import { usePracticeStore } from '../../stores/usePracticeStore';
 import { useBackHandler } from '../../hooks/useBackHandler';
+import { useUpdateStore } from '../../stores/useUpdateStore';
+import { useErrorLogStore } from '../../stores/useErrorLogStore';
+import { UpdateSheet } from './UpdateSheet';
+import { ChangelogSheet } from './ChangelogSheet';
+import { ErrorLogSheet } from './ErrorLogSheet';
+import { CHANGELOG } from '../../services/changelog';
 
 const CLOTHS: ThemeKey[] = ['standard', 'tournament', 'classic'];
 
@@ -46,7 +52,7 @@ function ToggleRow({ icon, label, hint, checked, onChange }: { icon: ReactNode; 
   );
 }
 
-function LinkRow({ icon, label, hint, onClick, danger }: { icon: ReactNode; label: string; hint?: string; onClick: () => void; danger?: boolean }) {
+function LinkRow({ icon, label, hint, onClick, danger, badge }: { icon: ReactNode; label: string; hint?: string; onClick: () => void; danger?: boolean; badge?: boolean }) {
   return (
     <button
       type="button"
@@ -60,6 +66,7 @@ function LinkRow({ icon, label, hint, onClick, danger }: { icon: ReactNode; labe
         <span className="block text-[15px] font-medium">{label}</span>
         {hint && <span className="block text-xs text-muted">{hint}</span>}
       </span>
+      {badge && <span className="size-2.5 rounded-full bg-brass" aria-hidden="true" />}
       {!danger && <ChevronRight size={18} className="text-faint" aria-hidden="true" />}
     </button>
   );
@@ -93,6 +100,9 @@ export function SettingsScreen() {
   const positionsCount = usePositionsStore((s) => s.positions.length);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [confirm, setConfirm] = useState<'positions' | 'practice' | null>(null);
+  const [sheet, setSheet] = useState<'update' | 'changelog' | 'errors' | null>(null);
+  const updateAvailable = useUpdateStore((s) => s.status === 'available');
+  const errorCount = useErrorLogStore((s) => s.entries.length);
 
   const back = () => go(previous === 'settings' ? 'quick' : previous);
   useBackHandler(true, back);
@@ -155,6 +165,23 @@ export function SettingsScreen() {
             <LinkRow icon={<BookOpen size={20} />} label="Règles du billard anglais" hint="Ultimate Pool / International Eightball" onClick={() => setRulesOpen(true)} />
           </Section>
 
+          <Section title="Application">
+            <LinkRow
+              icon={<Download size={20} />}
+              label={updateAvailable ? 'Mise à jour disponible' : 'Rechercher une mise à jour'}
+              hint={`Version ${CHANGELOG[0]?.version ?? ''}`}
+              onClick={() => setSheet('update')}
+              badge={updateAvailable}
+            />
+            <LinkRow icon={<Sparkles size={20} />} label="Nouveautés" hint="Ce qui a changé à chaque version" onClick={() => setSheet('changelog')} />
+            <LinkRow
+              icon={<Bug size={20} />}
+              label="Journal d’erreurs"
+              hint={errorCount === 0 ? 'Aucune erreur' : `${errorCount} erreur${errorCount > 1 ? 's' : ''} enregistrée${errorCount > 1 ? 's' : ''}`}
+              onClick={() => setSheet('errors')}
+            />
+          </Section>
+
           <Section title="Données">
             <LinkRow
               icon={<Trash2 size={20} />}
@@ -169,6 +196,10 @@ export function SettingsScreen() {
           <p className="px-1 text-center text-xs text-faint">PoolStory · fonctionne hors ligne, rien ne quitte ton téléphone</p>
         </div>
       </div>
+
+      <UpdateSheet open={sheet === 'update'} onClose={() => setSheet(null)} />
+      <ChangelogSheet open={sheet === 'changelog'} onClose={() => setSheet(null)} />
+      <ErrorLogSheet open={sheet === 'errors'} onClose={() => setSheet(null)} />
 
       <Sheet open={rulesOpen} title={RULES_TITLE} onClose={() => setRulesOpen(false)}>
         <div className="flex flex-col gap-5">

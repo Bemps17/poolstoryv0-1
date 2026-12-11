@@ -20,7 +20,7 @@ Firebase (auth, Firestore, Storage), multijoueur, leaderboards, Play Store, ré�
 ## Stack
 
 React 19, TypeScript strict, Vite (rolldown-vite), Tailwind 4, Zustand 5 (persisté en localStorage), Three.js (`@react-three/fiber`) pour la vue 3D, Framer Motion, Lucide.
-Android : **Capacitor** (`capacitor.config.ts`, dossier `android/`, appId `com.poolstory.app`). Plugins : `@capacitor/share`, `@capacitor/filesystem`.
+Android : **Capacitor** (`capacitor.config.ts`, dossier `android/`, appId `com.poolstory.app`). Plugins : `@capacitor/app`, `@capacitor/share`, `@capacitor/filesystem`, et le plugin local `ApkInstaller` (`android/app/src/main/java/com/poolstory/app/`). Pas de service worker dans l'app Android (seulement dans le navigateur).
 
 ## Commandes
 
@@ -38,11 +38,17 @@ npm run android:sync   # build + copie dans android/
 
 Avant tout commit : `npm run lint && npm test && npm run build` doivent passer.
 
-### APK
+### APK, versions et mises à jour
 
 Le SDK Android **n'est pas disponible** dans les sessions cloud (`dl.google.com` bloqué). Ne pas essayer de lancer `gradlew` ici.
-L'APK est compilé par GitHub Actions (`.github/workflows/android-apk.yml`) à chaque push sur `master` ou `claude/**`. Artefact : `poolstory-debug-apk`.
+L'APK est compilé par GitHub Actions (`.github/workflows/android-apk.yml`) à chaque push sur `master` ou `claude/**`. Artefact : `poolstory-apk`.
 Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-apk.yml/runs?per_page=1`.
+
+- **Signature** : la clé de release est dans les secrets GitHub (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`), jamais dans le dépôt. Avec la clé, le CI produit un APK signé et publie une **Release** `build-<n>` ; sans clé, un APK debug et pas de Release.
+- **Versions** : `versionCode` = numéro du run GitHub (toujours croissant), `versionName` = `version` de `package.json`.
+- **Mise à jour dans l'app** : `src/services/updater.ts` lit la dernière Release, télécharge l'APK et l'ouvre avec le plugin natif `ApkInstallerPlugin.java`.
+- **Changelog** : toute modification visible par le joueur ajoute une puce en français dans `CHANGELOG.md` (section la plus haute). Nouvelle version : nouvelle section `## x.y.z — date` **et** même numéro dans `package.json` (un test le vérifie). Cette section devient les notes de la Release et l'écran « Nouveautés ».
+- **Journal d'erreurs** : `src/services/errorReporting.ts` enregistre erreurs, promesses rejetées, `console.error` et plantages React (`ErrorBoundary`) dans `useErrorLogStore`. Pour diagnostiquer un bug signalé, demander à l'utilisateur de partager le journal (Réglages › Journal d'erreurs).
 
 ## Architecture
 
@@ -62,6 +68,7 @@ src/
   stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),
                        #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore,
                        #   usePracticeStore (exercice en cours, réussites)
+  services/            # appInfo (version), updater (mises à jour), changelog, errorReporting
   types/index.ts       # types partagés (Ball, SavedTable…)
   utils/               # canvas.ts (dessin), physics.ts, helpers.ts
 ```

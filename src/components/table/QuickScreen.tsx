@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X } from 'lucide-react';
+import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { Sheet } from '../ui/Sheet';
@@ -16,6 +16,8 @@ import { vibrate } from '../../utils/helpers';
 import { usePracticeStore } from '../../stores/usePracticeStore';
 import { EXERCISES } from '../../data/exercises';
 import { ExerciseSheet } from '../exercises/ExerciseSheet';
+import { useUpdateStore } from '../../stores/useUpdateStore';
+import { UpdateSheet } from '../settings/UpdateSheet';
 
 const QUICK_BALLS: BallColor[] = ['white', 'red', 'yellow', 'black'];
 
@@ -45,6 +47,8 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
   const activeExercise = usePracticeStore((s) => EXERCISES.find((e) => e.id === s.activeId) ?? null);
   const setActiveExercise = usePracticeStore((s) => s.setActive);
   const [exerciseOpen, setExerciseOpen] = useState(false);
+  const updateAvailable = useUpdateStore((s) => s.status === 'available');
+  const [updateOpen, setUpdateOpen] = useState(false);
 
   // On this screen a touch on the table always moves balls
   useEffect(() => setMode('balls'), [setMode]);
@@ -143,8 +147,14 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
         aria-label="Barre de la table"
         className="flex shrink-0 items-center justify-between gap-1.5 border-t border-line px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] landscape:flex-col landscape:justify-center landscape:border-t-0 landscape:border-l landscape:px-2 landscape:py-2"
       >
-        <button type="button" onClick={() => setMenuOpen(true)} aria-label="Menu" className={`${barButton} bg-surface text-ink`}>
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label={updateAvailable ? 'Menu, mise à jour disponible' : 'Menu'}
+          className={`${barButton} relative bg-surface text-ink`}
+        >
           <Menu size={22} />
+          {updateAvailable && <span className="absolute top-2 right-2 size-2.5 rounded-full bg-brass" aria-hidden="true" />}
         </button>
         <button
           type="button"
@@ -202,6 +212,11 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
 
       <Sheet open={menuOpen} title={current?.name ?? 'Table'} onClose={() => setMenuOpen(false)}>
         <div className="flex flex-col gap-2">
+          {updateAvailable && (
+            <button type="button" className={`${menuRow} bg-brass/15 text-brass`} onClick={closeMenuThen(() => setUpdateOpen(true))}>
+              <Download size={20} aria-hidden="true" /> Mise à jour disponible
+            </button>
+          )}
           <button type="button" className={menuRow} onClick={closeMenuThen(save)}>
             <Save size={20} aria-hidden="true" /> {current ? 'Enregistrer' : 'Enregistrer la position'}
           </button>
@@ -251,6 +266,8 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           </button>
         </div>
       </Sheet>
+
+      <UpdateSheet open={updateOpen} onClose={() => setUpdateOpen(false)} />
 
       <ExerciseSheet exercise={exerciseOpen ? activeExercise : null} onClose={() => setExerciseOpen(false)} />
 

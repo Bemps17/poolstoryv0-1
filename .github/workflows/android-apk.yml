@@ -5,9 +5,17 @@ on:
     branches: [master, 'claude/**']
   workflow_dispatch:
 
+# Publishing a GitHub Release (in-app updates) needs write access to the repository contents
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # versionCode must always increase for Android to accept an update: use the run number
+      VERSION_CODE: ${{ github.run_number }}
+      HAS_SIGNING_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,16 +34,53 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
+      - name: Version
+        run: echo "VERSION_NAME=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_APP_VERSION: ${{ env.VERSION_NAME }}
+          VITE_BUILD_NUMBER: ${{ github.run_number }}
       - run: npx cap sync android
 
-      - name: Build debug APK
+      # Signed release: same key every time, so each APK installs as an update
+      - name: Build signed release APK
+        if: env.HAS_SIGNING_KEY == 'true'
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/poolstory.apk"
+          rm "$RUNNER_TEMP/release.jks"
+
+      # Without the key (forks, first setup): unsigned debug build, no release
+      - name: Build debug APK
+        if: env.HAS_SIGNING_KEY != 'true'
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/poolstory.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: poolstory-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: poolstory-apk
+          path: ${{ runner.temp }}/poolstory.apk
+
+      # The app checks the latest release to offer updates. Notes: the newest CHANGELOG.md section.
+      - name: Publish release
+        if: env.HAS_SIGNING_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > "$RUNNER_TEMP/notes.md"
+          gh release create "build-$VERSION_CODE" "$RUNNER_TEMP/poolstory.apk" \
+            --target "$GITHUB_SHA" \
+            --title "PoolStory $VERSION_NAME (build $VERSION_CODE)" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --latest

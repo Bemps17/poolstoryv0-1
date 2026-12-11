@@ -13,8 +13,9 @@ android {
     defaultConfig {
         applicationId "com.poolstory.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Set by CI: VERSION_CODE = GitHub run number (always increasing), VERSION_NAME = package.json version
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)
+        versionName(System.getenv("VERSION_NAME") ?: "dev")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,9 +23,24 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing key: provided by CI from GitHub secrets, never stored in the repository.
+    // The same key must sign every release, otherwise Android refuses to update the app.
+    def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled true
+            if (keystorePath) signingConfig signingConfigs.release
+            // The app is mostly web code: shrinking Java saves little and risks stripping plugins
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

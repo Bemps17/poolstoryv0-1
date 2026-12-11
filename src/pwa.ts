@@ -7,7 +7,7 @@ const updateSW = registerSW({
     console.log('App ready to work offline');
   },
   onNeedRefresh() {
-    if (confirm('New content available. Reload?')) {
+    if (confirm('Une nouvelle version est disponible. Recharger ?')) {
       updateSW(true);
     }
   },

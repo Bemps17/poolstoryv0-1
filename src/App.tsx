@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 import { TableScreen } from './components/table/TableScreen';
@@ -11,6 +11,9 @@ import { handleBack } from './hooks/useBackHandler';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { useNavStore } from './stores/useNavStore';
 import { THEMES } from './config/constants';
+import { useUpdateStore } from './stores/useUpdateStore';
+import { getAppVersion } from './services/appInfo';
+import { ChangelogSheet } from './components/settings/ChangelogSheet';
 
 function App() {
   const canvasRef = useRef<CanvasHandle>(null);
@@ -42,20 +45,35 @@ function App() {
     };
   }, []);
 
+  // After an update: show what's new once. Then look for a newer version, at most once a day.
+  const [whatsNew, setWhatsNew] = useState(false);
+  useEffect(() => {
+    void getAppVersion().then(({ build }) => {
+      const { lastSeenBuild, setLastSeenBuild, lastCheck, check } = useUpdateStore.getState();
+      if (build > lastSeenBuild) {
+        if (lastSeenBuild > 0) setWhatsNew(true);
+        setLastSeenBuild(build);
+      }
+      if (Capacitor.isNativePlatform() && Date.now() - lastCheck > 24 * 3600 * 1000) void check();
+    });
+  }, []);
+
   const openSettings = () => go('settings');
 
-  switch (screen) {
-    case 'table':
-      return <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />;
-    case 'library':
-      return <LibraryScreen />;
-    case 'exercises':
-      return <ExercisesScreen />;
-    case 'settings':
-      return <SettingsScreen />;
-    default:
-      return <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />;
-  }
+  const screens = {
+    quick: <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />,
+    table: <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />,
+    library: <LibraryScreen />,
+    exercises: <ExercisesScreen />,
+    settings: <SettingsScreen />,
+  };
+
+  return (
+    <>
+      {screens[screen]}
+      <ChangelogSheet open={whatsNew} onClose={() => setWhatsNew(false)} onlyLatest />
+    </>
+  );
 }
 
 export default App;

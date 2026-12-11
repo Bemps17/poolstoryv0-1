@@ -76,7 +76,8 @@ Fait quand : je crée un exercice à partir d'une position de débrief, je le re
 - [ ] Ouvrir un `.poolstory.json` reçu directement dans l'app (intent Android)
 - [ ] Sauvegarde et restauration de toutes les données (un fichier)
 - [ ] Revue d'accessibilité : contraste, tailles tactiles (relecteur)
-- [ ] APK de release signé, pour mettre à jour sans désinstaller. La clé est stockée en secret GitHub, jamais dans le dépôt
+- [~] APK de release signé, pour mettre à jour sans désinstaller. La clé est stockée en secret GitHub, jamais dans le dépôt (CI et app prêts, secrets à ajouter)
+- [x] Mise à jour depuis l'app (Releases GitHub), écran Nouveautés (`CHANGELOG.md`), journal d'erreurs
 
 ---
 

@@ -1,0 +1,30 @@
+# Nouveautés de PoolStory
+
+Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
+Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
+
+## 0.6.0 — 11 décembre 2026
+- Mise à jour depuis l'app : Réglages › Rechercher une mise à jour télécharge et installe la dernière version.
+- Écran « Nouveautés », affiché aussi après chaque mise à jour.
+- Journal d'erreurs : l'app garde la trace de ses erreurs, à consulter et partager depuis les Réglages.
+
+## 0.5.0 — 11 décembre 2026
+- Nouveau style « salle de billard » : fond sombre, texte ivoire, tapis et laiton.
+- Trois tapis au choix : Apollo, Bleu tournoi, Vert club.
+- Nouvel écran Réglages, avec les règles du billard anglais en français.
+- 13 exercices de billard anglais avec consignes, critère de réussite et compteur réussi / raté.
+
+## 0.4.0 — 11 décembre 2026
+- La table en plein écran devient l'écran d'accueil, avec la blanche, une rouge, une jaune et la noire.
+- Vue 3D : billes déplaçables au doigt, fonctionne hors ligne.
+
+## 0.3.0 — 10 décembre 2026
+- Enregistrer, renommer, dupliquer et supprimer des positions.
+- Mode Dessin : flèches, lignes, zones, bille fantôme et texte.
+- Bouton retour d'Android.
+
+## 0.2.0 — 10 décembre 2026
+- Refonte graphique et table identique en portrait et en paysage.
+
+## 0.1.0 — 10 décembre 2026
+- Première version Android.
