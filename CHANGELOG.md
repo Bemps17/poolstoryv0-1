@@ -3,6 +3,10 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.12.0 — 11 décembre 2026
+- Pendant la lecture d'un coup, les billes portent des repères qui tournent avec elles, en 2D comme en 3D : on voit une bille rouler, et une blanche qui glisse sans tourner (stop, rétro juste après le choc).
+- La blanche a six points rouges, la rouge et la jaune une pastille, la noire un rond blanc.
+
 ## 0.11.0 — 11 décembre 2026
 - Blanche virtuelle (menu › Blanche virtuelle) : touche la table pour viser, choisis la force de 1 à 10, le point de frappe sur la blanche et l'inclinaison de la queue.
 - La trajectoire prévue de chaque bille s'affiche en pointillés pendant que tu vises, avec la bille fantôme au premier contact et le point d'arrêt.
