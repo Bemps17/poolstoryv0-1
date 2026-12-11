@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PoolStory · placer les billes, débriefer la partie</title>
+  <meta name="description" content="App Android gratuite pour placer les billes d'une position de billard anglais en quelques secondes, en 2D ou en 3D, débriefer un match et s'entraîner avec des exercices." />
+  <meta name="theme-color" content="#0B1112" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PoolStory · l'app pour débriefer tes parties de billard anglais" />
+  <meta property="og:description" content="Place les billes en quelques secondes, en 2D ou en 3D. Enregistre tes positions et entraîne-toi. Gratuit, Android, hors ligne." />
+  <meta property="og:image" content="https://poolstory-android.vercel.app/assets/og.png" />
+  <meta property="og:url" content="https://poolstory-android.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Inter'; src: url('/assets/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'Space Grotesk'; src: url('/assets/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+    :root {
+      --ground: #0B1112; --surface: #131C1D; --surface-2: #1A2627; --line: #263536;
+      --ink: #F2EFE6; --ink-soft: #CCD5D0; --muted: #93A39E; --faint: #5B6B68;
+      --accent: #4CC2B5; --accent-ink: #032220; --felt: #1B6F7A; --brass: #D7A84E;
+      --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { overflow-x: clip; }
+    body {
+      margin: 0; background: var(--ground); color: var(--ink);
+      font: 400 16px/1.55 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+    /* Header */
+    header { padding: max(18px, env(safe-area-inset-top)) 0 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); text-decoration: none; letter-spacing: -0.01em; }
+    .brand img { width: 34px; height: 34px; }
+
+    /* Hero */
+    .hero {
+      position: relative; display: grid; gap: 40px; align-items: center;
+      grid-template-columns: 1.1fr 0.9fr; padding: 56px 0 72px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 60% 70% at 75% 50%, rgba(27, 111, 122, 0.5), transparent 70%);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--brass); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--brass); }
+    h1 { font: 700 clamp(38px, 6vw, 64px)/1.02 var(--display); letter-spacing: -0.03em; margin: 14px 0 18px; text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 18px; color: var(--ink-soft); max-width: 34em; margin: 0 0 30px; }
+
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px;
+      border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+      font: 600 17px/1 var(--display); text-decoration: none; border: 0; cursor: pointer;
+      box-shadow: 0 10px 30px -10px rgba(76, 194, 181, 0.6);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(76, 194, 181, 0.75); }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 20px; height: 20px; }
+    .btn[aria-disabled='true'] { background: var(--surface-2); color: var(--muted); box-shadow: none; pointer-events: none; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .meta strong { color: var(--ink-soft); font-weight: 600; }
+
+    .phone {
+      justify-self: center; width: min(310px, 78vw); aspect-ratio: 393 / 852; border-radius: 42px; padding: 10px;
+      background: linear-gradient(160deg, #2b3a3b, #0f1617); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.06);
+      transform: rotate(2.5deg);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 33px; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font: 700 clamp(28px, 4vw, 38px)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 12px; }
+    .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
+
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .feature { background: var(--surface); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .feature .shot { aspect-ratio: 393 / 560; overflow: hidden; background: var(--surface-2); }
+    .feature .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .feature div.txt { padding: 18px 18px 22px; }
+    .feature h3 { font: 600 18px/1.25 var(--display); margin: 0 0 6px; }
+    .feature p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .steps li { background: var(--surface); border-radius: 22px; padding: 24px; counter-increment: step; }
+    .steps li::before {
+      content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--felt); color: var(--ink); font: 700 17px/1 var(--display); margin-bottom: 14px;
+    }
+    .steps h3 { font: 600 18px/1.25 var(--display); margin: 0 0 6px; }
+    .steps p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    .note { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(215, 168, 78, .35); background: rgba(215, 168, 78, .07); color: var(--ink-soft); font-size: 15px; }
+    .note strong { color: var(--brass); }
+
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+    .faq h3 { font: 600 17px/1.3 var(--display); margin: 0 0 4px; }
+    .faq p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
+
+    #notes { background: var(--surface); border-radius: 22px; padding: 24px 26px; }
+    #notes h3 { font: 600 18px/1.25 var(--display); margin: 0 0 4px; }
+    #notes .date { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    #notes ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+    #notes li { margin: 4px 0; }
+    #notes li::marker { color: var(--brass); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 max(28px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+
+    .desktop-hint { display: none; color: var(--muted); font-size: 14px; margin-top: 14px; }
+    @media (hover: hover) and (pointer: fine) { .desktop-hint { display: block; } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: left; }
+      .phone { transform: none; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .steps, .faq { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
+      .feature { flex-direction: row; }
+      .feature .shot { width: 38%; flex-shrink: 0; aspect-ratio: auto; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34" />PoolStory</a>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">Billard anglais · Android</span>
+        <h1>Place les billes.<br /><em>Refais la partie.</em></h1>
+        <p class="lead">PoolStory montre une position de billard en quelques secondes&nbsp;: la blanche, la rouge, la jaune et la noire sur une table en plein écran, en 2D ou en 3D. Pour débriefer un match, expliquer un coup ou s'entraîner.</p>
+        <div class="cta">
+          <a class="btn" id="download" href="https://github.com/Bemps17/poolstoryv0-1/releases/latest/download/poolstory.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            <span id="download-label">Télécharger l'APK</span>
+          </a>
+          <span class="meta" id="meta">Gratuit · Android 8 et plus · sans compte</span>
+        </div>
+        <p class="desktop-hint">Sur ordinateur&nbsp;? Ouvre cette page sur ton téléphone Android pour installer l'app.</p>
+      </div>
+      <div class="phone"><img src="/assets/table2d.webp" alt="La table en plein écran avec la blanche, deux rouges, une zone cible et une flèche" width="393" height="852" fetchpriority="high" /></div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Ce que fait l'app</h2>
+        <p class="sub">Une seule priorité&nbsp;: poser les billes vite. Le reste est à un geste.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="shot"><img src="/assets/table2d.webp" alt="" loading="lazy" width="393" height="852" /></div>
+            <div class="txt"><h3>Table en plein écran</h3><p>Touche une bille pour la poser, fais-la glisser au doigt. Annuler, rétablir, table vide.</p></div>
+          </article>
+          <article class="feature">
+            <div class="shot"><img src="/assets/table3d.webp" alt="" loading="lazy" width="393" height="852" /></div>
+            <div class="txt"><h3>Vue 3D</h3><p>La même position en relief, à tourner du doigt. Les billes se déplacent aussi en 3D.</p></div>
+          </article>
+          <article class="feature">
+            <div class="shot"><img src="/assets/dessin.webp" alt="" loading="lazy" width="393" height="852" /></div>
+            <div class="txt"><h3>Positions et dessin</h3><p>Enregistre tes positions, trace flèches, zones et bille fantôme, partage l'image.</p></div>
+          </article>
+          <article class="feature">
+            <div class="shot"><img src="/assets/fiche.webp" alt="" loading="lazy" width="393" height="852" /></div>
+            <div class="txt"><h3>13 exercices</h3><p>Des exercices de billard anglais avec consignes, critère de réussite et compteur réussi / raté.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Installer en 3 étapes</h2>
+        <p class="sub">L'app n'est pas sur le Play Store&nbsp;: on l'installe directement depuis le fichier APK.</p>
+        <ol class="steps">
+          <li><h3>Télécharge</h3><p>Depuis ton téléphone Android, touche «&nbsp;Télécharger l'APK&nbsp;» en haut de cette page.</p></li>
+          <li><h3>Autorise</h3><p>Ouvre le fichier. Android demande d'autoriser l'installation depuis ton navigateur&nbsp;: accepte, puis reviens en arrière.</p></li>
+          <li><h3>Installe</h3><p>Touche «&nbsp;Installer&nbsp;» puis «&nbsp;Ouvrir&nbsp;». C'est prêt, même sans connexion.</p></li>
+        </ol>
+        <p class="note"><strong>Mises à jour&nbsp;:</strong> plus besoin de revenir ici. L'app prévient quand une nouvelle version sort, et l'installe depuis Réglages › Rechercher une mise à jour.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Bon à savoir</h2>
+        <div class="faq">
+          <div>
+            <h3>C'est gratuit&nbsp;?</h3>
+            <p>Oui, sans publicité et sans abonnement.</p>
+            <h3>Il faut un compte&nbsp;?</h3>
+            <p>Non. Tout reste sur ton téléphone et l'app marche hors ligne, au fond de la salle comme ailleurs.</p>
+            <h3>Et mes données&nbsp;?</h3>
+            <p>L'app ne collecte rien. Pour changer de téléphone, Réglages › Sauvegarder et restaurer met tes positions dans un fichier.</p>
+          </div>
+          <div>
+            <h3>Quel billard&nbsp;?</h3>
+            <p>Le billard anglais (blackball / 8-ball), règles Ultimate Pool, sur une table aux vraies proportions.</p>
+            <h3>Et sur iPhone&nbsp;?</h3>
+            <p>Pas pour l'instant&nbsp;: PoolStory est une app Android.</p>
+            <h3>Android affiche un avertissement</h3>
+            <p>C'est normal pour toute app installée hors du Play Store. Le code de l'app est public sur GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes-section" hidden>
+      <div class="wrap">
+        <h2>Nouveautés</h2>
+        <div id="notes"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>PoolStory · fait par un joueur, pour les joueurs</span>
+      <a href="https://github.com/Bemps17/poolstoryv0-1">Code source</a>
+    </footer>
+  </div>
+
+  <script>
+    // Version, size and notes of the latest release. Without a published release yet, the button waits.
+    (async () => {
+      const btn = document.getElementById('download');
+      const label = document.getElementById('download-label');
+      const meta = document.getElementById('meta');
+      try {
+        const res = await fetch('https://api.github.com/repos/Bemps17/poolstoryv0-1/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+        if (res.status === 404) {
+          btn.setAttribute('aria-disabled', 'true');
+          btn.removeAttribute('href');
+          label.textContent = 'Bientôt disponible';
+          meta.textContent = 'La première version publique arrive très vite.';
+          return;
+        }
+        if (!res.ok) return; // keep the static link
+        const rel = await res.json();
+        const apk = (rel.assets || []).find((a) => a.name.endsWith('.apk'));
+        if (apk) btn.href = apk.browser_download_url;
+        const version = (rel.name || '').match(/\d+\.\d+\.\d+/)?.[0];
+        const size = apk ? ` · ${(apk.size / 1048576).toFixed(1).replace('.', ',')} Mo` : '';
+        meta.innerHTML = `${version ? `Version <strong>${version}</strong>` : 'Dernière version'}${size} · gratuit · sans compte`;
+
+        const items = (rel.body || '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
+        if (items.length) {
+          const box = document.getElementById('notes');
+          const h = document.createElement('h3');
+          h.textContent = version ? `Version ${version}` : 'Dernière version';
+          const d = document.createElement('p');
+          d.className = 'date';
+          d.textContent = new Date(rel.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+          const ul = document.createElement('ul');
+          for (const t of items) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+          box.append(h, d, ul);
+          document.getElementById('notes-section').hidden = false;
+        }
+      } catch { /* offline or rate-limited: the static link still works */ }
+    })();
+  </script>
+</body>
+</html>
