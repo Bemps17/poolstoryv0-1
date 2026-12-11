@@ -100,11 +100,11 @@ But : voir le coup se jouer, en 2D ou en 3D, au ralenti ou en vitesse réelle : 
 
 ### Étapes
 
-- [ ] M1 Noyau : une bille seule. Frappe de queue (force, point de frappe, élévation, rejet), glissement puis roulement, rétro qui s'use, effet latéral, arrêt. Tests (architecte puis developpeur)
-- [ ] M2 Contacts : billes entre elles (avec bille lancée), bandes (Han), poches. Tests 90°, 30°, reflet, doublé
-- [ ] M3 Lecteur : enregistrement, play / pause, vitesses ×0,25, ×0,5, ×1, rejouer, curseur de temps, traces des trajectoires. Rendu sur la table 2D
-- [ ] M4 Rendu 3D : billes qui roulent et tournent visiblement (rotation exportée par le moteur), caméra qui suit en option
-- [ ] M5 Tutoriels animés : chaque schéma reçoit son coup ; « Voir sur la table » ouvre la table avec le bouton lecture. Les tests vérifient que l'animation correspond au texte (stop à 90°, coulé à 30°, rebond plus long avec l'effet qui accompagne…)
+- [x] M1 Noyau : une bille seule. Frappe de queue (force, point de frappe, élévation, rejet), glissement puis roulement, rétro qui s'use, effet latéral, arrêt. Tests (architecte puis developpeur)
+- [x] M2 Contacts : billes entre elles (avec bille lancée), bandes (Han), poches. Tests 90°, 30°, reflet, doublé
+- [x] M3 Lecteur : enregistrement, play / pause, vitesses ×0,25, ×0,5, ×1, rejouer, curseur de temps, traces des trajectoires. Rendu sur la table 2D
+- [x] M4 Rendu 3D : billes qui roulent et tournent visiblement (rotation exportée par le moteur), caméra qui suit en option
+- [x] M5 Tutoriels animés : chaque schéma reçoit son coup ; « Voir sur la table » ouvre la table avec le bouton lecture. Les tests vérifient que l'animation correspond au texte (stop à 90°, coulé à 30°, rebond plus long avec l'effet qui accompagne…)
 - [ ] M6 Blanche virtuelle : viser au doigt, curseur de force, point de frappe sur la blanche vue de face, élévation, trajectoire prévue en pointillés, puis lecture
 - [ ] Relecture (relecteur), parcours mobile (testeur-mobile), réglage des coefficients sur table réelle avec l'utilisateur
 
