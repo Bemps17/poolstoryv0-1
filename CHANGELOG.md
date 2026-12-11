@@ -3,6 +3,11 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.11.0 — 11 décembre 2026
+- Blanche virtuelle (menu › Blanche virtuelle) : touche la table pour viser, choisis la force de 1 à 10, le point de frappe sur la blanche et l'inclinaison de la queue.
+- La trajectoire prévue de chaque bille s'affiche en pointillés pendant que tu vises, avec la bille fantôme au premier contact et le point d'arrêt.
+- « Jouer le coup » le lance au ralenti avec le lecteur, en 2D ou en 3D. Les flèches ‹ › affinent la visée d'un quart de degré.
+
 ## 0.10.0 — 11 décembre 2026
 - Moteur physique : dans les tutoriels, « Voir le coup sur la table » ouvre la position avec un bouton lecture. Le coup est calculé (glisse, roule, effets, rejet, bandes, poches) et joué sur la table, en 2D comme en 3D.
 - Vitesses de lecture ×¼, ×½ et ×1, bouton rejouer, curseur de temps et traces des trajectoires.

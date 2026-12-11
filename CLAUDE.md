@@ -68,6 +68,7 @@ src/
   config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES (tapis : Apollo, Bleu tournoi, Vert club)
   data/                # exercises.ts (exercices de billard anglais, testés), tutorials.ts (tutoriels, schémas testés), rules.ts (règles en français)
   hooks/               # useCanvas, useDragBall, useAnnotationInput, useBackHandler…
+  physics/             # moteur physique (frappe, tapis, chocs, bandes, poches), testé ; tableShot = coup dans le repère de la table
   rules/               # règles et rack de l'Ultimate Pool
   stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),
                        #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore,
