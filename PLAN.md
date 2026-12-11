@@ -81,6 +81,35 @@ Fait quand : je crée un exercice à partir d'une position de débrief, je le re
 
 ---
 
+## M — Moteur physique et tutoriels animés
+
+But : voir le coup se jouer, en 2D ou en 3D, au ralenti ou en vitesse réelle : comment la blanche prend son effet, comment la bille part, comment chacune revient de la bande. Ensuite, jouer soi-même une « blanche virtuelle » (force, point de frappe, élévation).
+
+### Choix techniques
+
+- **Moteur maison en TypeScript, sans dépendance** (`src/physics/`, sans React). Les moteurs génériques (Rapier, cannon-es, Ammo) ne savent pas faire ce qui compte au billard : glisser puis rouler, effets, effet transmis, rejet, rebond sur une bande à hauteur de bille. Ils sont lourds (WASM) et difficiles à régler.
+- **Modèles publiés**, ceux de pooltool (Python, licence MIT) et de Dr Dave Alciatore :
+  - bille sur le tapis : glissement (μ ≈ 0,2), roulement (μ ≈ 0,01), rotation sur place, vitesse angulaire en 3D (la courbe vient d'elle-même quand la queue est levée) ;
+  - frappe de queue : vitesse et effet selon le point de frappe, rejet selon la masse du bout de flèche, élévation ;
+  - choc entre billes avec frottement (bille lancée, effet transmis), restitution ≈ 0,95 ;
+  - bande : modèle de Han (2005), contact à hauteur de bille, restitution ≈ 0,85 ;
+  - poches et mâchoires d'après `DISCIPLINES` (coin 86 mm, milieu 102 mm) ; blanche de 47,6 mm et billes de 50,8 mm.
+- **Calcul d'abord, affichage ensuite** : le moteur calcule tout le coup (pas fixe de 0,5 ms, détection continue des contacts) et rend un enregistrement : positions et rotations à 120 images/s, et la liste des événements (contact, bande, poche, passage au roulement). Le lecteur rejoue cet enregistrement à n'importe quelle vitesse et peut revenir en arrière. Même coup = même résultat (déterministe, testable).
+- **Validation** : tests de lois physiques (vitesse de roulement = 5/7 de la vitesse de départ pour une frappe au centre, stop à 90°, règle des 30°, rebond symétrique sans effet, énergie qui ne fait que baisser). En option, comparaison avec pooltool sur des coups de référence générés hors de l'app.
+- Calcul dans un Web Worker seulement si un coup dépasse 50 ms sur téléphone.
+
+### Étapes
+
+- [ ] M1 Noyau : une bille seule. Frappe de queue (force, point de frappe, élévation, rejet), glissement puis roulement, rétro qui s'use, effet latéral, arrêt. Tests (architecte puis developpeur)
+- [ ] M2 Contacts : billes entre elles (avec bille lancée), bandes (Han), poches. Tests 90°, 30°, reflet, doublé
+- [ ] M3 Lecteur : enregistrement, play / pause, vitesses ×0,25, ×0,5, ×1, rejouer, curseur de temps, traces des trajectoires. Rendu sur la table 2D
+- [ ] M4 Rendu 3D : billes qui roulent et tournent visiblement (rotation exportée par le moteur), caméra qui suit en option
+- [ ] M5 Tutoriels animés : chaque schéma reçoit son coup ; « Voir sur la table » ouvre la table avec le bouton lecture. Les tests vérifient que l'animation correspond au texte (stop à 90°, coulé à 30°, rebond plus long avec l'effet qui accompagne…)
+- [ ] M6 Blanche virtuelle : viser au doigt, curseur de force, point de frappe sur la blanche vue de face, élévation, trajectoire prévue en pointillés, puis lecture
+- [ ] Relecture (relecteur), parcours mobile (testeur-mobile), réglage des coefficients sur table réelle avec l'utilisateur
+
+Fait quand : dans le tutoriel des effets, je lance le coulé, le stop et le rétro au ralenti en 2D puis en 3D, et la blanche fait ce que dit le texte ; puis je joue moi-même un coup avec effet en haut à gauche et je vois la blanche et la bille revenir des bandes.
+
 ## Hors périmètre
 
 Firebase, comptes, multijoueur, classements, Play Store. À rediscuter seulement si un besoin réel apparaît, par exemple synchroniser plusieurs appareils.
