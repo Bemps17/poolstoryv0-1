@@ -1,5 +1,6 @@
 import type { Annotation, Ball, TablePoint } from '../types';
-import type { BallColor } from '../config/constants';
+import { DISCIPLINES, type BallColor } from '../config/constants';
+import type { ShotVariant } from '../stores/useReplayStore';
 
 /**
  * Built-in lessons on billiard physics: the hit, spin, cue ball deflection, cushions.
@@ -24,6 +25,8 @@ export interface TutorialDiagram {
   balls: Ball[];
   annotations: Annotation[];
   caption: string;
+  /** Strokes the physics engine plays on this position (one chip per variant). */
+  shots?: ShotVariant[];
 }
 
 export interface TutorialSection {
@@ -51,9 +54,12 @@ export interface Tutorial {
 // Geometry, in millimetres
 // ---------------------------------------------------------------------------
 
-const L = 1830;
-const W = 910;
-const R = 25.4;
+const U = DISCIPLINES.ultimatePool;
+const L = U.tableWidth;
+const W = U.tableHeight;
+const R = U.ballDiameter / 2;
+/** The Ultimate Pool cue ball is smaller (47.6 mm). */
+const RC = U.cueBallDiameter / 2;
 /** y of a ball's centre when it touches the cushion at y = 0. */
 const RAIL = R / W;
 
@@ -101,6 +107,11 @@ const arrow = (from: TablePoint, to: TablePoint, color = WHITE): Annotation => (
 const line = (from: TablePoint, to: TablePoint, color = WHITE): Annotation => ({ id: nextId('a'), kind: 'line', from, to, color });
 const ghost = (at: TablePoint, color = WHITE): Annotation => ({ id: nextId('a'), kind: 'ghost', at, color });
 const zone = (at: TablePoint, radius = 0.028, color = AMBER): Annotation => ({ id: nextId('a'), kind: 'zone', center: at, radius, color });
+/** A stroke for the physics engine: aim point, force 1–10, striking point (fractions of the radius), elevation. */
+const shot = (label: string, aim: TablePoint, force: number, opts: { side?: number; height?: number; elevation?: number } = {}): ShotVariant => ({
+  label,
+  strike: { aim, force, ...opts },
+});
 
 /**
  * A cut shot: object ball `obj` to `pocket`, cut angle `cut` (degrees, sign picks the side),
@@ -108,7 +119,7 @@ const zone = (at: TablePoint, radius = 0.028, color = AMBER): Annotation => ({ i
  */
 function cutShot(obj: TablePoint, pocket: TablePoint, cut: number, dist: number) {
   const n = unit(sub(mm(pocket), mm(obj))); // object ball direction
-  const ghostPos = tp(sub(mm(obj), scale(n, 2 * R)));
+  const ghostPos = tp(sub(mm(obj), scale(n, R + RC)));
   const dIn = rot(n, cut); // cue ball direction before contact
   const cue = tp(sub(mm(ghostPos), scale(dIn, dist)));
   const t = unit(sub(dIn, scale(n, dot(dIn, n)))); // tangent line: stun shot
@@ -121,6 +132,10 @@ function cutShot(obj: TablePoint, pocket: TablePoint, cut: number, dist: number)
 // ---------------------------------------------------------------------------
 
 const TR: TablePoint = { x: 1, y: 1 };
+/** Striking height for a stop: the cue ball must still slide when it reaches the object ball. */
+const STUN_CUT = 0.05;
+/** Side for running english off the bottom cushion in cushionSpinDiagram (sign checked by the tests). */
+const RUNNING = 0.5;
 const MID_BOTTOM: TablePoint = { x: 0.5, y: 1 };
 
 /** Half-ball cut (30°) into the top right corner. */
@@ -135,6 +150,7 @@ function contactDiagram(): TutorialDiagram {
       ghost(s.ghost),
       arrow(toward(red, TR, R + 10), toward(TR, red, 60), AMBER),
     ],
+    shots: [shot('', s.ghost, 4, { height: 0.2 })],
   };
 }
 
@@ -153,6 +169,7 @@ function anglesDiagram(): TutorialDiagram {
       arrow(step(s.ghost, s.t, R + 8), stepIn(s.ghost, s.t, 420), CHALK),
       arrow(step(s.ghost, roll, R + 8), stepIn(s.ghost, roll, 520), WHITE),
     ],
+    shots: [shot('Stop', s.ghost, 5, { height: STUN_CUT }), shot('Roulé', s.ghost, 4, { height: 0.35 })],
   };
 }
 
@@ -175,7 +192,8 @@ function straightDiagram(kind: 'stop' | 'follow' | 'draw'): TutorialDiagram {
     annotations.push(arrow(toward(red, cue, R + 30), toward(red, cue, 300), CHALK));
     caption = 'Rétro : la blanche revient vers toi.';
   }
-  return { caption, balls: [ball('red', red), ball('white', cue)], annotations };
+  const shots = { stop: [shot('Stop', red, 5)], follow: [shot('Coulé', red, 3, { height: 0.25 })], draw: [shot('Rétro', red, 4, { height: -0.45 })] }[kind];
+  return { caption, balls: [ball('red', red), ball('white', cue)], annotations, shots };
 }
 
 /** After a cut: where the cue ball goes with draw, stop and follow. */
@@ -195,6 +213,7 @@ function cutSpinDiagram(): TutorialDiagram {
       arrow(step(s.ghost, s.t, R + 8), stepIn(s.ghost, s.t, 400), CHALK),
       arrow(step(s.ghost, draw, R + 8), stepIn(s.ghost, draw, 360), RED),
     ],
+    shots: [shot('Coulé', s.ghost, 4, { height: 0.5 }), shot('Stop', s.ghost, 5, { height: STUN_CUT }), shot('Rétro', s.ghost, 6, { height: -0.45 })],
   };
 }
 
@@ -204,9 +223,10 @@ function squirtDiagram(): TutorialDiagram {
   const red: TablePoint = { x: 0.78, y: 0.5 };
   const off = step(red, { x: 0, y: -1 }, 70);
   return {
-    caption: 'Effet à droite : la blanche part à gauche de la ligne visée (pointillés) et manque la rouge. Angle exagéré pour qu’on le voie.',
+    caption: 'Effet à droite : la blanche part à gauche de la ligne visée (pointillés) et touche la rouge trop à gauche, ou la manque. Angle exagéré sur le schéma ; lance le coup pour voir l’angle réel.',
     balls: [ball('white', cue), ball('red', red)],
     annotations: [line(toward(cue, red, R + 12), toward(red, cue, R + 6)), arrow(toward(cue, off, R + 12), toward(off, cue, 0), RED)],
+    shots: [shot('Sans effet', red, 6, { elevation: 0 }), shot('Effet à droite', red, 6, { side: 0.6, elevation: 0 })],
   };
 }
 
@@ -226,6 +246,7 @@ function swerveDiagram(): TutorialDiagram {
       line(p1, p2, RED),
       arrow(p2, p3, RED),
     ],
+    shots: [shot('', red, 3, { side: 0.7, elevation: 8 })],
   };
 }
 
@@ -238,6 +259,7 @@ function squirtTestDiagram(): TutorialDiagram {
     caption: 'Vise le milieu de la bande du haut avec de l’effet à droite : l’écart entre le point visé et le point touché, c’est ton rejet.',
     balls: [ball('white', cue)],
     annotations: [line(toward(cue, aim, R + 12), aim), arrow(toward(cue, hit, R + 12), hit, RED), zone(aim, 0.02, CHALK)],
+    shots: [shot('Sans effet', aim, 3, { elevation: 0 }), shot('Effet à droite', aim, 3, { side: 0.6, elevation: 0 })],
   };
 }
 
@@ -250,21 +272,23 @@ function bounce(from: TablePoint, target: TablePoint): TablePoint {
 
 /** Escaping a snooker: the black hides the yellow, one cushion. */
 function mirrorDiagram(): TutorialDiagram {
-  const cue: TablePoint = { x: 0.24, y: 0.42 };
-  const black: TablePoint = { x: 0.5, y: 0.45 };
-  const yellow: TablePoint = { x: 0.76, y: 0.42 };
+  const cue: TablePoint = { x: 0.14, y: 0.42 };
+  const black: TablePoint = { x: 0.38, y: 0.45 };
+  const yellow: TablePoint = { x: 0.62, y: 0.42 };
   const b = bounce(cue, yellow);
   return {
-    caption: 'La noire cache la jaune. Vise le reflet de la jaune derrière la bande : la blanche touche la bande à mi-chemin et revient sur la jaune.',
+    caption: 'La noire cache la jaune. Vise le reflet de la jaune derrière la bande : la blanche touche la bande à mi-chemin et revient sur la jaune. Sur la table, la blanche roule et ressort un peu long : le coup vise quelques centimètres plus court.',
     balls: [ball('white', cue), ball('black', black), ball('yellow', yellow)],
     annotations: [arrow(toward(cue, b, R + 12), b), arrow(b, toward(yellow, b, R + 8))],
+    // A rolling cue ball comes off the cushion a little long: the stroke aims about 4 cm short of the mirror point.
+    shots: [shot('', { x: b.x - 0.02, y: b.y }, 3)],
   };
 }
 
 /** Same arrival, three rebounds: neutral, running side (longer), reverse side (shorter). */
 function cushionSpinDiagram(): TutorialDiagram {
-  const cue: TablePoint = { x: 0.26, y: 0.62 };
-  const b: TablePoint = { x: 0.5, y: RAIL };
+  const cue: TablePoint = { x: 0.12, y: 0.62 };
+  const b: TablePoint = { x: 0.36, y: RAIL };
   const vin = sub(mm(b), mm(cue));
   const out: V = { x: vin.x, y: -vin.y };
   // vin goes towards +x and -y: rotating `out` by -deg brings it closer to the cushion (longer angle)
@@ -277,6 +301,7 @@ function cushionSpinDiagram(): TutorialDiagram {
       arrow(b, step(b, rot(out, -14), 600), CHALK),
       arrow(b, step(b, rot(out, 16), 520), RED),
     ],
+    shots: [shot('Sans effet', b, 4), shot('Accompagne', b, 4, { side: RUNNING }), shot('Contraire', b, 4, { side: -RUNNING })],
   };
 }
 
@@ -295,6 +320,7 @@ function doubleDiagram(): TutorialDiagram {
       arrow(toward(red, b, R + 10), b, AMBER),
       arrow(b, toward(pocket, b, 40), AMBER),
     ],
+    shots: [shot('', s.ghost, 6)],
   };
 }
 
@@ -379,6 +405,7 @@ export const TUTORIALS: Tutorial[] = [
           'Sur un coup droit, la blanche qui glisse sans tourner au moment du choc donne toute sa vitesse à la bille touchée : elle s’arrête net.',
           'De près, frappe au centre. Plus la blanche est loin, plus il faut frapper sous le centre, ou plus fort, pour qu’il reste juste assez d’effet bas pour arriver « à plat » sur la bille.',
           'Sur une coupe, le même stop envoie la blanche à 90° de la bille touchée.',
+          'La blanche de l’Ultimate Pool est plus petite et plus légère que les billes de couleur : après un stop parfait, elle recule même de quelques centimètres.',
         ],
         cueTip: [{ x: 0, y: -0.2, label: 'Stop' }],
         diagram: straightDiagram('stop'),

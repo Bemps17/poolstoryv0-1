@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, Clock, Lightbulb, Target, LayoutGrid } from 'lucide-react';
+import { ChevronRight, Clock, Lightbulb, Target, LayoutGrid, Play } from 'lucide-react';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { MiniTable } from '../library/MiniTable';
 import { ExerciseSheet } from '../exercises/ExerciseSheet';
@@ -92,10 +92,18 @@ function TutorialView({ tutorial, onBack, onOpen }: { tutorial: Tutorial; onBack
                 <figcaption className="text-[13px] leading-snug text-muted">{s.diagram.caption}</figcaption>
                 <button
                   type="button"
-                  onClick={() => openBoard(s.diagram!)}
+                  onClick={() => openBoard(s.diagram!, s.diagram!.shots)}
                   className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-medium text-ink-soft transition-transform active:scale-95"
                 >
-                  <LayoutGrid size={16} aria-hidden="true" /> Voir sur la table
+                  {s.diagram.shots?.length ? (
+                    <>
+                      <Play size={16} aria-hidden="true" /> Voir le coup sur la table
+                    </>
+                  ) : (
+                    <>
+                      <LayoutGrid size={16} aria-hidden="true" /> Voir sur la table
+                    </>
+                  )}
                 </button>
               </figure>
             )}
