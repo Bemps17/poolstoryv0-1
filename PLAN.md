@@ -89,6 +89,7 @@ Firebase, comptes, multijoueur, classements, Play Store. À rediscuter seulement
 | Date | Décision |
 |---|---|
 | 2026-12-10 | Base : poolstoryv0-1. PoolStory et Poolposv1 deviennent des références. Les outils de dessin de Poolposv1 sont à porter en J1 |
+| 2026-12-11 | Recentrage demandé par l'utilisateur : l'accueil est la table en plein écran avec 4 billes (blanche, rouge, jaune, noire) et la vue 3D. Débriefs et exercices restent secondaires, accessibles par le menu |
 | 2026-12-10 | Android via Capacitor, APK de debug compilé par GitHub Actions, pas de Play Store |
 | 2026-12-10 | Dépôt public : aucun secret dans le code ni dans la CI |
 | 2026-12-10 | Données 100 % locales (Zustand persisté), partage par fichier |

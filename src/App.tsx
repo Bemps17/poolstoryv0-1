@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 import { SidebarModern, FullscreenToolbar } from './components';
 import { TableScreen } from './components/table/TableScreen';
+import { QuickScreen } from './components/table/QuickScreen';
 import { LibraryScreen } from './components/library/LibraryScreen';
 import type { CanvasHandle } from './components/Canvas';
 import { useTheme } from './hooks';
@@ -56,11 +57,9 @@ function App() {
 
   return (
     <>
-      {screen === 'library' ? (
-        <LibraryScreen onOpenSettings={openSettings} />
-      ) : (
-        <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />
-      )}
+      {screen === 'quick' && <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />}
+      {screen === 'library' && <LibraryScreen onOpenSettings={openSettings} />}
+      {screen === 'table' && <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />}
 
       {/* Side menu: settings, guides, legacy exercise lists */}
       {menuOpen && (

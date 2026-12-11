@@ -13,26 +13,11 @@ import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useBallsStore } from '../../stores/useBallsStore';
 import { useBackHandler } from '../../hooks/useBackHandler';
 import { vibrate } from '../../utils/helpers';
+import { findFreeSpot } from '../../utils/placement';
 
 interface TableScreenProps {
   canvasRef: RefObject<CanvasHandle | null>;
   onOpenSettings: () => void;
-}
-
-/** Nearest free spot to the centre (table frame), so new balls don't stack. */
-function findFreeSpot(balls: { x: number; y: number }[]): { x: number; y: number } {
-  const minGap = 0.07;
-  for (let ring = 0; ring < 8; ring++) {
-    const step = ring === 0 ? 1 : ring * 8;
-    for (let i = 0; i < step; i++) {
-      const angle = (i / step) * Math.PI * 2;
-      const x = 0.5 + Math.cos(angle) * ring * 0.08;
-      const y = 0.5 + Math.sin(angle) * ring * 0.08;
-      if (x < 0.05 || x > 0.95 || y < 0.05 || y > 0.95) continue;
-      if (balls.every((b) => Math.hypot(b.x - x, b.y - y) >= minGap)) return { x, y };
-    }
-  }
-  return { x: 0.5, y: 0.5 };
 }
 
 const iconButtonBase =
@@ -58,7 +43,7 @@ export function TableScreen({ canvasRef, onOpenSettings }: TableScreenProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
 
-  const back = () => go('library');
+  const back = () => go('quick');
   useBackHandler(true, back);
 
   useEffect(() => {
@@ -115,7 +100,7 @@ export function TableScreen({ canvasRef, onOpenSettings }: TableScreenProps) {
     <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] font-sans text-ink landscape:flex-row landscape:pl-[env(safe-area-inset-left)] landscape:pr-[env(safe-area-inset-right)]">
       {/* Header (portrait only; in landscape it moves into the side column) */}
       <header className="flex h-14 shrink-0 items-center gap-2 px-4 pt-3 landscape:hidden">
-        <button type="button" onClick={back} aria-label="Retour à la bibliothèque" className={iconButton}>
+        <button type="button" onClick={back} aria-label="Retour à la table" className={iconButton}>
           <ChevronLeft size={24} />
         </button>
         <button
@@ -174,7 +159,7 @@ export function TableScreen({ canvasRef, onOpenSettings }: TableScreenProps) {
         {mode === 'draw' ? <DrawTools /> : <BallTray onAddBall={handleAddBall} />}
 
         <div className="flex items-center gap-2">
-          <button type="button" onClick={back} aria-label="Retour à la bibliothèque" className={landscapeIconButton}>
+          <button type="button" onClick={back} aria-label="Retour à la table" className={landscapeIconButton}>
             <ChevronLeft size={22} />
           </button>
           <button

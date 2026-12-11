@@ -38,7 +38,7 @@ const boardOf = (): Board => {
 const showTable = (board: Board) => {
   useBallsStore.getState().loadBoard(board);
   useEditorStore.getState().setMode('balls');
-  useNavStore.getState().go('table');
+  useNavStore.getState().go('quick');
 };
 
 export const usePositionsStore = create<PositionsState>()(

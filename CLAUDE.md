@@ -8,6 +8,8 @@ Application Android (APK) pour **montrer des positions de billard afin de débri
 - Discipline principale : **Ultimate Pool** (8-ball anglais, table Rasson Apollo). `App.tsx` force cette discipline au démarrage.
 - Tout fonctionne **hors ligne, en local**. Pas de compte, pas de serveur.
 
+**Priorité absolue : placer des billes vite, table en plein écran** (blanche, rouge, jaune, noire), en 2D ou en 3D. L'écran d'accueil `QuickScreen` ne doit pas s'alourdir : le reste (positions, dessin, débriefs, exercices) passe par son menu.
+
 Le plan de travail est dans **`PLAN.md`**. C'est la source de vérité pour savoir quoi faire ensuite.
 
 ### Hors périmètre (ne pas développer sans demande explicite)
@@ -46,9 +48,9 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # bascule Bibliothèque / Table (useNavStore), menu réglages, bouton retour Android
-  components/table/    # écran Table : TableScreen (portrait/paysage), BallTray, DrawTools
-  components/library/  # écran d'accueil : LibraryScreen, MiniTable, feuilles de position
+  App.tsx              # bascule Placement / Bibliothèque / Éditeur (useNavStore), menu réglages, bouton retour Android
+  components/table/    # QuickScreen = écran d'accueil (table plein écran, 4 billes, 3D) ; TableScreen = éditeur complet (dessin)
+  components/library/  # « Mes positions » : LibraryScreen, MiniTable, feuilles de position
   components/ui/       # Sheet (feuille du bas, gère Échap et le bouton retour)
   components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D, SidebarModern = menu
   config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES, presets

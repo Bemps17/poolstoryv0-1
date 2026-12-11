@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, Plus, MoreVertical, ChevronRight } from 'lucide-react';
+import { Search, SlidersHorizontal, Plus, MoreVertical, ChevronRight, ChevronLeft } from 'lucide-react';
 import { usePositionsStore } from '../../stores/usePositionsStore';
 import { useNavStore, type LibraryTab } from '../../stores/useNavStore';
 import { TRAINING_CONFIGS } from '../../data/trainingConfigs';
@@ -7,6 +7,7 @@ import { ADVANCED_TRAINING_CONFIGS } from '../../data/advancedTrainingConfigs';
 import { MiniTable } from './MiniTable';
 import { PositionActionsSheet } from './PositionSheets';
 import type { Ball, SavedPosition } from '../../types';
+import { useBackHandler } from '../../hooks/useBackHandler';
 
 interface LibraryScreenProps {
   onOpenSettings: () => void;
@@ -57,7 +58,9 @@ function formatDate(ts: number): string {
 
 /** Home screen: saved positions, débriefs (coming in J2) and exercises. */
 export function LibraryScreen({ onOpenSettings }: LibraryScreenProps) {
-  const { tab, setTab } = useNavStore();
+  const { tab, setTab, go } = useNavStore();
+  const back = () => go('quick');
+  useBackHandler(true, back);
   const { positions, open, startNew, openExercise } = usePositionsStore();
   const [query, setQuery] = useState('');
   const [actionsFor, setActionsFor] = useState<SavedPosition | null>(null);
@@ -72,10 +75,15 @@ export function LibraryScreen({ onOpenSettings }: LibraryScreenProps) {
     <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink">
       <div className="mx-auto flex w-full max-w-2xl min-h-0 flex-1 flex-col gap-3.5 px-4 pt-4">
         <header className="flex h-12 items-center gap-3">
-          <div aria-hidden="true" className="flex size-9 items-center justify-center rounded-[10px] bg-felt">
-            <span className="size-4 rounded-full bg-[radial-gradient(circle_at_35%_30%,#6B7378,#121212_55%,#000)]" />
-          </div>
-          <h1 className="flex-1 font-display text-[26px] font-bold tracking-tight">PoolStory</h1>
+          <button
+            type="button"
+            onClick={back}
+            aria-label="Retour à la table"
+            className="flex size-11 items-center justify-center rounded-xl bg-surface"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <h1 className="flex-1 font-display text-[24px] font-bold tracking-tight">Mes positions</h1>
           <button
             type="button"
             onClick={onOpenSettings}

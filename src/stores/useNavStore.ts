@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 
-export type Screen = 'library' | 'table';
+/** quick = the table in full screen (home); table = the full editor (drawing, all balls). */
+export type Screen = 'quick' | 'library' | 'table';
 export type LibraryTab = 'positions' | 'debriefs' | 'exercises';
 
-/** Which screen is shown. The app always starts on the library. */
+/** Which screen is shown. The app always starts on the quick table. */
 interface NavState {
   screen: Screen;
   tab: LibraryTab;
@@ -12,7 +13,7 @@ interface NavState {
 }
 
 export const useNavStore = create<NavState>()((set) => ({
-  screen: 'library',
+  screen: 'quick',
   tab: 'positions',
   go: (screen) => set({ screen }),
   setTab: (tab) => set({ tab }),
