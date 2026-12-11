@@ -3,7 +3,7 @@ import { BookOpen, ChevronRight, Box, Vibrate, Ruler, Trash2, Check, Download, S
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Sheet } from '../ui/Sheet';
 import { THEMES, type ThemeKey } from '../../config/constants';
-import { RULES_SECTIONS, RULES_TITLE } from '../../data/rules';
+import { RULESETS, type RuleSet } from '../../data/rules';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useNavStore } from '../../stores/useNavStore';
 import { usePositionsStore } from '../../stores/usePositionsStore';
@@ -99,7 +99,10 @@ export function SettingsScreen() {
   const { theme, setTheme, is3D, toggle3D, showGuides, toggleGuides, hapticEnabled, toggleHaptic } = useSettingsStore();
   const { go, previous } = useNavStore();
   const positionsCount = usePositionsStore((s) => s.positions.length);
+  // The last opened rule set stays in the sheet while it slides out.
+  const [rulesId, setRulesId] = useState<RuleSet['id']>('ultimate');
   const [rulesOpen, setRulesOpen] = useState(false);
+  const rules = RULESETS.find((r) => r.id === rulesId) ?? RULESETS[0];
   const [confirm, setConfirm] = useState<'positions' | 'practice' | null>(null);
   const [sheet, setSheet] = useState<'update' | 'changelog' | 'errors' | 'backup' | null>(null);
   const updateAvailable = useUpdateStore((s) => s.status === 'available');
@@ -163,7 +166,12 @@ export function SettingsScreen() {
           </Section>
 
           <Section title="Jeu">
-            <LinkRow icon={<BookOpen size={20} />} label="Règles du billard anglais" hint="Ultimate Pool / International Eightball" onClick={() => setRulesOpen(true)} />
+            {RULESETS.map((r) => (
+              <LinkRow key={r.id} icon={<BookOpen size={20} />} label={r.title} hint={r.subtitle} onClick={() => {
+                  setRulesId(r.id);
+                  setRulesOpen(true);
+                }} />
+            ))}
           </Section>
 
           <Section title="Application">
@@ -209,9 +217,10 @@ export function SettingsScreen() {
       <ErrorLogSheet open={sheet === 'errors'} onClose={() => setSheet(null)} />
       <BackupSheet open={sheet === 'backup'} onClose={() => setSheet(null)} />
 
-      <Sheet open={rulesOpen} title={RULES_TITLE} onClose={() => setRulesOpen(false)}>
+      <Sheet open={rulesOpen} title={rules.title} onClose={() => setRulesOpen(false)}>
         <div className="flex flex-col gap-5">
-          {RULES_SECTIONS.map((s) => (
+          <p className="text-sm text-muted">{rules.source}</p>
+          {rules.sections.map((s) => (
             <section key={s.title} className="flex flex-col gap-2">
               <h3 className="font-display text-base font-semibold text-ink">{s.title}</h3>
               <RuleBody body={s.body} />

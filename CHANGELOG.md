@@ -6,7 +6,8 @@ Format : un titre `## version — date`, puis une puce par changement, écrite p
 ## 0.7.0 — 11 décembre 2026
 - Sauvegarde : Réglages › Sauvegarder et restaurer met tes positions, résultats et réglages dans un fichier à garder (Drive, mail…).
 - Restauration depuis ce fichier, par exemple après une réinstallation ou sur un autre téléphone. Les positions s'ajoutent à celles déjà présentes.
-- Triangle de casse corrigé : 7 rouges et 7 jaunes, bille de tête sur le point, noire au centre, une rouge et une jaune aux coins arrière.
+- Triangle de casse conforme au schéma officiel : 7 rouges et 7 jaunes, la noire sur son point au centre, une rouge et une jaune aux coins arrière.
+- Règles complètes de l'Ultimate Pool (version de décembre 2025) et nouvelles règles du blackball, dans Réglages › Jeu, avec leurs différences.
 
 ## 0.6.0 — 11 décembre 2026
 - Mise à jour depuis l'app : Réglages › Rechercher une mise à jour télécharge et installe la dernière version.

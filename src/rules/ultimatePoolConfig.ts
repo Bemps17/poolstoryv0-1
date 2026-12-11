@@ -103,17 +103,18 @@ export type RackBallDef = {
 
 // Pattern officiel Ultimate Pool (15 billes + noire au centre)
 export const ULTIMATE_POOL_RACK_PATTERN: RackBallDef[] = [
-  // 7 rouges, 7 jaunes, la noire au centre, une rouge et une jaune aux deux coins arrière.
-  // Row 1 (apex, sur le point) - 1 bille
+  // Official diagram (International Eightball Rules v2d, rule 5): 7 reds, 7 yellows,
+  // black in the centre on the black spot, one red and one yellow on the back corners.
+  // Row 1 (apex, on the head marker of the rack line)
   { color: 'red' },
-  // Row 2 - 2 billes
-  { color: 'red' }, { color: 'yellow' },
-  // Row 3 - 3 billes (noire au centre)
-  { color: 'yellow' }, { color: 'black' }, { color: 'red' },
-  // Row 4 - 4 billes
-  { color: 'red' }, { color: 'yellow' }, { color: 'red' }, { color: 'yellow' },
-  // Row 5 - 5 billes (coins : une jaune, une rouge)
-  { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'yellow' }, { color: 'red' }
+  // Row 2
+  { color: 'yellow' }, { color: 'red' },
+  // Row 3 (black in the centre)
+  { color: 'red' }, { color: 'black' }, { color: 'yellow' },
+  // Row 4
+  { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'red' },
+  // Row 5 (back row)
+  { color: 'red' }, { color: 'yellow' }, { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }
 ];
 
 /* -----------------------------

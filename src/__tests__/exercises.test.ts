@@ -39,11 +39,11 @@ describe('break rack', () => {
     expect([count('red'), count('yellow'), count('black'), balls.length]).toEqual([7, 7, 1, 15]);
   });
 
-  it('puts the apex ball on the spot and the black in the centre', () => {
-    expect(balls[0].x).toBeCloseTo(0.75, 5);
-    expect(balls[0].y).toBeCloseTo(0.5, 5);
+  it('puts the black on the black spot, in the centre of the rack', () => {
     expect(balls[4].type).toBe('black');
+    expect(balls[4].x).toBeCloseTo(0.75, 5);
     expect(balls[4].y).toBeCloseTo(0.5, 5);
+    expect(balls[0].x).toBeLessThan(0.75);
   });
 
   it('has one red and one yellow on the back corners', () => {

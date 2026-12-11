@@ -60,11 +60,11 @@ function along(from: TablePoint, to: TablePoint, mm: number): TablePoint {
   return { x: from.x + (dx / d) * (mm / L), y: from.y + (dy / d) * (mm / W) };
 }
 
-/** Full Ultimate Pool rack: apex ball on the spot (x = 0.75), triangle towards the top cushion, black in the centre. */
+/** Full Ultimate Pool rack (rule 5): black on the black spot (x = 0.75), apex ball two rows closer to baulk. */
 export function rack(): Ball[] {
   const rowStep = (50.8 * Math.sqrt(3)) / 2 / 1830;
   const colStep = 50.8 / 910;
-  const apexX = 0.75;
+  const apexX = 0.75 - 2 * rowStep;
   const out: Ball[] = [];
   let i = 0;
   for (let row = 0; row < 5; row++) {
