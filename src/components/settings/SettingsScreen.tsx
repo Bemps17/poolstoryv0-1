@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { BookOpen, ChevronRight, Box, Vibrate, Ruler, Trash2, Check, Download, Sparkles, Bug } from 'lucide-react';
+import { BookOpen, ChevronRight, Box, Vibrate, Ruler, Trash2, Check, Download, Sparkles, Bug, Archive } from 'lucide-react';
 import { ScreenHeader } from '../ui/ScreenHeader';
 import { Sheet } from '../ui/Sheet';
 import { THEMES, type ThemeKey } from '../../config/constants';
@@ -14,6 +14,7 @@ import { useErrorLogStore } from '../../stores/useErrorLogStore';
 import { UpdateSheet } from './UpdateSheet';
 import { ChangelogSheet } from './ChangelogSheet';
 import { ErrorLogSheet } from './ErrorLogSheet';
+import { BackupSheet } from './BackupSheet';
 import { CHANGELOG } from '../../services/changelog';
 
 const CLOTHS: ThemeKey[] = ['standard', 'tournament', 'classic'];
@@ -100,7 +101,7 @@ export function SettingsScreen() {
   const positionsCount = usePositionsStore((s) => s.positions.length);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [confirm, setConfirm] = useState<'positions' | 'practice' | null>(null);
-  const [sheet, setSheet] = useState<'update' | 'changelog' | 'errors' | null>(null);
+  const [sheet, setSheet] = useState<'update' | 'changelog' | 'errors' | 'backup' | null>(null);
   const updateAvailable = useUpdateStore((s) => s.status === 'available');
   const errorCount = useErrorLogStore((s) => s.entries.length);
 
@@ -184,6 +185,12 @@ export function SettingsScreen() {
 
           <Section title="Données">
             <LinkRow
+              icon={<Archive size={20} />}
+              label="Sauvegarder et restaurer"
+              hint="Positions, résultats et réglages dans un fichier"
+              onClick={() => setSheet('backup')}
+            />
+            <LinkRow
               icon={<Trash2 size={20} />}
               label="Effacer mes positions"
               hint={`${positionsCount} position${positionsCount > 1 ? 's' : ''} enregistrée${positionsCount > 1 ? 's' : ''} sur ce téléphone`}
@@ -193,13 +200,14 @@ export function SettingsScreen() {
             <LinkRow icon={<Trash2 size={20} />} label="Effacer mes résultats d’exercices" onClick={() => setConfirm('practice')} danger />
           </Section>
 
-          <p className="px-1 text-center text-xs text-faint">PoolStory · fonctionne hors ligne, rien ne quitte ton téléphone</p>
+          <p className="px-1 text-center text-xs text-faint">PoolStory · fonctionne hors ligne, rien ne quitte ton téléphone sans toi</p>
         </div>
       </div>
 
       <UpdateSheet open={sheet === 'update'} onClose={() => setSheet(null)} />
       <ChangelogSheet open={sheet === 'changelog'} onClose={() => setSheet(null)} />
       <ErrorLogSheet open={sheet === 'errors'} onClose={() => setSheet(null)} />
+      <BackupSheet open={sheet === 'backup'} onClose={() => setSheet(null)} />
 
       <Sheet open={rulesOpen} title={RULES_TITLE} onClose={() => setRulesOpen(false)}>
         <div className="flex flex-col gap-5">

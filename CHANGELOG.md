@@ -3,6 +3,10 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.7.0 — 11 décembre 2026
+- Sauvegarde : Réglages › Sauvegarder et restaurer met tes positions, résultats et réglages dans un fichier à garder (Drive, mail…).
+- Restauration depuis ce fichier, par exemple après une réinstallation ou sur un autre téléphone. Les positions s'ajoutent à celles déjà présentes.
+
 ## 0.6.0 — 11 décembre 2026
 - Mise à jour depuis l'app : Réglages › Rechercher une mise à jour télécharge et installe la dernière version.
 - Écran « Nouveautés », affiché aussi après chaque mise à jour.
