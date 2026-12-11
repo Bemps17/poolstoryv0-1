@@ -1,6 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { calculateTrajectory, calculateGhostBall, calculateAngle, calculateDistance } from '../utils/physics';
-import { useBallsStore } from '../stores/useBallsStore';
+import { useTableStore } from '../stores/tableContext';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Ball } from '../types';
 import { canvasToTable, tableToCanvas } from '../utils/coords';
@@ -22,7 +22,7 @@ interface TrainingGuidesProps {
 }
 
 export function TrainingGuides({ canvas, ctx, metrics }: TrainingGuidesProps) {
-  const { balls } = useBallsStore();
+  const balls = useTableStore()((s) => s.balls);
   const { guideMode } = useSettingsStore();
   const mousePositionRef = useRef<{ x: number; y: number } | null>(null);
   const selectedBallRef = useRef<Ball | null>(null);

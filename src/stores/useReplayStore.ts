@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Ball } from '../types';
 import { tableShot, type ShotRecord, type TableStrike } from '../physics';
+import { currentParams } from './usePhysicsStore';
 
 export const REPLAY_SPEEDS = [0.25, 0.5, 1] as const;
 export type ReplaySpeed = (typeof REPLAY_SPEEDS)[number];
@@ -51,13 +52,13 @@ export const useReplayStore = create<ReplayState>()((set, get) => ({
 
   prepare: (balls, variants) => {
     if (variants.length === 0) return;
-    set({ record: tableShot(balls, variants[0].strike), origin: balls, strike: variants[0].strike, variants, variant: 0, t: 0, playing: false });
+    set({ record: tableShot(balls, variants[0].strike, undefined, currentParams()), origin: balls, strike: variants[0].strike, variants, variant: 0, t: 0, playing: false });
   },
   choose: (index) => {
     const { origin, variants } = get();
     const v = variants[index];
     if (!origin || !v) return;
-    set({ record: tableShot(origin, v.strike), strike: v.strike, variant: index, t: 0, playing: true });
+    set({ record: tableShot(origin, v.strike, undefined, currentParams()), strike: v.strike, variant: index, t: 0, playing: true });
   },
   play: () => {
     const { record, t } = get();

@@ -326,7 +326,7 @@ class Simulation {
     const Jn = ((1 + this.P.eBall) * vn) / invM;
     const vt = sub(vrel, scale(n, vn));
     const vts = norm(vt);
-    const Jt = vts > 1e-9 ? Math.min(muBall(vts) * Jn, vts / (3.5 * invM)) : 0;
+    const Jt = vts > 1e-9 ? Math.min(muBall(vts) * this.P.throwScale * Jn, vts / (3.5 * invM)) : 0;
     const t = vts > 1e-9 ? scale(vt, 1 / vts) : [0, 0, 0] as V3;
     const Pa = add(scale(n, -Jn), scale(t, -Jt));
     a.v = add(a.v, scale(flat(Pa), 1 / a.m));

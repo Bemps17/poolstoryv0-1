@@ -14,21 +14,27 @@ import { useBackHandler } from '../../hooks/useBackHandler';
 const thumbnail = (t: Tutorial) => t.sections.find((s) => s.diagram)?.diagram;
 
 /** Lessons on billiard physics: list, then one lesson at a time. */
-export function LearnScreen() {
+export function LearnScreen({ embedded = false }: { embedded?: boolean }) {
   const go = useNavStore((s) => s.go);
   const [openId, setOpenId] = useState<string | null>(null);
   const tutorial = TUTORIALS.find((t) => t.id === openId) ?? null;
 
   const back = () => go('quick');
-  useBackHandler(true, back);
+  useBackHandler(!embedded, back);
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink">
+    <div
+      className={
+        embedded
+          ? 'flex min-h-0 flex-1 flex-col'
+          : 'flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink'
+      }
+    >
       {tutorial ? (
         <TutorialView tutorial={tutorial} onBack={() => setOpenId(null)} onOpen={setOpenId} />
       ) : (
         <div className="mx-auto flex w-full max-w-2xl min-h-0 flex-1 flex-col gap-3 px-4 pt-4">
-          <ScreenHeader title="Tutoriels" onBack={back} />
+          {!embedded && <ScreenHeader title="Tutoriels" onBack={back} />}
           <p className="text-sm text-muted">Comprendre ce que fait la blanche : le choc, les effets, le rejet et les bandes.</p>
           <ul className="-mx-4 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 pb-8">
             {TUTORIALS.map((t) => {

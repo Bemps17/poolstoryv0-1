@@ -3,7 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Environment, Lightformer, ContactShadows } from '@react-three/drei';
 import { Table3D } from './Table3D';
 import { Ball3D } from './Ball3D';
-import { useBallsStore } from '../../stores/useBallsStore';
+import { useTableStore } from '../../stores/tableContext';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { DISCIPLINES } from '../../config/constants';
 
@@ -38,7 +38,9 @@ function CameraRig({ length, width, onFit }: { length: number; width: number; on
 }
 
 export function Scene3D() {
-  const balls = useBallsStore((s) => s.balls);
+  // Read outside the <Canvas>: the 3D tree gets the board as a prop
+  const store = useTableStore();
+  const balls = store((s) => s.balls);
   const { discipline, isTV } = useSettingsStore();
   const disc = DISCIPLINES[discipline];
   const [dragging, setDragging] = useState(false);
@@ -88,6 +90,7 @@ export function Scene3D() {
             <Ball3D
               key={ball.id}
               ball={ball}
+              store={store}
               tableWidth={tableWidth}
               tableHeight={tableHeight}
               ballRadius={ball.type === 'white' ? cueRadius : ballRadius}

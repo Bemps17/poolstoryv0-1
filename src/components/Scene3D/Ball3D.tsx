@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import type { Ball } from '../../types';
-import { useBallsStore } from '../../stores/useBallsStore';
+import type { BallsStore } from '../../stores/useBallsStore';
 import { useReplayStore, replayStarted } from '../../stores/useReplayStore';
 import { STRIDE } from '../../physics';
 import { replayFrame } from '../../utils/replayDraw';
@@ -35,6 +35,8 @@ const MARK_TURNS = Object.fromEntries(
 
 interface Ball3DProps {
   ball: Ball;
+  /** The board the ball belongs to (quick table or simulator). */
+  store: BallsStore;
   tableWidth: number;
   tableHeight: number;
   ballRadius: number;
@@ -46,7 +48,7 @@ interface Ball3DProps {
  * A ball on the 3D table. Table frame → scene: x along the length (scene X),
  * y across (scene Z). It can be dragged on the cloth with a finger.
  */
-export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange }: Ball3DProps) {
+export function Ball3D({ ball, store, tableWidth, tableHeight, ballRadius, onDragChange }: Ball3DProps) {
   const drag = useRef<{ moved: boolean } | null>(null);
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), -ballRadius), [ballRadius]);
   const hit = useMemo(() => new THREE.Vector3(), []);
@@ -65,7 +67,7 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
     if (!g || !s) return;
     const replay = useReplayStore.getState();
     const i = replay.record ? replay.record.balls.findIndex((b) => b.id === ball.id) : -1;
-    if (!replay.record || i < 0 || replay.origin !== useBallsStore.getState().balls || !replayStarted(replay)) {
+    if (!replay.record || i < 0 || replay.origin !== store.getState().balls || !replayStarted(replay)) {
       g.position.set(x, ballRadius, z);
       g.visible = true;
       s.quaternion.identity();
@@ -98,14 +100,14 @@ export function Ball3D({ ball, tableWidth, tableHeight, ballRadius, onDragChange
     const nx = Math.min(1 - mx, Math.max(mx, hit.x / tableWidth + 0.5));
     const ny = Math.min(1 - my, Math.max(my, hit.z / tableHeight + 0.5));
     drag.current.moved = true;
-    useBallsStore.getState().updateBall(ball.id, nx, ny);
+    store.getState().updateBall(ball.id, nx, ny);
   };
 
   const onPointerUp = (e: ThreeEvent<PointerEvent>) => {
     if (!drag.current) return;
     e.stopPropagation();
     (e.target as Element).releasePointerCapture(e.pointerId);
-    if (drag.current.moved) useBallsStore.getState().saveToHistory();
+    if (drag.current.moved) store.getState().saveToHistory();
     drag.current = null;
     onDragChange(false);
   };

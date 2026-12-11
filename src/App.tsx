@@ -4,13 +4,14 @@ import { App as NativeApp } from '@capacitor/app';
 import { TableScreen } from './components/table/TableScreen';
 import { QuickScreen } from './components/table/QuickScreen';
 import { LibraryScreen } from './components/library/LibraryScreen';
-import { ExercisesScreen } from './components/exercises/ExercisesScreen';
-import { LearnScreen } from './components/learn/LearnScreen';
+import { TrainScreen } from './components/learn/TrainScreen';
+import { SimScreen } from './components/sim/SimScreen';
+import { TabBar } from './components/nav/TabBar';
 import { SettingsScreen } from './components/settings/SettingsScreen';
 import type { CanvasHandle } from './components/Canvas';
 import { handleBack } from './hooks/useBackHandler';
 import { useSettingsStore } from './stores/useSettingsStore';
-import { useNavStore } from './stores/useNavStore';
+import { useNavStore, isTab } from './stores/useNavStore';
 import { THEMES } from './config/constants';
 import { useUpdateStore } from './stores/useUpdateStore';
 import { getAppVersion } from './services/appInfo';
@@ -65,14 +66,22 @@ function App() {
     quick: <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />,
     table: <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />,
     library: <LibraryScreen />,
-    exercises: <ExercisesScreen />,
-    learn: <LearnScreen />,
+    train: <TrainScreen />,
+    sim: <SimScreen />,
     settings: <SettingsScreen />,
   };
 
   return (
     <>
-      {screens[screen]}
+      {isTab(screen) ? (
+        // Tabs: the screen, and the tab bar under it (on its left in landscape)
+        <div className="flex h-[100dvh] w-screen flex-col bg-ground landscape:flex-row-reverse">
+          <div className="flex min-h-0 min-w-0 flex-1">{screens[screen]}</div>
+          <TabBar current={screen} />
+        </div>
+      ) : (
+        screens[screen]
+      )}
       <ChangelogSheet open={whatsNew} onClose={() => setWhatsNew(false)} onlyLatest />
     </>
   );

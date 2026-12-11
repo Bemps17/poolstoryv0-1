@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download, GraduationCap, Crosshair } from 'lucide-react';
+import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download, Crosshair } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { Sheet } from '../ui/Sheet';
@@ -112,7 +112,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
     'flex h-14 w-full items-center gap-3.5 rounded-xl bg-surface-2 px-4 text-left text-[15px] font-medium transition-transform active:scale-[0.98] disabled:opacity-40';
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink landscape:flex-row landscape:pl-[env(safe-area-inset-left)] landscape:pr-[env(safe-area-inset-right)]">
+    <div className="flex h-full w-full flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink landscape:flex-row landscape:pr-[env(safe-area-inset-right)]">
       {/* Table */}
       <div className="relative flex min-h-0 min-w-0 flex-1">
         {is3D ? <Canvas3D /> : <Canvas ref={canvasRef} />}
@@ -162,7 +162,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
       {/* Bar: bottom in portrait, right column in landscape */}
       <nav
         aria-label="Barre de la table"
-        className="flex shrink-0 items-center justify-between gap-1.5 border-t border-line px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] landscape:flex-col landscape:justify-center landscape:border-t-0 landscape:border-l landscape:px-2 landscape:py-2"
+        className="flex shrink-0 items-center justify-between gap-1.5 border-t border-line px-2 py-2 landscape:flex-col landscape:justify-center landscape:border-t-0 landscape:border-l landscape:px-2 landscape:py-2"
       >
         <button
           type="button"
@@ -240,14 +240,8 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           <button type="button" className={menuRow} onClick={closeMenuThen(() => go('library'))}>
             <FolderOpen size={20} aria-hidden="true" /> Mes positions
           </button>
-          <button type="button" className={menuRow} onClick={closeMenuThen(() => go('exercises'))}>
-            <Target size={20} aria-hidden="true" /> Exercices
-          </button>
           <button type="button" className={menuRow} onClick={closeMenuThen(startAiming)}>
             <Crosshair size={20} aria-hidden="true" /> Blanche virtuelle
-          </button>
-          <button type="button" className={menuRow} onClick={closeMenuThen(() => go('learn'))}>
-            <GraduationCap size={20} aria-hidden="true" /> Tutoriels
           </button>
           <button
             type="button"

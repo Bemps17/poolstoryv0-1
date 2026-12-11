@@ -3,7 +3,7 @@ import { getMetrics, drawTable, drawAllBalls } from '../utils/canvas';
 import { drawAnnotations } from '../utils/annotations';
 import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
-import { useBallsStore } from '../stores/useBallsStore';
+import { useTableStore } from '../stores/tableContext';
 import { useReplayStore, replayStarted } from '../stores/useReplayStore';
 import { drawPrediction, drawReplayMarks, drawTrails, replayBalls } from '../utils/replayDraw';
 import { useAimStore } from '../stores/useAimStore';
@@ -18,7 +18,9 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
   const backgroundRef = useRef<{ key: string; canvas: HTMLCanvasElement } | null>(null);
 
   const { discipline, theme, showGuides } = useSettingsStore();
-  const { balls, annotations } = useBallsStore();
+  const useBalls = useTableStore();
+  const balls = useBalls((s) => s.balls);
+  const annotations = useBalls((s) => s.annotations);
   const draft = useEditorStore((s) => s.draft);
 
   const calculateDimensions = useCallback(() => {

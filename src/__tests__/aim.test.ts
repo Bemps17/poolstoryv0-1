@@ -53,7 +53,7 @@ describe('virtual cue ball', () => {
     s.start(balls);
     s.setForce(8);
     const saved = JSON.parse(localStorage.getItem('poolstory-aim')!);
-    expect(saved.state).toEqual({ force: 8, side: 0, height: 0, elevation: 5 });
+    expect(saved.state).toEqual({ force: 8, side: 0, height: 0, elevation: 5, collapsed: false });
   });
 
   it('plays the stroke: top left english sends both balls into cushions', () => {

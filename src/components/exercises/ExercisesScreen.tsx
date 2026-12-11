@@ -14,10 +14,10 @@ const FILTERS: { id: ExerciseCategory | 'all'; label: string }[] = [
 ];
 
 /** Built-in English pool drills, by category. */
-export function ExercisesScreen() {
+export function ExercisesScreen({ embedded = false }: { embedded?: boolean }) {
   const go = useNavStore((s) => s.go);
   const back = () => go('quick');
-  useBackHandler(true, back);
+  useBackHandler(!embedded, back);
   const results = usePracticeStore((s) => s.results);
   const [filter, setFilter] = useState<ExerciseCategory | 'all'>('all');
   const [selected, setSelected] = useState<Exercise | null>(null);
@@ -28,9 +28,15 @@ export function ExercisesScreen() {
   );
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink">
+    <div
+      className={
+        embedded
+          ? 'flex min-h-0 flex-1 flex-col'
+          : 'flex h-[100dvh] w-screen flex-col overflow-hidden bg-ground pt-[env(safe-area-inset-top)] text-ink'
+      }
+    >
       <div className="mx-auto flex w-full max-w-2xl min-h-0 flex-1 flex-col gap-3 px-4 pt-4">
-        <ScreenHeader title="Exercices" onBack={back} />
+        {!embedded && <ScreenHeader title="Exercices" onBack={back} />}
         <p className="text-sm text-muted">
           Exercices de billard anglais (blackball). Pose-en un sur la table, joue-le en vrai, puis note tes réussites.
         </p>

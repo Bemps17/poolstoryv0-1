@@ -1,5 +1,5 @@
 import { useRef, useCallback, useState } from 'react';
-import { useBallsStore } from '../stores/useBallsStore';
+import { useTableStore } from '../stores/tableContext';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { vibrate } from '../utils/helpers';
 import type { CanvasMetrics } from '../types';
@@ -24,7 +24,8 @@ export function useDragBall(
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; ballId: string } | null>(null);
   
-  const { balls, updateBall, removeBall, saveToHistory } = useBallsStore();
+  const useBalls = useTableStore();
+  const { balls, updateBall, removeBall, saveToHistory } = useBalls();
   const { hapticEnabled, snapToGrid } = useSettingsStore();
   const { snapPoint } = useSnapToGrid(snapToGrid);
 

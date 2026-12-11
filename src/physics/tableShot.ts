@@ -1,5 +1,5 @@
 import type { Ball, TablePoint } from '../types';
-import { paramsFor } from './params';
+import { paramsFor, type PhysicsParams } from './params';
 import { simulateShot, type ShotRecord } from './simulate';
 import type { Strike } from './strike';
 
@@ -16,8 +16,8 @@ export interface TableStrike {
 }
 
 /** Simulates a stroke given in the table frame (aim point instead of an angle). */
-export function tableShot(balls: Ball[], s: TableStrike, cueBallId?: string): ShotRecord {
-  const P = paramsFor();
+export function tableShot(balls: Ball[], s: TableStrike, cueBallId?: string, params: PhysicsParams = paramsFor()): ShotRecord {
+  const P = params;
   const cue = balls.find((b) => (cueBallId ? b.id === cueBallId : b.type === 'white'));
   // Physics frame: Y = width · (1 − y)
   const dx = cue ? (s.aim.x - cue.x) * P.length : 1;

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Pause, Play, RotateCcw, X } from 'lucide-react';
 import { useReplayStore, REPLAY_SPEEDS } from '../../stores/useReplayStore';
-import { useBallsStore } from '../../stores/useBallsStore';
+import { useTableStore } from '../../stores/tableContext';
 import { useBackHandler } from '../../hooks/useBackHandler';
 
 const SPEED_LABEL: Record<number, string> = { 0.25: '×¼', 0.5: '×½', 1: '×1' };
@@ -12,7 +12,7 @@ const SPEED_LABEL: Record<number, string> = { 0.25: '×¼', 0.5: '×½', 1: '×1
  */
 export function ShotPlayer() {
   const { record, origin, t, playing, speed, variants, variant, play, pause, restart, seek, setSpeed, tick, close, choose } = useReplayStore();
-  const balls = useBallsStore((s) => s.balls);
+  const balls = useTableStore()((s) => s.balls);
   const visible = record !== null && origin === balls;
 
   // The position changed (a ball moved, another position opened): the shot no longer applies

@@ -28,6 +28,8 @@ export interface PhysicsParams {
   muSpin: number;
   /** Ball–ball restitution, and friction (throw) as a function of the sliding speed. */
   eBall: number;
+  /** Multiplies the ball–ball friction (throw): 0 = frictionless balls, 1 = measured values. */
+  throwScale: number;
   /** Ball–cushion restitution and friction. */
   eCushion: number;
   muCushion: number;
@@ -60,6 +62,7 @@ export function paramsFor(discipline: DisciplineId = 'ultimatePool'): PhysicsPar
     muRoll: 0.01,
     muSpin: 0.444,
     eBall: 0.95,
+    throwScale: 1,
     eCushion: 0.85,
     muCushion: 0.2,
     cueMass: 0.54,

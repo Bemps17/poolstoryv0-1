@@ -27,6 +27,9 @@ interface AimState {
   elevation: number;
   /** Predicted shot for the current aim and settings. */
   preview: ShotRecord | null;
+  /** Controls folded down to one row, to see more of the table. */
+  collapsed: boolean;
+  setCollapsed: (collapsed: boolean) => void;
 
   start: (balls: Ball[]) => void;
   stop: () => void;
@@ -83,6 +86,7 @@ export const useAimStore = create<AimState>()(
       height: 0,
       elevation: 5,
       preview: null,
+      collapsed: false,
 
       start: (balls) => set({ active: true, aim: get().aim ?? defaultAim(balls), preview: null }),
       stop: () => set({ active: false, aim: null, preview: null }),
@@ -95,11 +99,12 @@ export const useAimStore = create<AimState>()(
       setTip: (side, height) => set(clampTip(side, height)),
       setElevation: (elevation) => set({ elevation: Math.min(MAX_ELEVATION, Math.max(0, Math.round(elevation))) }),
       setPreview: (preview) => set({ preview }),
+      setCollapsed: (collapsed) => set({ collapsed }),
     }),
     {
       name: 'poolstory-aim',
       version: 1,
-      partialize: (s) => ({ force: s.force, side: s.side, height: s.height, elevation: s.elevation }),
+      partialize: (s) => ({ force: s.force, side: s.side, height: s.height, elevation: s.elevation, collapsed: s.collapsed }),
     },
   ),
 );

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Move, Play, X } from 'lucide-react';
 import { useAimStore, strikeOf, MAX_TIP_OFFSET, MAX_ELEVATION } from '../../stores/useAimStore';
-import { useBallsStore } from '../../stores/useBallsStore';
+import { useTableStore } from '../../stores/tableContext';
 import { useReplayStore } from '../../stores/useReplayStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useBackHandler } from '../../hooks/useBackHandler';
+import { currentParams, usePhysicsStore } from '../../stores/usePhysicsStore';
 import { tableShot, speedForForce, FORCE_LABELS } from '../../physics';
 
 const SIZE = 76;
@@ -58,18 +59,19 @@ function CueTipPicker() {
 
 /** Computes the predicted shot whenever the position, the aim or the stroke changes (at most once per frame). */
 function usePrediction() {
+  const useBalls = useTableStore();
   useEffect(() => {
     let raf = 0;
     const compute = () => {
       raf = 0;
       const aim = useAimStore.getState();
-      const balls = useBallsStore.getState().balls;
+      const balls = useBalls.getState().balls;
       const strike = strikeOf(aim);
       if (!aim.active || !strike || !balls.some((b) => b.type === 'white')) {
         if (aim.preview) aim.setPreview(null);
         return;
       }
-      aim.setPreview(tableShot(balls, strike));
+      aim.setPreview(tableShot(balls, strike, undefined, currentParams()));
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(compute);
@@ -78,36 +80,39 @@ function usePrediction() {
     const unAim = useAimStore.subscribe((s, prev) => {
       if (s.aim !== prev.aim || s.force !== prev.force || s.side !== prev.side || s.height !== prev.height || s.elevation !== prev.elevation) schedule();
     });
-    const unBalls = useBallsStore.subscribe((s, prev) => {
+    const unBalls = useBalls.subscribe((s, prev) => {
       if (s.balls !== prev.balls) schedule();
     });
+    const unPhysics = usePhysicsStore.subscribe(schedule);
     return () => {
       unAim();
       unBalls();
+      unPhysics();
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [useBalls]);
 }
 
 /**
  * The virtual cue ball's controls, under the table: striking point, force 1–10, cue elevation,
  * fine aim, and « Jouer », which hands the stroke to the shot player.
  */
-export function AimPanel() {
+export function AimPanel({ onClose, closeLabel = 'Quitter la blanche virtuelle' }: { onClose?: () => void; closeLabel?: string }) {
   const active = useAimStore((s) => s.active);
   const replaying = useReplayStore((s) => s.record !== null);
   if (!active || replaying) return null;
-  return <AimControls />;
+  return <AimControls onClose={onClose} closeLabel={closeLabel} />;
 }
 
-function AimControls() {
-  const { force, elevation, side, height, setForce, setElevation, stop, nudge } = useAimStore();
+function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel: string }) {
+  const { force, elevation, side, height, setForce, setElevation, stop, nudge, collapsed, setCollapsed } = useAimStore();
   const hasAim = useAimStore((s) => s.aim !== null);
-  const balls = useBallsStore((s) => s.balls);
+  const balls = useTableStore()((s) => s.balls);
   const is3D = useSettingsStore((s) => s.is3D);
   const cue = balls.find((b) => b.type === 'white');
   usePrediction();
-  useBackHandler(true, stop);
+  const close = onClose ?? stop;
+  useBackHandler(true, close);
 
   const play = () => {
     const strike = strikeOf(useAimStore.getState());
@@ -126,13 +131,21 @@ function AimControls() {
 
   return (
     <div className="absolute inset-x-2 bottom-2 flex flex-col gap-2 rounded-2xl bg-ground/85 p-2 shadow-lg backdrop-blur-md landscape:inset-x-auto landscape:left-1/2 landscape:w-[min(30rem,calc(100%-1rem))] landscape:-translate-x-1/2">
-      {!cue ? (
-        <p className="px-2 py-1 text-sm text-muted">Pose la blanche sur la table pour viser.</p>
-      ) : (
-        <p className="px-1 text-xs text-muted">
-          {is3D ? 'Passe en 2D pour viser du doigt et voir la trajectoire prévue.' : 'Touche la table pour viser. Pointillés : trajectoires prévues.'}
-        </p>
+      {!collapsed && (
+        <div className="flex items-start gap-2">
+          <p className="min-w-0 flex-1 px-1 pt-1 text-xs text-muted">
+            {!cue
+              ? 'Pose la blanche sur la table pour viser.'
+              : is3D
+                ? 'Passe en 2D pour viser du doigt et voir la trajectoire prévue.'
+                : 'Touche la table pour viser. Pointillés : trajectoires prévues.'}
+          </p>
+          <button type="button" onClick={() => setCollapsed(true)} aria-label="Replier les réglages du coup" className="-m-1 flex size-9 shrink-0 items-center justify-center rounded-lg text-muted">
+            <ChevronDown size={20} />
+          </button>
+        </div>
       )}
+      {!collapsed && (
       <div className="flex items-center gap-3">
         <div className="flex flex-col items-center gap-0.5">
           <CueTipPicker />
@@ -174,7 +187,13 @@ function AimControls() {
           </label>
         </div>
       </div>
+      )}
       <div className="flex items-center gap-1.5">
+        {collapsed && (
+          <button type="button" onClick={() => setCollapsed(false)} aria-label="Déplier les réglages du coup" className={`${btn} bg-surface text-ink`}>
+            <ChevronUp size={20} />
+          </button>
+        )}
         <button type="button" disabled={!cue || !hasAim} onClick={() => cue && nudge(cue, -0.25)} aria-label="Tourner la visée un peu à gauche" className={`${btn} bg-surface text-ink`}>
           <ChevronLeft size={20} />
         </button>
@@ -187,10 +206,10 @@ function AimControls() {
           onClick={play}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-accent-ink transition-transform active:scale-95 disabled:opacity-40"
         >
-          <Play size={18} aria-hidden="true" /> Jouer le coup
+          <Play size={18} aria-hidden="true" /> {collapsed ? <span>Jouer <span className="font-normal opacity-80">· force {force}</span></span> : 'Jouer le coup'}
         </button>
-        <button type="button" onClick={stop} aria-label="Quitter la blanche virtuelle" className={`${btn} text-muted`}>
-          <X size={20} />
+        <button type="button" onClick={close} aria-label={closeLabel} className={`${btn} text-muted`}>
+          {onClose ? <Move size={20} /> : <X size={20} />}
         </button>
       </div>
     </div>
