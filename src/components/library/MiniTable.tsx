@@ -1,4 +1,7 @@
+import { useId } from 'react';
 import type { Annotation, Ball } from '../../types';
+import { THEMES } from '../../config/constants';
+import { useSettingsStore } from '../../stores/useSettingsStore';
 
 const COLORS: Record<string, string> = {
   white: '#F4F1E8',
@@ -19,33 +22,62 @@ interface MiniTableProps {
   className?: string;
 }
 
-/** Small landscape thumbnail of a position (table frame drawn as is). */
+const W = 100;
+const H = 50;
+const POCKETS: [number, number, number][] = [
+  [0, 0, 2.6], [50, -0.6, 2.8], [100, 0, 2.6],
+  [0, 50, 2.6], [50, 50.6, 2.8], [100, 50, 2.6],
+];
+
+/** Landscape thumbnail of a position (table frame drawn as is), in the table's colours. */
 export function MiniTable({ balls, annotations = [], className }: MiniTableProps) {
-  const W = 100;
-  const H = 50;
+  const theme = useSettingsStore((s) => s.theme);
+  const t = THEMES[theme] ?? THEMES.standard;
+  const marker = useId();
+
   return (
-    <svg viewBox={`-4 -4 ${W + 8} ${H + 8}`} className={className} aria-hidden="true">
-      <rect x={-4} y={-4} width={W + 8} height={H + 8} rx={5} fill="#121719" />
-      <rect x={0} y={0} width={W} height={H} rx={2} fill="#1B6F7A" />
-      {annotations.map((a) =>
-        a.kind === 'arrow' || a.kind === 'line' ? (
-          <line
-            key={a.id}
-            x1={a.from.x * W}
-            y1={a.from.y * H}
-            x2={a.to.x * W}
-            y2={a.to.y * H}
-            stroke={a.color}
-            strokeWidth={1.2}
-            strokeDasharray={a.kind === 'line' ? '2 1.5' : undefined}
-            opacity={0.85}
-          />
-        ) : a.kind === 'zone' ? (
-          <circle key={a.id} cx={a.center.x * W} cy={a.center.y * H} r={a.radius * W} fill="none" stroke={a.color} strokeWidth={1} opacity={0.8} />
-        ) : null
-      )}
+    <svg viewBox={`-5 -5 ${W + 10} ${H + 10}`} className={className} aria-hidden="true">
+      <defs>
+        <marker id={marker} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+          <path d="M0,0 L6,3 L0,6 z" fill="context-stroke" />
+        </marker>
+      </defs>
+      <rect x={-5} y={-5} width={W + 10} height={H + 10} rx={4} fill={t.railStops[2]} />
+      <rect x={0} y={0} width={W} height={H} rx={1} fill={t.cloth} />
+      {/* Baulk line and D */}
+      <line x1={20} y1={0} x2={20} y2={H} stroke="white" strokeOpacity={0.22} strokeWidth={0.5} />
+      <path d={`M20,${25 - 8} A8,8 0 0,0 20,${25 + 8}`} fill="none" stroke="white" strokeOpacity={0.22} strokeWidth={0.5} />
+      {POCKETS.map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill="#050505" />
+      ))}
+      {annotations.map((a) => {
+        if (a.kind === 'arrow' || a.kind === 'line') {
+          return (
+            <line
+              key={a.id}
+              x1={a.from.x * W}
+              y1={a.from.y * H}
+              x2={a.to.x * W}
+              y2={a.to.y * H}
+              stroke={a.color}
+              strokeWidth={0.9}
+              strokeLinecap="round"
+              strokeDasharray={a.kind === 'line' ? '2 1.5' : undefined}
+              markerEnd={a.kind === 'arrow' ? `url(#${marker})` : undefined}
+              opacity={0.9}
+            />
+          );
+        }
+        if (a.kind === 'zone') {
+          return <circle key={a.id} cx={a.center.x * W} cy={a.center.y * H} r={a.radius * W} fill={a.color} fillOpacity={0.15} stroke={a.color} strokeWidth={0.7} strokeDasharray="1.5 1" />;
+        }
+        if (a.kind === 'ghost') {
+          return <circle key={a.id} cx={a.at.x * W} cy={a.at.y * H} r={1.4} fill="none" stroke={a.color} strokeWidth={0.6} strokeDasharray="1 0.8" />;
+        }
+        return null;
+      })}
       {balls.map((b) => (
-        <circle key={b.id} cx={b.x * W} cy={b.y * H} r={2.6} fill={COLORS[b.type] ?? '#888'} stroke="rgba(0,0,0,0.35)" strokeWidth={0.4} />
+        <circle key={b.id} cx={b.x * W} cy={b.y * H} r={b.type === 'white' ? 1.3 : 1.4} fill={COLORS[b.type] ?? '#888'} stroke="rgba(0,0,0,0.45)" strokeWidth={0.3} />
       ))}
     </svg>
   );

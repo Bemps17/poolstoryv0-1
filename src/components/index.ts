@@ -1,12 +1,2 @@
-export { SidebarModern } from './SidebarModern';
-export { PresetSelector } from './PresetSelector';
 export { Canvas } from './Canvas';
 export { Canvas3D } from './Canvas3D';
-export { RulesModal } from './RulesModal';
-export { FavoritesSection } from './FavoritesSection';
-export { UnifiedTraining } from './UnifiedTraining';
-export { Accordion, AccordionItem } from './Accordion';
-export { BillardGuide } from './BillardGuide';
-export { BillardGuideModern } from './BillardGuideModern';
-export { FavoriteButton } from './FavoriteButton';
-export { FullscreenToolbar } from './FullscreenToolbar';

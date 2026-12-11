@@ -67,7 +67,7 @@ export function drawTable(
 
   // Outer frame (dark border around entire table)
   const frameWidth = rail * 0.3;
-  ctx.fillStyle = theme === 'standard' ? '#0B0F11' : '#2a2a2a';
+  ctx.fillStyle = themeConfig.frame;
   ctx.beginPath();
   ctx.roundRect(
     fieldX - rail - frameWidth,
@@ -78,11 +78,8 @@ export function drawTable(
   );
   ctx.fill();
 
-  // Rails with metal gradient (Rasson Apollo style)
-  // Default theme: dark rails (redesign); other themes keep the metal look
-  const railStops = theme === 'standard'
-    ? ['#323B40', '#232B2F', '#192024', '#121719']
-    : ['#e8e8e8', '#d0d0d0', '#a8a8a8', '#909090'];
+  // Rails: gradient from the theme (dark for Apollo, wood for Vert club)
+  const railStops = themeConfig.railStops;
   const railGradient = ctx.createLinearGradient(0, fieldY - rail, 0, fieldY);
   railGradient.addColorStop(0, railStops[0]);
   railGradient.addColorStop(0.3, railStops[1]);
@@ -102,7 +99,7 @@ export function drawTable(
   ctx.fillRect(fieldX + fieldW, fieldY, rail, fieldH);
 
   // Inner cushion edge (dark line between rail and cloth)
-  ctx.strokeStyle = theme === 'standard' ? '#145761' : '#4a4a4a';
+  ctx.strokeStyle = themeConfig.edge;
   ctx.lineWidth = 2;
   ctx.strokeRect(fieldX, fieldY, fieldW, fieldH);
 

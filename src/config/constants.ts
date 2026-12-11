@@ -178,43 +178,18 @@ export const CAROM_PRESETS = {
 
 export type CaromPresetKey = keyof typeof CAROM_PRESETS;
 
+/**
+ * Table looks. `label` is shown in the settings; themes without one are legacy
+ * values kept so saved settings stay valid.
+ */
 export const THEMES = {
-  // Default theme, aligned with the redesign tokens (src/index.css @theme)
-  standard: {
-    cloth: '#1B6F7A',
-    rail: '#121719',
-    bg: '#0F1416',
-    primary: '#6FC3FF',
-    pocketGlow: false
-  },
-  tv: { 
-    cloth: '#1a1d20', 
-    rail: '#0f172a', 
-    bg: '#020617', 
-    primary: '#00a2ff', 
-    pocketGlow: true 
-  },
-  classic: {
-    cloth: '#0d6b3f',
-    rail: '#5c3d2e',
-    bg: '#1a1a1a',
-    primary: '#d4af37',
-    pocketGlow: false
-  },
-  neon: {
-    cloth: '#0a0a1a',
-    rail: '#1a0a2e',
-    bg: '#050510',
-    primary: '#ff00ff',
-    pocketGlow: true
-  },
-  light: {
-    cloth: 'rgb(0, 150, 150)',
-    rail: '#e5e7eb',
-    bg: '#f8fafc',
-    primary: '#0284c7',
-    pocketGlow: false
-  }
+  // Rasson Apollo: blue-green cloth, black rails (default)
+  standard: { label: 'Apollo', cloth: '#1B6F7A', rail: '#121719', edge: '#145761', railStops: ['#323B40', '#232B2F', '#192024', '#121719'], frame: '#0B0F11', bg: '#0B1112', primary: '#4CC2B5', pocketGlow: false },
+  tournament: { label: 'Bleu tournoi', cloth: '#1D5A8A', rail: '#121719', edge: '#164A72', railStops: ['#323B40', '#232B2F', '#192024', '#121719'], frame: '#0B0F11', bg: '#0B1112', primary: '#4CC2B5', pocketGlow: false },
+  classic: { label: 'Vert club', cloth: '#0E6A43', rail: '#5C3A20', edge: '#0A4F31', railStops: ['#8A5A34', '#6B4426', '#56361D', '#432914'], frame: '#24160C', bg: '#0B1112', primary: '#D7A84E', pocketGlow: false },
+  tv: { label: undefined, cloth: '#1a1d20', rail: '#0f172a', edge: '#4a4a4a', railStops: ['#e8e8e8', '#d0d0d0', '#a8a8a8', '#909090'], frame: '#2a2a2a', bg: '#020617', primary: '#00a2ff', pocketGlow: true },
+  neon: { label: undefined, cloth: '#0a0a1a', rail: '#1a0a2e', edge: '#4a4a4a', railStops: ['#e8e8e8', '#d0d0d0', '#a8a8a8', '#909090'], frame: '#2a2a2a', bg: '#050510', primary: '#ff00ff', pocketGlow: true },
+  light: { label: undefined, cloth: 'rgb(0, 150, 150)', rail: '#e5e7eb', edge: '#4a4a4a', railStops: ['#e8e8e8', '#d0d0d0', '#a8a8a8', '#909090'], frame: '#2a2a2a', bg: '#f8fafc', primary: '#0284c7', pocketGlow: false },
 } as const;
 
 export type ThemeKey = keyof typeof THEMES;

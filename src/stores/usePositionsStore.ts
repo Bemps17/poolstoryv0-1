@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Ball, Board, SavedPosition } from '../types';
+import type { Board, SavedPosition } from '../types';
 import { useBallsStore, generateId } from './useBallsStore';
 import { useSettingsStore } from './useSettingsStore';
 import { useNavStore } from './useNavStore';
 import { useEditorStore } from './useEditorStore';
+import { usePracticeStore } from './usePracticeStore';
 
 /**
  * Library of saved positions. The board being edited lives in useBallsStore;
@@ -26,8 +27,8 @@ interface PositionsState {
   open: (id: string) => void;
   /** Starts an empty, unsaved position on the table. */
   startNew: () => void;
-  /** Loads an exercise layout on the table as an unsaved position. */
-  openExercise: (balls: Ball[]) => void;
+  /** Loads an exercise layout (balls and drawings) on the table as an unsaved position. */
+  openExercise: (exerciseId: string, board: Board) => void;
 }
 
 const boardOf = (): Board => {
@@ -35,7 +36,9 @@ const boardOf = (): Board => {
   return { balls: [...balls], annotations: [...annotations] };
 };
 
+/** Puts a board on the quick table. Any exercise in progress ends (openExercise sets a new one). */
 const showTable = (board: Board) => {
+  usePracticeStore.getState().setActive(null);
   useBallsStore.getState().loadBoard(board);
   useEditorStore.getState().setMode('balls');
   useNavStore.getState().go('quick');
@@ -119,9 +122,10 @@ export const usePositionsStore = create<PositionsState>()(
         showTable({ balls: [], annotations: [] });
       },
 
-      openExercise: (balls) => {
+      openExercise: (exerciseId, board) => {
         set({ currentId: null });
-        showTable({ balls: balls.map((b) => ({ ...b })), annotations: [] });
+        showTable({ balls: board.balls.map((b) => ({ ...b })), annotations: board.annotations.map((a) => ({ ...a })) });
+        usePracticeStore.getState().setActive(exerciseId);
       },
     }),
     {

@@ -5,17 +5,21 @@
 
 /* PoolStory design tokens (see the redesign canvas) */
 @theme {
-  --color-ground: #0F1416;
-  --color-surface: #161D21;
-  --color-surface-2: #1E272C;
-  --color-line: #2A353B;
-  --color-ink: #EEF2F3;
-  --color-ink-soft: #C9D3D7;
-  --color-muted: #9AA8AE;
-  --color-faint: #5E6B71;
-  --color-accent: #6FC3FF;
-  --color-accent-ink: #06212F;
+  /* Billiard room: near-black room, felt teal, ivory cue ball, brass fittings */
+  --color-ground: #0B1112;
+  --color-surface: #131C1D;
+  --color-surface-2: #1A2627;
+  --color-line: #263536;
+  --color-ink: #F2EFE6;
+  --color-ink-soft: #CCD5D0;
+  --color-muted: #93A39E;
+  --color-faint: #5B6B68;
+  --color-accent: #4CC2B5;
+  --color-accent-ink: #032220;
   --color-felt: #1B6F7A;
+  --color-brass: #D7A84E;
+  --color-chalk: #6FC3FF;
+  --color-danger: #FF8F86;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
 }

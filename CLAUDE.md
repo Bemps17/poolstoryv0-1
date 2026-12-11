@@ -48,17 +48,20 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # bascule Placement / Bibliothèque / Éditeur (useNavStore), menu réglages, bouton retour Android
+  App.tsx              # choisit l'écran (useNavStore : quick, table, library, exercises, settings), bouton retour Android
   components/table/    # QuickScreen = écran d'accueil (table plein écran, 4 billes, 3D) ; TableScreen = éditeur complet (dessin)
   components/library/  # « Mes positions » : LibraryScreen, MiniTable, feuilles de position
-  components/ui/       # Sheet (feuille du bas, gère Échap et le bouton retour)
-  components/          # UI ; Canvas.tsx = table 2D, Scene3D/ = table 3D, SidebarModern = menu
-  config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES, presets
-  data/                # exercices intégrés (trainingConfigs, advancedTrainingConfigs)
+  components/exercises/ # écran Exercices et fiche d'exercice (réussi / raté)
+  components/settings/ # écran Réglages (tapis, 3D, règles, données)
+  components/ui/       # Sheet (feuille du bas, Échap et bouton retour), ScreenHeader
+  components/          # Canvas.tsx = table 2D, Scene3D/ = table 3D
+  config/constants.ts  # DISCIPLINES (dimensions réelles en mm), THEMES (tapis : Apollo, Bleu tournoi, Vert club)
+  data/                # exercises.ts (exercices de billard anglais, testés), rules.ts (règles en français)
   hooks/               # useCanvas, useDragBall, useAnnotationInput, useBackHandler…
   rules/               # règles et rack de l'Ultimate Pool
   stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),
-                       #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore
+                       #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore,
+                       #   usePracticeStore (exercice en cours, réussites)
   types/index.ts       # types partagés (Ball, SavedTable…)
   utils/               # canvas.ts (dessin), physics.ts, helpers.ts
 ```
@@ -76,11 +79,11 @@ src/
 
 Maquettes de référence : https://claude.ai/artifact/WuA4VSj9NLakAsuGSnyxxB (6 écrans : table billes, table dessin, bibliothèque, débrief, exercice, paysage).
 
-- Couleurs et polices : tokens Tailwind dans `src/index.css` (`@theme`). Utiliser `bg-ground`, `bg-surface`, `border-line`, `text-ink`, `text-muted`, `bg-accent`/`text-accent-ink`, `font-display`… Pas de couleur `slate-*` en dur dans le nouveau code.
+- Couleurs et polices : tokens Tailwind dans `src/index.css` (`@theme`), palette « salle de billard » : fond presque noir, texte ivoire (`ink`), accent couleur tapis (`accent`), laiton (`brass`) pour les détails, `danger` pour les suppressions. Utiliser `bg-ground`, `bg-surface`, `border-line`, `text-ink`, `text-muted`, `bg-accent`/`text-accent-ink`, `font-display`… Pas de couleur `slate-*` en dur.
 - Polices embarquées via `@fontsource-variable` (l'app doit marcher hors ligne) : pas de Google Fonts.
 - Portrait et paysage avec les variantes Tailwind `portrait:` / `landscape:`, pas avec les breakpoints `sm:` (un téléphone en paysage dépasse 640 px).
 - Ne jamais redéclarer `* { margin: 0; padding: 0 }` hors d'un `@layer` : la règle écrase toutes les classes `p-*` de Tailwind 4.
-- `SidebarModern` garde l'ancien style : il ne sert plus qu'aux réglages et aux guides, ouvert depuis le bouton réglages.
+- Un exercice ajouté dans `data/exercises.ts` est vérifié par `src/__tests__/exercises.test.ts` (billes sur le tapis, pas de chevauchement). Positions décrites avec les repères de la table (poches, ligne de départ x = 0,2, point de la noire x = 0,75).
 - Bouton retour Android : tout ce qui s'ouvre (feuille, menu, écran) s'enregistre avec `useBackHandler` ; `App.tsx` relie le bouton natif à `handleBack()`.
 
 ## Conventions

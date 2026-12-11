@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal } from 'lucide-react';
+import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { Sheet } from '../ui/Sheet';
@@ -13,6 +13,9 @@ import { BALL_FILL, BALL_LABEL } from '../../config/ballStyles';
 import type { BallColor } from '../../config/constants';
 import { findFreeSpot, START_SPOT } from '../../utils/placement';
 import { vibrate } from '../../utils/helpers';
+import { usePracticeStore } from '../../stores/usePracticeStore';
+import { EXERCISES } from '../../data/exercises';
+import { ExerciseSheet } from '../exercises/ExerciseSheet';
 
 const QUICK_BALLS: BallColor[] = ['white', 'red', 'yellow', 'black'];
 
@@ -39,6 +42,9 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const activeExercise = usePracticeStore((s) => EXERCISES.find((e) => e.id === s.activeId) ?? null);
+  const setActiveExercise = usePracticeStore((s) => s.setActive);
+  const [exerciseOpen, setExerciseOpen] = useState(false);
 
   // On this screen a touch on the table always moves balls
   useEffect(() => setMode('balls'), [setMode]);
@@ -102,10 +108,30 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
         >
           {is3D ? '2D' : '3D'}
         </button>
+        {activeExercise && (
+          <div className="absolute top-3 left-3 flex max-w-[calc(100%-5.5rem)] items-center rounded-xl bg-ground/75 backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={() => setExerciseOpen(true)}
+              className="flex h-11 min-w-0 items-center gap-2 pr-1 pl-3 text-left text-sm font-semibold"
+            >
+              <Target size={18} className="shrink-0 text-brass" aria-hidden="true" />
+              <span className="truncate">{activeExercise.title}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveExercise(null)}
+              aria-label="Terminer l'exercice"
+              className="flex size-11 shrink-0 items-center justify-center text-muted"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        )}
         {toast && (
           <div
             role="status"
-            className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-surface-2/95 px-4 py-2 text-sm font-medium shadow-lg"
+            className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-surface-2/95 px-4 py-2 text-sm font-medium shadow-lg"
           >
             {toast}
           </div>
@@ -182,6 +208,9 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           <button type="button" className={menuRow} onClick={closeMenuThen(() => go('library'))}>
             <FolderOpen size={20} aria-hidden="true" /> Mes positions
           </button>
+          <button type="button" className={menuRow} onClick={closeMenuThen(() => go('exercises'))}>
+            <Target size={20} aria-hidden="true" /> Exercices
+          </button>
           <button
             type="button"
             className={menuRow}
@@ -209,6 +238,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
             onClick={closeMenuThen(() => {
               // Undoable, unlike opening a new position
               usePositionsStore.setState({ currentId: null });
+              setActiveExercise(null);
               useBallsStore.setState({ balls: [], annotations: [] });
               useBallsStore.getState().saveToHistory();
               setToast('Nouvelle table');
@@ -221,6 +251,8 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           </button>
         </div>
       </Sheet>
+
+      <ExerciseSheet exercise={exerciseOpen ? activeExercise : null} onClose={() => setExerciseOpen(false)} />
 
       <PositionDetailsSheet
         open={detailsOpen}

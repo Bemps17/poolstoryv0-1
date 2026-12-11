@@ -25,7 +25,7 @@ export function Table3D({ width, height, railHeight, pocketCorner, pocketSide }:
   const outerH = height + (cushion + rail) * 2;
 
   const clothMat = <meshStandardMaterial color={themeConfig.cloth} roughness={0.95} metalness={0} />;
-  const railMat = <meshStandardMaterial color="#1c2124" roughness={0.45} metalness={0.15} />;
+  const railMat = <meshStandardMaterial color={themeConfig.rail} roughness={0.45} metalness={0.15} />;
 
   const pockets: [number, number, number][] = [
     [-width / 2, -height / 2, pocketCorner],

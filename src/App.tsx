@@ -1,35 +1,37 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
-import { SidebarModern, FullscreenToolbar } from './components';
 import { TableScreen } from './components/table/TableScreen';
 import { QuickScreen } from './components/table/QuickScreen';
 import { LibraryScreen } from './components/library/LibraryScreen';
+import { ExercisesScreen } from './components/exercises/ExercisesScreen';
+import { SettingsScreen } from './components/settings/SettingsScreen';
 import type { CanvasHandle } from './components/Canvas';
-import { useTheme } from './hooks';
-import { useBackHandler, handleBack } from './hooks/useBackHandler';
+import { handleBack } from './hooks/useBackHandler';
 import { useSettingsStore } from './stores/useSettingsStore';
 import { useNavStore } from './stores/useNavStore';
+import { THEMES } from './config/constants';
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const canvasRef = useRef<CanvasHandle>(null);
-  const { discipline, setDiscipline } = useSettingsStore();
+  const { discipline, setDiscipline, theme, setTheme, autoTheme, toggleAutoTheme } = useSettingsStore();
   const screen = useNavStore((s) => s.screen);
-
-  // Automatic theme detection (only when enabled in settings)
-  useTheme();
+  const go = useNavStore((s) => s.go);
 
   // Ultimate Pool is the product's discipline: force it on load
   useEffect(() => {
     // Leftover from the removed auto-save hook (zustand persist already saves the board)
     localStorage.removeItem('poolstory_autosave');
-    if (discipline !== 'ultimatePool') {
-      setDiscipline('ultimatePool');
-    }
+    if (discipline !== 'ultimatePool') setDiscipline('ultimatePool');
   }, [discipline, setDiscipline]);
 
-  // Android back button: close the topmost sheet/menu, else go back, else leave the app
+  // Only the cloths offered in the settings are kept (older versions had light/neon/TV looks)
+  useEffect(() => {
+    if (autoTheme) toggleAutoTheme();
+    if (!THEMES[theme]?.label) setTheme('standard');
+  }, [theme, setTheme, autoTheme, toggleAutoTheme]);
+
+  // Android back button: close the topmost sheet, else go back, else leave the app
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     const sub = NativeApp.addListener('backButton', () => {
@@ -40,47 +42,20 @@ function App() {
     };
   }, []);
 
-  // Close the side menu when switching screens
-  const [prevScreen, setPrevScreen] = useState(screen);
-  if (prevScreen !== screen) {
-    setPrevScreen(screen);
-    setMenuOpen(false);
+  const openSettings = () => go('settings');
+
+  switch (screen) {
+    case 'table':
+      return <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />;
+    case 'library':
+      return <LibraryScreen />;
+    case 'exercises':
+      return <ExercisesScreen />;
+    case 'settings':
+      return <SettingsScreen />;
+    default:
+      return <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />;
   }
-
-  useBackHandler(menuOpen, () => setMenuOpen(false));
-
-  const handleScreenshot = useCallback((share?: boolean) => {
-    void canvasRef.current?.takeScreenshot(share);
-  }, []);
-
-  const openSettings = () => setMenuOpen(true);
-
-  return (
-    <>
-      {screen === 'quick' && <QuickScreen canvasRef={canvasRef} onOpenSettings={openSettings} />}
-      {screen === 'library' && <LibraryScreen onOpenSettings={openSettings} />}
-      {screen === 'table' && <TableScreen canvasRef={canvasRef} onOpenSettings={openSettings} />}
-
-      {/* Side menu: settings, guides, legacy exercise lists */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
-          onClick={() => setMenuOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-      <SidebarModern isOpen={menuOpen} onClose={() => setMenuOpen(false)} onScreenshot={handleScreenshot} />
-
-      {/* Floating toolbar shown in browser fullscreen mode */}
-      {screen === 'table' && (
-        <FullscreenToolbar
-          onScreenshot={handleScreenshot}
-          onToggleSidebar={() => setMenuOpen(!menuOpen)}
-          showSidebar={menuOpen}
-        />
-      )}
-    </>
-  );
 }
 
 export default App;
