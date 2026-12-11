@@ -4,7 +4,7 @@
  *
  * - Ultimate Pool: translated from the official "International Eightball Rules" endorsed by Ultimate Pool
  *   (version 2d, December 2025, © Lee Kendall), the PDF at the root of the repository (UtimateRules.pdf).
- * - Blackball: summary of the WPA / EBA blackball rules. Leagues often play local variants.
+ * - Blackball: the WPA Blackball rules as translated by AFEBAS (Guide sportif, version 15, August 2026), supplied by the user.
  */
 export interface RuleSection {
   title: string;
@@ -142,64 +142,154 @@ Une bille qui tombe en poche sans avoir été touchée est remise à sa place.
 const BLACKBALL: RuleSet = {
   id: 'blackball',
   title: 'Règles du blackball',
-  subtitle: 'Règles WPA : coup libre et visite supplémentaire après une faute',
-  source: 'Résumé des règles blackball de la WPA et de l’EBA. Beaucoup de ligues jouent des variantes : vérifie le règlement local.',
+  subtitle: 'Règle WPA : tir libre et une visite après une faute',
+  source: 'Règlement WPA Blackball, traduction de l’AFEBAS (Guide sportif, version 15, août 2026).',
   sections: [
     {
-      title: 'Le jeu',
-      body: `Même matériel que l'Ultimate Pool : une blanche, sept rouges, sept jaunes et la noire. Il faut empocher tout son groupe puis la noire pour gagner la manche.
+      title: 'Le jeu (art. 1 et 3)',
+      body: `Le jeu s'appelle « Blackball » et se joue dans un esprit sportif. L'arbitre est seul juge de ce qui est régulier ou non.
 
-Ce qui change surtout, c'est la pénalité après une faute : pas de bille en main n'importe où, mais un coup libre et une visite supplémentaire.`,
+Chaque joueur (ou équipe) empoche d'abord tout son groupe, dans n'importe quel ordre, puis empoche légalement la noire pour gagner la partie.`,
     },
     {
-      title: 'Le triangle',
-      body: `• La noire sur le point de la noire, au centre du triangle.
-• Rouges et jaunes réparties dans le triangle, avec une rouge et une jaune aux deux coins arrière.`,
+      title: 'Table et matériel (art. 2)',
+      body: `• Table rectangulaire à six poches et six bandes.
+• Spot noir : à l'intersection des diagonales qui joignent les poches du milieu aux poches de coin.
+• Ligne de zone : à 1/5 de la longueur de la table, côté bande du bas. La zone est le rectangle entre cette ligne et les trois bandes.
+• Une blanche, sept rouges (ou bleues), sept jaunes et la noire. Ou billes numérotées 1 à 7 et 9 à 15, plus la 8.
+• Rallonge, araignée (3 positions ou croix) et queues autorisées. Tout autre équipement doit être ratifié par la WPA.`,
     },
     {
-      title: 'La casse',
-      body: `• La blanche se place n'importe où derrière la ligne de baulk.
-• Casse légale : au moins une bille empochée, OU au moins deux billes différentes qui franchissent entièrement la ligne entre les poches du milieu.
-• Casse non légale : c'est une faute. L'adversaire a un coup libre et une visite, ou peut demander qu'on remette le triangle.
-• Noire empochée à la casse : on remet le triangle et le même joueur recasse.
-• La table reste ouverte après la casse.`,
-    },
-    {
-      title: 'Pendant la partie',
-      body: `• Le groupe est attribué par la première bille empochée légalement.
-• Tant que tu empoches une bille de ton groupe, tu rejoues.
-• Il faut toujours toucher d'abord une bille de son groupe, sauf pendant un coup libre.
-• Empocher une bille adverse hors coup libre est une faute.`,
-    },
-    {
-      title: 'Fautes et pénalité',
-      body: `**Pénalité : l'adversaire gagne un coup libre ET une visite.**
-• Pendant le coup libre, il peut toucher n'importe quelle bille en premier et empocher n'importe quelle bille sans faute.
-• Il joue la blanche là où elle est. Si elle est tombée en poche ou sortie de la table, il la place dans le baulk.
-• Les visites ne s'accumulent pas : une nouvelle faute ne donne pas plus de deux visites.
+      title: 'Tirage et casse (art. 4)',
+      body: `**Tirage à la bande**
+Chaque joueur, bille en main derrière la ligne de zone, frappe en même temps vers la bande du haut. La bille qui revient le plus près de la bande de zone gagne, et son joueur choisit qui casse. Ensuite, la casse alterne.
 
-**Fautes courantes**
-• Blanche en poche ou hors de la table.
-• Ne pas toucher d'abord une bille de son groupe (hors coup libre).
-• Empocher une bille adverse (hors coup libre).
-• Ne toucher aucune bille, ou ne réussir ni empochage ni contact avec une bande.
-• Coup poussé, double touche, saut par-dessus une bille.
-• Jouer avant l'arrêt des billes, jouer sans un pied au sol.
-• Toucher une bille avec le corps, les vêtements ou la queue.`,
+Le tirage est perdu si la bille passe dans la moitié adverse, ne touche pas la bande du haut, tombe en poche, sort de la table, touche une bande latérale, ou s'arrête devant une poche au-delà du bord de la bande de zone.
+
+**Le triangle (4a)**
+• La noire sur son spot.
+• La pointe vers la blanche (vers la zone), la base vers la bande du haut.
+• La bille de pointe peut être rouge ou jaune.
+
+**La casse (4b)**
+• La blanche est jouée depuis la zone vers le triangle.
+• Casse valable : une bille empochée, OU au moins deux billes de couleur qui franchissent complètement la ligne entre les poches du milieu.
+• Casse non valable : l'adversaire a un tir libre suivi d'une visite. Il peut aussi refaire le triangle et casser lui-même.
+• Noire empochée à la casse (4d) : on refait le triangle et le même joueur recasse, sans pénalité.`,
     },
     {
-      title: 'Perdre la manche',
-      body: `• Empocher la noire alors qu'il reste des billes de son groupe.
-• Commettre une faute sur le coup où la noire est empochée.
-• Empocher la noire sur un coup libre alors qu'on n'était pas sur la noire.
-• Comportement antisportif.`,
+      title: 'Coup légal et zone (4c, 4h)',
+      body: `**Coup légal**
+Toucher une bille « on », PUIS empocher une ou plusieurs billes « on », OU faire toucher une bande à la blanche ou à n'importe quelle bille (sauf sortie de snook, voir 5g).
+
+**Jouer depuis la zone**
+La blanche doit être dans la zone (si son centre est sur la ligne, elle y est). Elle se déplace uniquement à la main.
+
+**Bille en main**
+On joue de n'importe où dans la zone, dans n'importe quelle direction. La blanche ne doit toucher aucune bille.`,
+    },
+    {
+      title: 'Table libre et groupes (4e, 4f, 4g)',
+      body: `• La table reste libre à la casse, après une faute, sur un tir libre, et sur une combinaison qui empoche une bille de chaque groupe.
+• La noire ne peut pas servir de bille « on » pour empocher une couleur, sauf sur un tir libre.
+• Le joueur qui empoche une ou plusieurs billes d'un même groupe se voit attribuer ce groupe.
+• Billes empochées sur une faute en table libre : elles ne décident pas des groupes. Le joueur suivant joue table libre, avec tir libre.
+• Tant que tu empoches des billes de ton groupe légalement, tu rejoues.`,
+    },
+    {
+      title: 'Situations de jeu (4i à 4p)',
+      body: `**Billes touchantes (4i)**
+Une bille collée à la blanche ne doit pas bouger au départ du coup, sinon c'est une faute. Si un coup légal est impossible, la partie est nulle (pat).
+
+**Combinaisons (4j)**
+• Toucher d'abord une bille de son groupe et empocher des billes des deux groupes.
+• Empocher sa dernière bille et la noire sur le même coup pour gagner.
+• Jouer la noire sur une bille adverse et empocher les deux pour gagner.
+
+**Billes sorties de la table (4k, 4l)**
+• Pas de faute si la bille retombe sur la table ou en poche, et que le coup est légal.
+• Faute si elle touche une personne ou un objet avant de retomber. La blanche se rejoue depuis la zone. Les autres billes vont sur le spot noir ou au plus près : la noire d'abord, puis les rouges, puis les jaunes.
+
+**Interférences (4m)**
+Pas de faute si une tierce personne ou un événement extérieur bouge les billes : l'arbitre les replace. Marquer la table pour viser est une faute.
+
+**Bille qui tombe seule (4n)**
+• Immobile depuis 5 secondes ou plus : replacée, le jeu continue.
+• Tombée pendant un coup alors qu'une bille en mouvement l'aurait touchée : replacée, le joueur peut rejouer.
+• Replacement impossible : on refait le triangle sans pénalité.
+• Si elle oscille avant de tomber, elle compte comme empochée.
+
+**Bille collée à une bande (4o)**
+Pas de faute si une bille est empochée, si la blanche touche une bande, si la bille collée touche une autre bande, ou si une autre bille touche une bande. Sinon, faute.
+
+**Pat (4p)**
+Les billes restantes ne sont plus jouables : la partie se rejoue sans pénalité. Pat accidentel : le même joueur casse. Pat volontaire : nouveau tirage à la bande.`,
+    },
+    {
+      title: 'Fautes (art. 5)',
+      body: `• Empocher la blanche, même à la casse.
+• Jouer hors de la zone quand on doit jouer dedans.
+• Empocher une bille adverse sans empocher une bille de son groupe (ou la noire si elle est « on »), sauf en table libre.
+• Ne pas réussir un coup légal.
+• Sauter par-dessus une bille, même en partie, sans l'avoir touchée avant.
+• Poussette : le procédé reste au contact de la blanche une fois qu'elle avance.
+• Snook (5g) : ne pas toucher une bille « on » en sortie de snook. Le joueur snooké doit seulement toucher une bille « on », sans obligation d'empocher ni de toucher une bande. Il doit annoncer le snook avant de jouer.
+• Frapper la blanche avec autre chose que le procédé.
+• Jouer avant l'arrêt de toutes les billes, ou avant qu'elles soient replacées après une faute.
+• Jouer quand ce n'est pas son tour.
+• Double contact sur la blanche.
+• Jouer sans un pied au sol (sauf handicap reconnu).
+• Toucher une bille avec le corps, un vêtement, un bijou ou la queue (hors procédé sur un tir légal).
+• Faire sortir une bille de la table.
+• Faire bouger une bille collée à la blanche.
+• Faute à la casse.`,
+    },
+    {
+      title: 'Pénalité après une faute (art. 6)',
+      body: `**Le fautif perd sa prochaine visite. L'adversaire a un tir libre suivi d'une visite.**
+
+**Sur le tir libre (premier coup seulement)**
+La table est libre et le joueur peut toucher n'importe quelle bille sans pénalité :
+• toucher ou empocher une bille adverse ;
+• jouer une bille adverse pour empocher les siennes, ou l'inverse ;
+• jouer la noire pour empocher une bille adverse ou une des siennes ;
+• jouer la noire sans l'empocher, tant qu'elle n'est pas « on ».
+
+**Position de la blanche**
+Après une faute, la blanche peut être replacée dans la zone, ou jouée là où elle s'est arrêtée.`,
+    },
+    {
+      title: 'Perte de la partie (art. 7)',
+      body: `• Commettre une faute sur le coup où la noire est empochée.
+• Empocher la noire alors qu'il reste des billes de son groupe sur la table.
+• Jouer volontairement une bille qui n'est pas « on ». Ne pas tenter de bonne foi un coup légal compte comme faute volontaire.
+• Toucher ou prendre volontairement une bille sur la table.
+• Attraper une bille ou l'empêcher de tomber en poche.
+• Gêner volontairement l'adversaire par des paroles ou des gestes.
+• Jouer un autre coup alors que des billes roulent encore.
+
+La partie se termine quand la noire est empochée légalement et que toutes les billes sont arrêtées, ou sur une perte de partie.`,
+    },
+    {
+      title: 'Tournois (art. 8)',
+      body: `• Temps de jeu : 60 secondes par coup, casse et bille en main comprises, à partir de l'arrêt des billes. L'arbitre annonce « 30 secondes ». Dépassement : faute. Le temps est suspendu pour une demande de râteau, une gêne extérieure ou une décision sur des billes touchantes.
+• Conduite antisportive : grossièretés, queue jetée ou dévissée comme pour abandonner, disputes, désaccord constant avec l'arbitre, gêne pendant le coup adverse, rester dans la ligne de visée. Sanction possible : la partie ou le match.
+• Pas de coaching : si le résultat a été faussé, l'arbitre peut donner la partie à l'adversaire.
+• Quitter l'aire de jeu : seulement avec l'accord de l'arbitre, et dans des circonstances exceptionnelles.
+• L'arbitre peut expliquer les règles mais ne donne aucun avis sur le jeu. Chaque joueur doit connaître les règles.
+• Jeu lent : partie à neuf billes. On forme le triangle de 15, on retire la bille de tête et les cinq du fond, puis nouveau tirage à la bande (sauf pat accidentel).
+• En double : discuter avec son partenaire quand on s'approche de la table est antisportif.
+• Sans arbitre : tout désaccord se signale avant que le coup soit joué. Refuser une demande de suspension fait perdre la partie ou le match.`,
     },
     {
       title: 'Différences avec l’Ultimate Pool',
-      body: `• Faute : au blackball, coup libre + visite supplémentaire ; en Ultimate Pool, une seule visite mais la blanche en main n'importe où sur la table.
-• Casse légale : au blackball, une bille empochée ou deux billes passées au-delà des poches du milieu ; en Ultimate Pool, 3 points minimum.
-• Noire à la casse : au blackball, on remet le triangle ; en Ultimate Pool, la noire est replacée et la partie continue.
-• Bille adverse empochée : faute au blackball ; simple perte de tour en Ultimate Pool.`,
+      body: `• Après une faute : au blackball, tir libre + une visite, blanche dans la zone ou là où elle est ; en Ultimate Pool, une seule visite mais la blanche en main n'importe où sur la table.
+• Casse valable : au blackball, une bille empochée ou deux billes passées au-delà des poches du milieu ; en Ultimate Pool, 3 points minimum.
+• Noire à la casse : au blackball, on refait le triangle ; en Ultimate Pool, la noire est replacée et la partie continue.
+• Bille adverse empochée seule : faute au blackball ; simple perte de tour en Ultimate Pool.
+• Blanche en poche à la casse : faute au blackball ; en Ultimate Pool, perte de tour avec la blanche en main dans le baulk.
+• Snook : au blackball, il suffit de toucher une bille « on » en sortie de snook ; l'Ultimate Pool n'a pas cette exception.
+• Temps de jeu : 60 secondes au blackball, 45 secondes (+15 une fois par manche) en Ultimate Pool.`,
     },
   ],
 };
