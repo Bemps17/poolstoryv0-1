@@ -110,6 +110,19 @@ But : voir le coup se jouer, en 2D ou en 3D, au ralenti ou en vitesse réelle : 
 
 Fait quand : dans le tutoriel des effets, je lance le coulé, le stop et le rétro au ralenti en 2D puis en 3D, et la blanche fait ce que dit le texte ; puis je joue moi-même un coup avec effet en haut à gauche et je vois la blanche et la bille revenir des bandes.
 
+## N — Tab bar, simulateur de partie et réglages du moteur
+
+Demande : « 3 onglets, exercices et tutos, table libre, simulateur, le tout dans une tab bar », et pouvoir modifier les coefficients du moteur.
+Choix de l'utilisateur : tab bar pour toute l'app ; le simulateur enchaîne les coups ; réglages simples + experts.
+
+- [x] N1 Réglages du moteur : `usePhysicsStore` (persisté `poolstory-physics`, valeurs modifiées seulement), `currentParams()` utilisé par `tableShot`. Curseurs simples (vitesse du tapis, rebond et adhérence des bandes, effet de jet, rejet de la queue), section Experts (toutes les valeurs, avec unité), « Valeurs par défaut »
+- [x] N2 Tab bar : Exercices & tutos | Table libre | Simulateur, en bas en portrait, colonne à gauche en paysage, zones sûres. Écran Exercices & tutos = sélecteur Tutoriels / Exercices. Bouton retour : onglet ≠ table libre → table libre. Les écrans secondaires (éditeur, positions, réglages) restent sans tab bar
+- [x] N3 Une table par onglet : `createBallsStore(name)` ; la table libre garde `poolstory-balls`, le simulateur a son plateau (`poolstory-sim-board`). Canvas, Scene3D, lecteur et blanche virtuelle lisent le plateau via un contexte
+- [x] N4 Simulateur : nouvelle partie (casse officielle, ou copie de la table libre), viser / jouer avec la blanche virtuelle ; à la fin du coup, les billes restent où elles se sont arrêtées, les billes empochées sortent ; blanche empochée → replacée dans la zone D, à déplacer. « Annuler le coup », compte des billes restantes, accès aux réglages du moteur
+- [x] Tests (réglages, application d'un coup), parcours mobile, changelog
+
+Fait quand : depuis l'onglet Simulateur je casse, j'enchaîne trois coups, j'annule le dernier, je change le rebond des bandes et je vois la trajectoire prévue changer.
+
 ## Hors périmètre
 
 Firebase, comptes, multijoueur, classements, Play Store. À rediscuter seulement si un besoin réel apparaît, par exemple synchroniser plusieurs appareils.

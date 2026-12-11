@@ -3,6 +3,13 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.13.0 — 11 décembre 2026
+- Nouvelle barre d'onglets en bas (à gauche en paysage) : Tutos & exos, Table libre, Simulateur.
+- Simulateur : une partie jouée coup après coup avec la blanche virtuelle, sur sa propre table (ta table libre n'est pas touchée). Après chaque coup, les billes restent où elles se sont arrêtées et les billes empochées sortent. Si la blanche est empochée, elle revient dans la zone D pour que tu la places.
+- Nouvelle partie depuis le triangle officiel ou depuis la position de la table libre, bouton « Annuler le coup », et compte des billes restantes.
+- Réglages du moteur : vitesse du tapis, rebond et adhérence des bandes, effet de jet, rejet de la queue, avec une section Experts pour toutes les valeurs et un retour aux valeurs par défaut. La trajectoire prévue change aussitôt.
+- Les réglages du coup se replient en une ligne pour voir toute la table.
+
 ## 0.12.0 — 11 décembre 2026
 - Pendant la lecture d'un coup, les billes portent des repères qui tournent avec elles, en 2D comme en 3D : on voit une bille rouler, et une blanche qui glisse sans tourner (stop, rétro juste après le choc).
 - La blanche a six points rouges, la rouge et la jaune une pastille, la noire un rond blanc.

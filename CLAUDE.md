@@ -57,11 +57,13 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # choisit l'écran (useNavStore : quick, table, library, exercises, learn, settings), bouton retour Android
+  App.tsx              # choisit l'écran (useNavStore : onglets train, quick, sim avec la TabBar ; écrans secondaires table, library, settings), bouton retour Android
   components/table/    # QuickScreen = écran d'accueil (table plein écran, 4 billes, 3D) ; TableScreen = éditeur complet (dessin)
   components/library/  # « Mes positions » : LibraryScreen, MiniTable, feuilles de position
   components/exercises/ # écran Exercices et fiche d'exercice (réussi / raté)
-  components/learn/    # écran Tutoriels (physique, effets, rejet, bandes), schéma du point de frappe
+  components/learn/    # onglet Tutos & exos (TrainScreen), écran Tutoriels (physique, effets, rejet, bandes), schéma du point de frappe
+  components/sim/      # onglet Simulateur (partie coup après coup) et réglages du moteur
+  components/nav/      # TabBar
   components/settings/ # écran Réglages (tapis, 3D, règles, données)
   components/ui/       # Sheet (feuille du bas, Échap et bouton retour), ScreenHeader
   components/          # Canvas.tsx = table 2D, Scene3D/ = table 3D
@@ -72,7 +74,9 @@ src/
   rules/               # règles et rack de l'Ultimate Pool
   stores/              # Zustand : useBallsStore (billes + annotations, undo/redo), usePositionsStore (bibliothèque),
                        #   useNavStore (écran courant), useEditorStore (mode Billes/Dessin, outil), useSettingsStore,
-                       #   usePracticeStore (exercice en cours, réussites)
+                       #   usePracticeStore (exercice en cours, réussites), useSimBallsStore (plateau du simulateur),
+                       #   useAimStore (blanche virtuelle), useReplayStore (lecture d'un coup), usePhysicsStore (coefficients modifiés)
+                       #   tableContext : quel plateau les composants de table affichent
   services/            # appInfo (version), updater (mises à jour), changelog, errorReporting
   types/index.ts       # types partagés (Ball, SavedTable…)
   utils/               # canvas.ts (dessin), physics.ts, helpers.ts
