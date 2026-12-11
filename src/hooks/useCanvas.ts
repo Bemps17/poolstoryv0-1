@@ -94,7 +94,7 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     if (replay.record && replay.origin === balls && replayStarted(replay)) {
       // A shot is playing: annotations stay as the plan, the balls follow the recording
       drawAnnotations(ctx, annotations, draft, metrics);
-      drawTrails(ctx, replay.record, replay.t, metrics);
+      if (useAimStore.getState().showLines) drawTrails(ctx, replay.record, replay.t, metrics);
       drawAllBalls(ctx, replayBalls(replay.record, replay.t), metrics.rColor, isEnglishPool, metrics, true);
       drawReplayMarks(ctx, replay.record, replay.t, metrics);
       return;
@@ -102,7 +102,7 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool, metrics);
     drawAnnotations(ctx, annotations, draft, metrics);
     const aim = useAimStore.getState();
-    if (aim.active && aim.aim && aim.preview) drawPrediction(ctx, aim.preview, aim.aim, metrics);
+    if (aim.active && aim.showLines && aim.aim && aim.preview) drawPrediction(ctx, aim.preview, aim.aim, metrics);
   }, [discipline, theme, showGuides, balls, annotations, draft]);
 
   // Playback redraws without re-rendering React

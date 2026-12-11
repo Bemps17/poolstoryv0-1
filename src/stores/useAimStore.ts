@@ -30,6 +30,9 @@ interface AimState {
   /** Controls folded down to one row, to see more of the table. */
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
+  /** Predicted paths while aiming and trails during a replay. */
+  showLines: boolean;
+  toggleLines: () => void;
 
   start: (balls: Ball[]) => void;
   stop: () => void;
@@ -87,6 +90,7 @@ export const useAimStore = create<AimState>()(
       elevation: 5,
       preview: null,
       collapsed: false,
+      showLines: true,
 
       start: (balls) => set({ active: true, aim: get().aim ?? defaultAim(balls), preview: null }),
       stop: () => set({ active: false, aim: null, preview: null }),
@@ -100,11 +104,12 @@ export const useAimStore = create<AimState>()(
       setElevation: (elevation) => set({ elevation: Math.min(MAX_ELEVATION, Math.max(0, Math.round(elevation))) }),
       setPreview: (preview) => set({ preview }),
       setCollapsed: (collapsed) => set({ collapsed }),
+      toggleLines: () => set({ showLines: !get().showLines }),
     }),
     {
       name: 'poolstory-aim',
       version: 1,
-      partialize: (s) => ({ force: s.force, side: s.side, height: s.height, elevation: s.elevation, collapsed: s.collapsed }),
+      partialize: (s) => ({ force: s.force, side: s.side, height: s.height, elevation: s.elevation, collapsed: s.collapsed, showLines: s.showLines }),
     },
   ),
 );

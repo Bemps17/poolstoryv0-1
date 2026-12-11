@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw, X } from 'lucide-react';
 import { useReplayStore, REPLAY_SPEEDS } from '../../stores/useReplayStore';
 import { useTableStore } from '../../stores/tableContext';
 import { useBackHandler } from '../../hooks/useBackHandler';
+import { LinesToggle } from './LinesToggle';
 
 const SPEED_LABEL: Record<number, string> = { 0.25: '×¼', 0.5: '×½', 1: '×1' };
 
@@ -64,6 +65,7 @@ export function ShotPlayer() {
         <button type="button" onClick={restart} aria-label="Rejouer depuis le début" className={`${btn} bg-surface text-ink`}>
           <RotateCcw size={20} />
         </button>
+        <LinesToggle className={`${btn} bg-surface text-ink`} />
         <div role="group" aria-label="Vitesse de lecture" className="flex flex-1 justify-center gap-1">
           {REPLAY_SPEEDS.map((s) => (
             <button

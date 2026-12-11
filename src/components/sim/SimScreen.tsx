@@ -110,11 +110,11 @@ export function SimScreen() {
         <header className="flex shrink-0 items-center gap-1.5 px-2 pt-2">
           <div className="min-w-0 flex-1 pl-1">
             <h1 className="font-display text-lg leading-tight font-bold">Simulateur</h1>
-            <p className="flex items-center gap-2 text-xs text-muted" aria-label="Billes sur la table">
+            <p className="flex items-center gap-3 text-sm text-muted tabular-nums" aria-label="Billes sur la table">
               {counts.map((c) => (
-                <span key={c.type} className="flex items-center gap-1">
+                <span key={c.type} className="flex items-center gap-1 whitespace-nowrap" aria-label={`${c.n} ${c.n > 1 || c.type === 'black' ? c.label : c.label.replace(/s$/, '')}`}>
                   <span className="inline-block size-2.5 rounded-full" style={{ background: BALL_FILL[c.type] }} aria-hidden="true" />
-                  {c.n} {c.n > 1 || c.type === 'black' ? c.label : c.label.replace(/s$/, '')}
+                  <span aria-hidden="true">{c.n}</span>
                 </span>
               ))}
             </p>

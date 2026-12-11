@@ -3,6 +3,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Move, Play, X } from
 import { useAimStore, strikeOf, MAX_TIP_OFFSET, MAX_ELEVATION } from '../../stores/useAimStore';
 import { useTableStore } from '../../stores/tableContext';
 import { useReplayStore } from '../../stores/useReplayStore';
+import { LinesToggle } from './LinesToggle';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useBackHandler } from '../../hooks/useBackHandler';
 import { currentParams, usePhysicsStore } from '../../stores/usePhysicsStore';
@@ -119,6 +120,8 @@ function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel
     if (!strike || !cue) return;
     const replay = useReplayStore.getState();
     replay.prepare(balls, [{ label: '', strike }]);
+    // The controls fold down: after the shot the table stays in view (unfold to change the stroke)
+    setCollapsed(true);
     useReplayStore.getState().play();
   };
 
@@ -189,6 +192,7 @@ function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel
       </div>
       )}
       <div className="flex items-center gap-1.5">
+        <LinesToggle className={`${btn} bg-surface text-ink`} />
         {collapsed && (
           <button type="button" onClick={() => setCollapsed(false)} aria-label="Déplier les réglages du coup" className={`${btn} bg-surface text-ink`}>
             <ChevronUp size={20} />
@@ -206,7 +210,7 @@ function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel
           onClick={play}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-accent-ink transition-transform active:scale-95 disabled:opacity-40"
         >
-          <Play size={18} aria-hidden="true" /> {collapsed ? <span>Jouer <span className="font-normal opacity-80">· force {force}</span></span> : 'Jouer le coup'}
+          <Play size={18} aria-hidden="true" /> {collapsed ? 'Jouer' : 'Jouer le coup'}
         </button>
         <button type="button" onClick={close} aria-label={closeLabel} className={`${btn} text-muted`}>
           {onClose ? <Move size={20} /> : <X size={20} />}
