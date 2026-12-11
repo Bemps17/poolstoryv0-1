@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Move, Play, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Ellipsis, Move, Play, X } from 'lucide-react';
 import { useAimStore, strikeOf, MAX_TIP_OFFSET, MAX_ELEVATION } from '../../stores/useAimStore';
 import { useTableStore } from '../../stores/tableContext';
 import { useReplayStore } from '../../stores/useReplayStore';
@@ -98,14 +98,22 @@ function usePrediction() {
  * The virtual cue ball's controls, under the table: striking point, force 1–10, cue elevation,
  * fine aim, and « Jouer », which hands the stroke to the shot player.
  */
-export function AimPanel({ onClose, closeLabel = 'Quitter la blanche virtuelle' }: { onClose?: () => void; closeLabel?: string }) {
+interface AimPanelProps {
+  /** Back button and the last button of the row (default: leave the virtual cue ball). */
+  onClose?: () => void;
+  closeLabel?: string;
+  /** When given, the last button of the row opens this menu instead of closing (the back button still closes). */
+  onMenu?: () => void;
+}
+
+export function AimPanel({ onClose, closeLabel = 'Quitter la blanche virtuelle', onMenu }: AimPanelProps) {
   const active = useAimStore((s) => s.active);
   const replaying = useReplayStore((s) => s.record !== null);
   if (!active || replaying) return null;
-  return <AimControls onClose={onClose} closeLabel={closeLabel} />;
+  return <AimControls onClose={onClose} closeLabel={closeLabel} onMenu={onMenu} />;
 }
 
-function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel: string }) {
+function AimControls({ onClose, closeLabel, onMenu }: AimPanelProps & { closeLabel: string }) {
   const { force, elevation, side, height, setForce, setElevation, stop, nudge, collapsed, setCollapsed } = useAimStore();
   const hasAim = useAimStore((s) => s.aim !== null);
   const balls = useTableStore()((s) => s.balls);
@@ -212,9 +220,15 @@ function AimControls({ onClose, closeLabel }: { onClose?: () => void; closeLabel
         >
           <Play size={18} aria-hidden="true" /> {collapsed ? 'Jouer' : 'Jouer le coup'}
         </button>
-        <button type="button" onClick={close} aria-label={closeLabel} className={`${btn} text-muted`}>
-          {onClose ? <Move size={20} /> : <X size={20} />}
-        </button>
+        {onMenu ? (
+          <button type="button" onClick={onMenu} aria-label="Menu" className={`${btn} bg-surface text-ink`}>
+            <Ellipsis size={20} />
+          </button>
+        ) : (
+          <button type="button" onClick={close} aria-label={closeLabel} className={`${btn} text-muted`}>
+            {onClose ? <Move size={20} /> : <X size={20} />}
+          </button>
+        )}
       </div>
     </div>
   );

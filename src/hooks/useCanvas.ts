@@ -119,8 +119,14 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     };
 
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [calculateDimensions, draw]);
+    // The space around the table can change without the window resizing (full screen, bars shown or hidden)
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(handleResize);
+    if (wrapperRef.current) observer?.observe(wrapperRef.current);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      observer?.disconnect();
+    };
+  }, [calculateDimensions, draw, wrapperRef]);
 
   useEffect(() => {
     draw();

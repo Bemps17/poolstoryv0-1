@@ -22,6 +22,7 @@ function App() {
   const { discipline, setDiscipline, theme, setTheme, autoTheme, toggleAutoTheme } = useSettingsStore();
   const screen = useNavStore((s) => s.screen);
   const go = useNavStore((s) => s.go);
+  const fullscreen = useNavStore((s) => s.fullscreen);
 
   // Ultimate Pool is the product's discipline: force it on load
   useEffect(() => {
@@ -77,7 +78,7 @@ function App() {
         // Tabs: the screen, and the tab bar under it (on its left in landscape)
         <div className="flex h-[100dvh] w-screen flex-col bg-ground landscape:flex-row-reverse">
           <div className="flex min-h-0 min-w-0 flex-1">{screens[screen]}</div>
-          <TabBar current={screen} />
+          {!(screen === 'sim' && fullscreen) && <TabBar current={screen} />}
         </div>
       ) : (
         screens[screen]
