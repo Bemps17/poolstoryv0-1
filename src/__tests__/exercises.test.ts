@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { EXERCISES } from '../data/exercises';
+import { EXERCISES, rack } from '../data/exercises';
 
 // Ultimate Pool table: 1830 × 910 mm, balls 50.8 mm
 const L = 1830;
@@ -28,5 +28,25 @@ describe('built-in exercises', () => {
       }
     }
     expect(e.balls.filter((b) => b.type === 'white')).toHaveLength(1);
+  });
+});
+
+describe('break rack', () => {
+  const balls = rack();
+  const count = (t: string) => balls.filter((b) => b.type === t).length;
+
+  it('has 7 reds, 7 yellows and the black', () => {
+    expect([count('red'), count('yellow'), count('black'), balls.length]).toEqual([7, 7, 1, 15]);
+  });
+
+  it('puts the apex ball on the spot and the black in the centre', () => {
+    expect(balls[0].x).toBeCloseTo(0.75, 5);
+    expect(balls[0].y).toBeCloseTo(0.5, 5);
+    expect(balls[4].type).toBe('black');
+    expect(balls[4].y).toBeCloseTo(0.5, 5);
+  });
+
+  it('has one red and one yellow on the back corners', () => {
+    expect([balls[10].type, balls[14].type].sort()).toEqual(['red', 'yellow']);
   });
 });

@@ -103,16 +103,17 @@ export type RackBallDef = {
 
 // Pattern officiel Ultimate Pool (15 billes + noire au centre)
 export const ULTIMATE_POOL_RACK_PATTERN: RackBallDef[] = [
-  // Row 1 (apex) - 1 bille
+  // 7 rouges, 7 jaunes, la noire au centre, une rouge et une jaune aux deux coins arrière.
+  // Row 1 (apex, sur le point) - 1 bille
   { color: 'red' },
   // Row 2 - 2 billes
-  { color: 'yellow' }, { color: 'red' },
+  { color: 'red' }, { color: 'yellow' },
   // Row 3 - 3 billes (noire au centre)
-  { color: 'red' }, { color: 'black' }, { color: 'yellow' },
+  { color: 'yellow' }, { color: 'black' }, { color: 'red' },
   // Row 4 - 4 billes
-  { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'red' },
-  // Row 5 - 5 billes
-  { color: 'red' }, { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'red' }
+  { color: 'red' }, { color: 'yellow' }, { color: 'red' }, { color: 'yellow' },
+  // Row 5 - 5 billes (coins : une jaune, une rouge)
+  { color: 'yellow' }, { color: 'red' }, { color: 'yellow' }, { color: 'yellow' }, { color: 'red' }
 ];
 
 /* -----------------------------

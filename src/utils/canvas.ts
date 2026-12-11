@@ -147,7 +147,7 @@ export function drawTable(
       ctx.arc(fieldX + fieldW / 2, baulkY, fieldW * 0.16, Math.PI, 0);
       ctx.stroke();
       // Spot
-      const spotY = fieldY + fieldH * 0.72;
+      const spotY = fieldY + fieldH * 0.75;
       ctx.fillStyle = 'rgba(0,0,0,0.2)';
       ctx.beginPath();
       ctx.arc(fieldX + fieldW / 2, spotY, 3, 0, Math.PI * 2);
@@ -164,7 +164,7 @@ export function drawTable(
       ctx.arc(baulkX, fieldY + fieldH / 2, fieldH * 0.16, -Math.PI / 2, Math.PI / 2);
       ctx.stroke();
       // Spot
-      const spotX = fieldX + fieldW * 0.72;
+      const spotX = fieldX + fieldW * 0.75;
       ctx.fillStyle = 'rgba(0,0,0,0.2)';
       ctx.beginPath();
       ctx.arc(spotX, fieldY + fieldH / 2, 3, 0, Math.PI * 2);
