@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download, GraduationCap } from 'lucide-react';
+import { Menu, Undo2, Redo2, Save, FolderOpen, PenLine, Share2, Eraser, SlidersHorizontal, Target, X, Download, GraduationCap, Crosshair } from 'lucide-react';
 import { Canvas, type CanvasHandle } from '../Canvas';
 import { Canvas3D } from '../Canvas3D';
 import { Sheet } from '../ui/Sheet';
@@ -19,6 +19,8 @@ import { ExerciseSheet } from '../exercises/ExerciseSheet';
 import { useUpdateStore } from '../../stores/useUpdateStore';
 import { UpdateSheet } from '../settings/UpdateSheet';
 import { ShotPlayer } from './ShotPlayer';
+import { AimPanel } from './AimPanel';
+import { useAimStore } from '../../stores/useAimStore';
 
 const QUICK_BALLS: BallColor[] = ['white', 'red', 'yellow', 'black'];
 
@@ -51,8 +53,20 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
   const updateAvailable = useUpdateStore((s) => s.status === 'available');
   const [updateOpen, setUpdateOpen] = useState(false);
 
-  // On this screen a touch on the table always moves balls
+  // On this screen a touch on the table moves balls (or aims, with the virtual cue ball)
   useEffect(() => setMode('balls'), [setMode]);
+  // The virtual cue ball belongs to this screen: leaving it ends the aiming
+  useEffect(() => () => useAimStore.getState().stop(), []);
+
+  const startAiming = () => {
+    let current = balls;
+    if (!current.some((b) => b.type === 'white')) {
+      const spot = findFreeSpot(current, START_SPOT.white);
+      addBall('white', spot.x, spot.y);
+      current = useBallsStore.getState().balls;
+    }
+    useAimStore.getState().start(current);
+  };
 
   useEffect(() => {
     if (!toast) return;
@@ -133,6 +147,7 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
             </button>
           </div>
         )}
+        <AimPanel />
         <ShotPlayer />
         {toast && (
           <div
@@ -227,6 +242,9 @@ export function QuickScreen({ canvasRef, onOpenSettings }: QuickScreenProps) {
           </button>
           <button type="button" className={menuRow} onClick={closeMenuThen(() => go('exercises'))}>
             <Target size={20} aria-hidden="true" /> Exercices
+          </button>
+          <button type="button" className={menuRow} onClick={closeMenuThen(startAiming)}>
+            <Crosshair size={20} aria-hidden="true" /> Blanche virtuelle
           </button>
           <button type="button" className={menuRow} onClick={closeMenuThen(() => go('learn'))}>
             <GraduationCap size={20} aria-hidden="true" /> Tutoriels
