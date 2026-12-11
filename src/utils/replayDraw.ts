@@ -1,4 +1,4 @@
-import type { Ball, CanvasMetrics } from '../types';
+import type { Ball, CanvasMetrics, TablePoint } from '../types';
 import { framesAt, STRIDE, type ShotRecord } from '../physics';
 import { tableToCanvas } from './coords';
 
@@ -52,5 +52,74 @@ export function drawTrails(ctx: CanvasRenderingContext2D, record: ShotRecord, t:
     }
     ctx.stroke();
   });
+  ctx.restore();
+}
+
+/**
+ * Predicted shot of the virtual cue ball: the cue line to the aim point, the ghost cue ball
+ * at the first contact, and the dotted path of every ball that will move.
+ */
+export function drawPrediction(ctx: CanvasRenderingContext2D, record: ShotRecord, aim: TablePoint, m: CanvasMetrics) {
+  const cueIndex = record.balls.findIndex((b) => b.type === 'white');
+  if (cueIndex < 0) return;
+  const at = (f: Float32Array, i: number) => tableToCanvas({ x: f[i * STRIDE], y: f[i * STRIDE + 1] }, m);
+  const start = at(record.frames[0], cueIndex);
+  const target = tableToCanvas(aim, m);
+  ctx.save();
+  ctx.lineCap = 'round';
+
+  // Cue line, from the cue ball to the finger
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(start.x, start.y);
+  ctx.lineTo(target.x, target.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(target.x, target.y, m.rColor * 0.45, 0, Math.PI * 2);
+  ctx.moveTo(target.x - m.rColor * 0.8, target.y);
+  ctx.lineTo(target.x + m.rColor * 0.8, target.y);
+  ctx.moveTo(target.x, target.y - m.rColor * 0.8);
+  ctx.lineTo(target.x, target.y + m.rColor * 0.8);
+  ctx.stroke();
+
+  // Paths
+  ctx.lineWidth = Math.max(1.5, m.rColor * 0.16);
+  record.balls.forEach((b, i) => {
+    const x0 = record.frames[0][i * STRIDE];
+    const y0 = record.frames[0][i * STRIDE + 1];
+    const fl = record.frames[record.frames.length - 1];
+    if (Math.abs(fl[i * STRIDE] - x0) < 1e-4 && Math.abs(fl[i * STRIDE + 1] - y0) < 1e-4) return;
+    ctx.strokeStyle = TRAIL[b.type] ?? 'rgba(255,255,255,0.6)';
+    ctx.setLineDash([m.rColor * 0.25, m.rColor * 0.45]);
+    ctx.beginPath();
+    let end = at(record.frames[0], i);
+    ctx.moveTo(end.x, end.y);
+    for (let f = 2; f < record.frames.length; f += 2) {
+      const fr = record.frames[f];
+      if (fr[i * STRIDE + 6] >= 0.5) break;
+      end = at(fr, i);
+      ctx.lineTo(end.x, end.y);
+    }
+    ctx.stroke();
+    // Where the ball stops (or the last point before its pocket)
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(end.x, end.y, m.rColor * 0.9, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Ghost cue ball at the first contact with another ball
+  const hit = record.events.find((e) => e.kind === 'ball' && (e.ball === record.balls[cueIndex].id || e.other === record.balls[cueIndex].id));
+  if (hit) {
+    const p = at(framesAt(record, hit.t), cueIndex);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, m.rColor, 0, Math.PI * 2);
+    ctx.stroke();
+  }
   ctx.restore();
 }

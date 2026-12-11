@@ -5,7 +5,8 @@ import { useEditorStore } from '../stores/useEditorStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useBallsStore } from '../stores/useBallsStore';
 import { useReplayStore, replayStarted } from '../stores/useReplayStore';
-import { drawTrails, replayBalls } from '../utils/replayDraw';
+import { drawPrediction, drawTrails, replayBalls } from '../utils/replayDraw';
+import { useAimStore } from '../stores/useAimStore';
 import { DISCIPLINES } from '../config/constants';
 import type { CanvasMetrics } from '../types';
 
@@ -97,10 +98,13 @@ export function useCanvas(wrapperRef: React.RefObject<HTMLDivElement | null>) {
     }
     drawAllBalls(ctx, balls, metrics.rColor, isEnglishPool, metrics);
     drawAnnotations(ctx, annotations, draft, metrics);
+    const aim = useAimStore.getState();
+    if (aim.active && aim.aim && aim.preview) drawPrediction(ctx, aim.preview, aim.aim, metrics);
   }, [discipline, theme, showGuides, balls, annotations, draft]);
 
   // Playback redraws without re-rendering React
   useEffect(() => useReplayStore.subscribe(() => draw()), [draw]);
+  useEffect(() => useAimStore.subscribe(() => draw()), [draw]);
 
   useEffect(() => {
     calculateDimensions();
