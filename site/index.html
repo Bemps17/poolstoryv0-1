@@ -118,16 +118,13 @@
     #notes li { margin: 4px 0; }
     #notes li::marker { color: var(--brass); }
 
-    .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .app { position: relative; display: flex; flex-direction: column; gap: 14px; background: var(--surface); border-radius: 22px; padding: 22px; text-decoration: none; color: inherit; border: 1px solid transparent; transition: border-color .15s ease, transform .15s ease; }
-    a.app:hover { border-color: var(--line); transform: translateY(-2px); }
-    .app.current { border-color: rgba(76, 194, 181, .45); }
-    .app img { width: 64px; height: 64px; border-radius: 16px; }
-    .app h3 { font: 600 19px/1.2 var(--display); margin: 0; }
-    .app p { margin: 0; color: var(--ink-soft); font-size: 15px; flex: 1; }
-    .app .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 5px 10px; }
-    .app .go { color: var(--accent); font-weight: 600; font-size: 15px; }
-    .app.current .go { color: var(--muted); }
+    .hub { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+    .hub:hover { border-color: rgba(215, 168, 78, .5); transform: translateY(-2px); }
+    .hub img { width: 64px; height: 64px; border-radius: 16px; }
+    .hub h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 6px; }
+    .hub p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    .hub .go { color: var(--brass); font-weight: 600; white-space: nowrap; }
+    @media (max-width: 700px) { .hub { grid-template-columns: auto 1fr; } .hub .go { grid-column: 1 / -1; } }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 max(28px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
     footer a { color: var(--muted); }
@@ -139,7 +136,7 @@
       .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: left; }
       .phone { transform: none; }
       .features { grid-template-columns: 1fr 1fr; }
-      .steps, .faq, .apps { grid-template-columns: 1fr; }
+      .steps, .faq { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .features { grid-template-columns: 1fr; }
@@ -153,7 +150,7 @@
 <body>
   <header class="wrap">
     <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34" />PoolStory</a>
-    <a class="nav" href="#applis">Mes applis de billard</a>
+    <a class="nav" href="https://pool-applab.vercel.app/">Autres applis</a>
   </header>
 
   <main>
@@ -201,31 +198,14 @@
 
     <section id="applis">
       <div class="wrap">
-        <h2>Mes applis de billard</h2>
-        <p class="sub">PoolStory fait partie d'une petite famille d'applis pour les joueurs de billard anglais, toutes gratuites.</p>
-        <div class="apps">
-          <div class="app current">
-            <img src="/assets/icon.svg" alt="" width="64" height="64" />
-            <span class="tag">Android</span>
-            <h3>PoolStory</h3>
-            <p>Placer les billes, débriefer une partie, s'entraîner avec des exercices. 2D et 3D, hors ligne.</p>
-            <span class="go">Tu es ici</span>
+        <a class="hub" href="https://pool-applab.vercel.app/">
+          <img src="/assets/apps/applab.svg" alt="" width="64" height="64" />
+          <div>
+            <h2>Les autres applis de billard</h2>
+            <p>PoolStory fait partie de Pool AppLab, une petite famille d'applis gratuites pour les joueurs&nbsp;: Pool Master One pour scorer et organiser des tournois, H8timer pour chronométrer les coups.</p>
           </div>
-          <a class="app" href="https://pool-master-one.vercel.app/" target="_blank" rel="noopener">
-            <img src="/assets/apps/pool-master-one.svg" alt="" width="64" height="64" />
-            <span class="tag">Web · tous les appareils</span>
-            <h3>Pool Master One</h3>
-            <p>Scoreur, chronomètre et tournois de billard, réunis dans une seule appli.</p>
-            <span class="go">Ouvrir l'appli →</span>
-          </a>
-          <a class="app" href="https://pooltimer.vercel.app/" target="_blank" rel="noopener">
-            <img src="/assets/apps/h8timer.svg" alt="" width="64" height="64" />
-            <span class="tag">Web · tous les appareils</span>
-            <h3>H8timer</h3>
-            <p>Chronomètre de tir avec télécommande sur téléphone et écran miroir pour le public. Préréglages FFB Blackball et Ultimate.</p>
-            <span class="go">Ouvrir l'appli →</span>
-          </a>
-        </div>
+          <span class="go">Voir Pool AppLab →</span>
+        </a>
       </div>
     </section>
 
