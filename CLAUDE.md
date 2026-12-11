@@ -57,7 +57,7 @@ Suivre un run : `gh api repos/Bemps17/poolstoryv0-1/actions/workflows/android-ap
 
 ```
 src/
-  App.tsx              # choisit l'écran (useNavStore : quick, table, library, exercises, settings), bouton retour Android
+  App.tsx              # choisit l'écran (useNavStore : quick, table, library, exercises, learn, settings), bouton retour Android
   components/table/    # QuickScreen = écran d'accueil (table plein écran, 4 billes, 3D) ; TableScreen = éditeur complet (dessin)
   components/library/  # « Mes positions » : LibraryScreen, MiniTable, feuilles de position
   components/exercises/ # écran Exercices et fiche d'exercice (réussi / raté)
