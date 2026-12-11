@@ -3,6 +3,11 @@
 Ce fichier alimente l'écran « Nouveautés » de l'app et les notes de chaque mise à jour.
 Format : un titre `## version — date`, puis une puce par changement, écrite pour le joueur.
 
+## 0.14.0 — 11 décembre 2026
+- Simulateur : la table est visible en entier. Plus de barre en haut ni de bouton posé sur le tapis : les réglages du coup restent dans une bande sous la table.
+- Simulateur : nouveau bouton ⋯ qui regroupe le compte des billes, Annuler le coup, Déplacer les billes, Vue 3D, Nouvelle partie et Réglages du moteur.
+- Simulateur : mode plein écran (dans le menu ⋯) qui masque aussi la barre d'onglets. Le bouton retour d'Android en sort.
+
 ## 0.13.2 — 11 décembre 2026
 - La table libre reste la tienne : un exercice ou un schéma de tuto s'affiche par-dessus, et quand tu reviens sur « Table libre » (ou touches ✕), tu retrouves ta table telle que tu l'avais laissée, sans les flèches de l'exercice.
 
